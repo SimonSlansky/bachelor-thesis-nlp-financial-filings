@@ -269,10 +269,13 @@ def inference():
         L.append(f"{fe} & {LAB[x['var']]} {x.column[:3]} & ${x.coef:+.3f}$ & {x.p_twoway:.3f} & {pf} & "
                  f"{x.p_wild_year:.3f}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    L += note(rf"Wild cluster bootstrap by fiscal year ({int(b.clusters.iloc[0])} clusters), "
-              rf"{int(b.B.iloc[0]):,} draws, Webb six-point weights \parencite{{webb2023}}, null imposed, fixed effects "
-              r"partialled out; (4)/(5) = column of Table~\ref{tab:main_30d}. Firm: one-way "
-              r"firm-clustered $p$ (industry FE, column 5).")
+    L += note(rf"Wild-bootstrap $p$-values use fiscal year as the cluster ({int(b.clusters.iloc[0])} clusters). "
+              r"For each text coefficient, the null of a zero coefficient is tested separately, with other "
+              r"regressors retained and fixed effects partialled out. Each of the "
+              rf"{int(b.B.iloc[0]):,} draws assigns one Webb six-point random weight to each year, shared by all "
+              r"filings in that year \parencite{webb2023}. The $p$-value is the share of bootstrap test "
+              r"statistics at least as extreme as the observed statistic. (4)/(5) = column of "
+              r"Table~\ref{tab:main_30d}. Firm: one-way firm-clustered $p$ (industry FE, column 5).")
     L += [r"\end{table}"]
     write("inference", L)
 
