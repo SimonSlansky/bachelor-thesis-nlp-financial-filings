@@ -1,0 +1,45 @@
+\chapter{Data and Code for Replication}
+\label{app:replication}
+
+The GitHub repository contains the data for each filing and the Python code
+used in the analysis \parencite{slansky_replication}. Version~1.0 is available at
+\url{https://github.com/SimonSlansky/item1a-volatility-replication/tree/v1.0}.
+
+\section*{Reproducing the estimates}
+
+The three files below are the inputs for the regressions. They are in the
+\texttt{data/} folder.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+File & Contents \\
+\midrule
+\texttt{annual\_panel\_text.csv} & Financial controls, text measures and stock-return volatility for each filing. \\
+\texttt{silence.csv} & Measures of how much risk vocabulary a firm omits compared with its industry peers. \\
+\texttt{accession\_changes.csv} & Filing identifiers used to check whether the text and financial data come from the same filing. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+To reproduce the main estimates for H1 and H2, run the following commands
+from the repository folder in a Python~3.11 environment.
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python scripts/regressions.py --only main
+\end{verbatim}
+In \texttt{data/results/main\_30d.csv}, column~(4) uses 5,782 filings from
+512 firms. The coefficient on log Item~1A word count rounds to 0.053.
+For the peer-omission estimates (H3), run \texttt{python scripts/omission.py}.
+
+\section*{Rebuilding the data}
+
+The README gives the commands in the order needed to rebuild the dataset in
+a separate copy of the repository. The scripts download the original filings
+and accounting data from SEC EDGAR, extract Risk Factors (Item~1A) and
+Management's Discussion and Analysis (Item~7), and calculate volatility
+from Yahoo Finance prices. The filing identifiers are saved in
+\texttt{data/text\_accessions.csv}. The README links to the
+Loughran--McDonald dictionary used to count risk words. Historical price
+series can change, so a fresh download may give slightly different estimates.
