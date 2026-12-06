@@ -1,9 +1,7 @@
 \chapter{Data and Code for Replication}
 \label{app:replication}
 
-The GitHub repository contains the data for each filing and the Python code
-used in the analysis \parencite{slansky_replication}. Version~1.0 is available at
-\url{https://github.com/SimonSlansky/item1a-volatility-replication/tree/v1.0}.
+The accompanying replication package (version~1.1) contains the data and code used here \parencite{slansky_replication}. The project repository is at \url{https://github.com/SimonSlansky/item1a-volatility-replication}. Use the accompanying version for the estimates below.
 
 \section*{Reproducing the estimates}
 
@@ -29,7 +27,7 @@ from the repository folder in a Python~3.11 environment.
 python -m pip install -r requirements.txt
 python scripts/regressions.py --only main
 \end{verbatim}
-In \texttt{data/results/main\_30d.csv}, column~(4) uses 5,782 filings from
+In \texttt{data/results/main\_30d.csv}, column~(4) uses 5,775 filings from
 512 firms. The coefficient on log Item~1A word count rounds to 0.053.
 For the peer-omission estimates (H3), run \texttt{python scripts/omission.py}.
 

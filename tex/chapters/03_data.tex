@@ -51,7 +51,7 @@ as asset growth, can be constructed while still leaving at least four years of
 usable panel observations. The filter reduces the sample to 550 firms using
 current metadata; the frozen universe used in the final analysis contains 548
 firms. These firms form the panel of 6{,}757 firm-years for fiscal years
-2010--2024, and the 30-day estimation sample is the 5{,}782 firm-years of 512
+2010--2024, and the 30-day estimation sample is the 5{,}775 firm-years of 512
 firms that remain after the requirements below (Table~\ref{tab:attrition}).
 Figure~\ref{fig:data_pipeline} shows the same stages.
 
@@ -86,7 +86,7 @@ firms with 52/53-week years).
 \paragraph{Fiscal years and calendar time.} Firms do not share a common
 fiscal calendar, so 10-K filings from the same fiscal year are released at
 different points in calendar time (Table~\ref{tab:timing} in
-Appendix~\ref{app:variables}). In the estimation sample, 72.6\% of
+Appendix~\ref{app:variables}). In the estimation sample, 72.7\% of
 firm-years end in December, while 145 of the 512 firms have fiscal year-ends
 between January and November. A December year-end aligns the accounting periods, but each firm can file on a different date and face different market conditions after filing. The median lag between fiscal-period end and
 filing is 53 days (10th to 90th percentile: 38 to 59 days), which places most
@@ -113,7 +113,7 @@ I repeat the regression with an effect for each calendar year and month of filin
 
 \paragraph{Missing balance-sheet values.} If total liabilities are missing,
 they are computed as total assets minus stockholders' equity (2{,}171
-firm-years; 1{,}935 in the 30-day regression sample). The accounting identity requires equity including non-controlling interests (NCI). If only parent equity is available, assets minus equity includes any NCI as well as liabilities. In the regression sample, the parent-only calculation is used for 60 firms. The data do not show how many of these firms have non-zero NCI.
+firm-years; 1{,}934 in the 30-day regression sample). The accounting identity requires equity including non-controlling interests (NCI). If only parent equity is available, assets minus equity includes any NCI as well as liabilities. In the regression sample, the parent-only calculation is used for 60 firms. The data do not show how many of these firms have non-zero NCI.
 Where they do, leverage is overstated by the NCI share of total assets. The
 check without imputed values in Section~\ref{sec:robustness_h12} removes all
 of these firm-years. If total assets or liabilities are still missing, the
@@ -125,7 +125,7 @@ imputed values.
 \paragraph{Book equity.} Book-to-market uses book equity attributable to the
 parent, which matches the market
 capitalisation of the parent's common shares. When this tag is missing, total
-equity including NCI is used (430 of 5{,}782 firm-years in the 30-day
+equity including NCI is used (429 of 5{,}775 firm-years in the 30-day
 sample), and when that is missing too, total assets minus total liabilities
 (55 firm-years). The remaining firm-years use parent equity.
 
@@ -137,7 +137,7 @@ cover-page counts are reported per class and are not available in the
 Company Facts API (445 firm-years); a robustness check drops these
 firm-years. Shares are multiplied by the as-traded closing price on the last
 trading day before the filing, which is rebuilt from the split-adjusted
-price and the split history.
+price and the split history. This proxy can combine different share-count and price dates and applies one price across classes. As a retrospective check for unit errors, I treat market capitalisation and book-to-market as missing when the share count is below 1/100 or above 100 times the firm's panel median. This removes seven otherwise eligible 30-day observations.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -163,7 +163,7 @@ run once, in October 2026; the stored texts were not re-extracted for this
 version, and each stored section is linked to the accession number of the
 filing it came from. In seven firm-years the stored text comes from a 10-K/A
 whereas the panel now uses the original 10-K; these firm-years are excluded
-from all text regressions.
+from all text regressions, vocabulary training and peer sets.
 
 \subsection{Section identification and exhibit fallback}
 \label{ssec:section_id}
@@ -192,7 +192,7 @@ works on the document structure before the text is flattened:
     Item~1B, 1C or 2 for Item~1A, and Item~7A, 8, 9, 9A or 9B for Item~7.
     Several terminators are needed because some items are optional (Item~1B
     applies only to some filers, and Item~1C exists only for fiscal years
-    ending on or after 15~December~2023). A section needs at least 200 words.
+    ending on or after 15~December~2023 \parencite{sec_cyber2023}). A section needs at least 200 words.
 \end{enumerate}
 
 Figure~\ref{fig:dom_parser} illustrates the four steps on a simplified DOM

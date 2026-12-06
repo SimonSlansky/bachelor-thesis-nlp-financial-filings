@@ -78,6 +78,11 @@ def _read_panel() -> pd.DataFrame:
             p = p.merge(a, on=["ticker", "fiscal_year"], how="left")
         p["text_mismatch"] = p.get("text_mismatch", 0)
         p["text_mismatch"] = pd.to_numeric(p["text_mismatch"], errors="coerce").fillna(0)
+        # Retrospective unit check. Preserve the raw count for inspection.
+        median = p.groupby("ticker")["shares_out"].transform("median")
+        ratio = p["shares_out"] / median
+        p = p.assign(share_scale_flag=(ratio < .01) | (ratio > 100))
+        p.loc[p.share_scale_flag, ["mcap", "log_mcap", "bm"]] = np.nan
         _CACHE["panel"] = p
     return _CACHE["panel"].copy()
 
@@ -160,7 +165,7 @@ def load_text_panel(h: str = HEADLINE, ind: str = "sic2_hist",
     xvars = list(CONTROLS + TEXT_VARS) if xvars is None else list(xvars)
     need = list(dict.fromkeys(["log_vol", "ind", "fiscal_year", "ticker",
                                *xvars, *extra]))
-    df = df.dropna(subset=need)
+    df = df[df["words_1a"].ge(100)].dropna(subset=need)
     if winsor:
         df = winsorize_ratios(df, cols=[c for c in WINSORIZE_COLS if c in df.columns])
     return df.reset_index(drop=True)
@@ -335,8 +340,6 @@ def run_robustness(h: str = HEADLINE) -> pd.DataFrame:
     d = load_text_panel(h, dv="idio")
     add("idio_vol", fit(d, X5), absorb="ind+year", cluster="firm+year", dv="idio")
     # count specification
-    d = load_text_panel(h, xvars=CONTROLS + COUNT_VARS)
-    add("counts", fit(d, CONTROLS + COUNT_VARS), absorb="ind+year", cluster="firm+year")
     add("counts_common_sample", fit(base, CONTROLS + COUNT_VARS), absorb="ind+year", cluster="firm+year")
     # finer industry; regulated industries out
     d = load_text_panel(h, ind="sic3")

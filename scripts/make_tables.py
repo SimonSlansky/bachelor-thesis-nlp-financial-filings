@@ -170,6 +170,10 @@ def main_table(h):
               r"sample and the common control vector. " + FE_NOTE + r"Within $R^2$: share of the "
               r"variance left after the fixed effects that the regressors explain. " + SIG)
     L += [r"\end{table}"]
+    if h == "365d":
+        L = [line.replace(r"\\[2pt]", r"\\") for line in L]
+        L[0] = r"\begin{table}[!htbp]"
+        L[L.index(r"\small")] = r"\footnotesize\renewcommand{\arraystretch}{0.90}"
     write(f"main_{h}", L)
 
 
@@ -205,19 +209,17 @@ def firm_fe():
     L = [r"\begin{table}[htbp]", r"\centering", r"\caption{Industry versus firm fixed effects (30-day window)}",
          r"\label{tab:firm_fe}", r"\small", r"\begin{tabular}{lcc}", r"\toprule",
          " & " + " & ".join(f"({i + 1}) {s}" for i, (_, s) in enumerate(spec)) + r" \\", r"\midrule"]
-    for v in ["log_words_1a", "unc_1a", "lit_1a", "pre_log_vol"]:
-        rr = [m[(m.column == c) & (m["var"] == v)] for c, _ in spec]
-        L += [f"{LAB[v]} & " + " & ".join(cell(r.coef.iloc[0], r.p.iloc[0]) if len(r) else "" for r in rr) + r" \\",
-              " & " + " & ".join(tcell(r.t.iloc[0]) if len(r) else "" for r in rr) + r" \\[2pt]"]
-    rr = [m[(m.column == c.replace("(5)", "(4)")) & (m["var"] == "risk_1a")].iloc[0] for c, _ in spec]
-    L += [r"\midrule", r"RiskDensity (combined dictionary model) & " +
-          " & ".join(cell(r.coef, r.p) for r in rr) + r" \\", " & " + " & ".join(tcell(r.t) for r in rr) + r" \\"]
-    rr = [m[(m.column == c) & (m["var"] == "pre_log_vol")].iloc[0] for c, _ in spec]
-    L += [r"\midrule", "Observations & " + " & ".join(n_(r.n) for r in rr) + r" \\",
+    for col, label, variables in [("(4)", "Combined dictionary", ["log_words_1a", "risk_1a"]),
+                                  ("(5)", "Separate dictionaries", ["log_words_1a", "unc_1a", "lit_1a"])]:
+        L += [rf"\multicolumn{{3}}{{l}}{{\emph{{{label} {col}}}}} \\"]
+        for v in variables:
+            rr = [m[(m.column == c.replace("(5)", col)) & (m["var"] == v)].iloc[0] for c, _ in spec]
+            L.append(LAB[v] + " & " + " & ".join(f"{cell(r.coef,r.p)} {tcell(r.t)}" for r in rr) + r" \\")
+        L += [r"Within $R^2$ & " + " & ".join(f"{r.r2_within:.4f}" for r in rr) + r" \\", r"\midrule"]
+    L += ["Observations & " + " & ".join(n_(r.n) for r in rr) + r" \\",
           "Firms & " + " & ".join(str(int(r.firms)) for r in rr) + r" \\",
-          r"Within $R^2$ & " + " & ".join(f"{r.r2_within:.3f}" for r in rr) + r" \\",
           r"\bottomrule", r"\end{tabular}"]
-    L += note(r"Both columns use the same filings and controls. "
+    L += note(r"Both panels use the same filings and controls. Parentheses show $t$-statistics. "
               r"Standard errors clustered two-way by firm and fiscal year. " + SIG)
     L += [r"\end{table}"]
     write("firm_fe", L)
@@ -229,7 +231,6 @@ def robustness(h):
         ("baseline", "Baseline"),
         ("cal_ym_fe", "Calendar year-month effects"),
         ("drop_imputed", "Excluding imputed balance-sheet values"),
-        ("counts", "Word counts, all eligible filings"),
         ("counts_common_sample", "Word counts, baseline filings"),
     ]
     L = [r"\begin{table}[htbp]", r"\centering",
@@ -240,13 +241,13 @@ def robustness(h):
     for key, label in rows:
         fit = m.loc[key]
         variables = ["log_words_1a", "unc_1a", "lit_1a"]
-        if key in ("counts", "counts_common_sample"):
+        if key == "counts_common_sample":
             variables = ["log_words_1a", "log_n_unc_1a", "log_n_lit_1a"]
         cells = [f"{cell(fit.loc[v, 'coef'], fit.loc[v, 'p'])} {tcell(fit.loc[v, 't'])}"
                  for v in variables]
         L.append(" & ".join([label, *cells, n_(fit.loc["log_words_1a", "n"])]) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}}"]
-    L += note(r"The first three rows use dictionary shares. The last two use $\ln(1+n)$, "
+    L += note(r"The first three rows use dictionary shares. The last row uses $\ln(1+n)$, "
               r"where $n$ is the number of words from each list. All models include the same financial "
               r"controls and industry effects. Row 2 replaces fiscal-year effects with calendar "
               r"year-month effects. Parentheses show $t$-statistics clustered by firm and fiscal year. " + SIG)
@@ -260,14 +261,15 @@ def inference():
          r"\label{tab:inference}", r"\small", r"\begin{tabular}{llcccc}", r"\toprule",
          r" & & Coef. & \multicolumn{3}{c}{$p$-value} \\ \cmidrule(lr){4-6}",
          r"FE & Variable & & Two-way & Firm & Wild bootstrap (year) \\", r"\midrule"]
+    def pval(v): return r"$<0.001$" if v < .001 else f"{v:.3f}"
     for _, x in b.iterrows():
         fe = "Industry + year" if "ind" in x.column else "Firm + year"
         pf = ""
         if "ind" in x.column and x.column.startswith("(5)"):
             q = r[(r.column == "cluster_firm") & (r["var"] == x["var"])]
-            pf = f"{q.p.iloc[0]:.3f}" if len(q) else ""
-        L.append(f"{fe} & {LAB[x['var']]} {x.column[:3]} & ${x.coef:+.3f}$ & {x.p_twoway:.3f} & {pf} & "
-                 f"{x.p_wild_year:.3f}" + r" \\")
+            pf = pval(q.p.iloc[0]) if len(q) else ""
+        L.append(f"{fe} & {LAB[x['var']]} {x.column[:3]} & ${x.coef:+.3f}$ & {pval(x.p_twoway)} & {pf} & "
+                 f"{pval(x.p_wild_year)}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     L += note(rf"Wild-bootstrap $p$-values use fiscal year as the cluster ({int(b.clusters.iloc[0])} clusters). "
               r"For each text coefficient, the null of a zero coefficient is tested separately, with other "
@@ -293,7 +295,7 @@ def effect_sizes():
         L.append(f"{'Industry' if y.absorb.startswith('ind') else 'Firm'} + year & RiskDensity (col.\\ 4) & "
                  f"{y.sd_pooled:.4f} & {y.sd_within:.4f} & {y.pct_per_sd_pooled:+.2f} & {y.pct_per_sd_within:+.2f}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}}"]
-    L += note(r"Change in annualised 30-day volatility, $100\,(e^{\hat\beta\,\Delta x}-1)$, for an "
+    L += note(r"Length and the two individual shares use model (5). RiskDensity uses model (4). Change in annualised 30-day volatility, $100\,(e^{\hat\beta\,\Delta x}-1)$, for an "
               r"increase of one pooled standard deviation or one within-firm standard deviation "
               r"(deviation from the firm mean) of the variable, using the coefficients of "
               r"Table~\ref{tab:main_30d} (industry FE) and Table~\ref{tab:firm_fe} (firm FE).")
@@ -340,7 +342,7 @@ def silence_main():
     L += note(r"Each cell is a separate regression of $\ln\sigma^{[h]}_{i,t,\mathrm{post}}$ on the omission measure, "
               r"$\ln(\text{Words}^{1A})$, RiskDensity and the common controls. Holm $p$: Holm-adjusted "
               r"over the ten tests of each measure at $h\in\{5,10,30,90,180\}$ under both FE structures "
-              r"(365 days is outside the family). Two-way clustered $t$-statistics. "
+              r"(365 days is outside the family). The $t$-statistics use firm and fiscal-year clusters. "
               rf"Verdict under the decision rule of Appendix~\ref{{sec:app_robust}}: {v['verdict']}. " + SIG)
     L += [r"\end{table}"]
     write("silence_main", L)
@@ -365,7 +367,7 @@ def silence_robust():
         L.append(f"{lab} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}}"]
     L += note(r"H3 specification with one change per row; coefficient on the (modified) omission "
-              r"measure. Two-way clustered $t$-statistics. " + SIG)
+              r"measure. The $t$-statistics use firm and fiscal-year clusters. " + SIG)
     L += [r"\end{table}"]
     write("silence_robust", L)
 
@@ -486,6 +488,15 @@ def tag_tables():
               r"above 1\% of total assets. Locking: for metrics with non-equivalent tags, each firm keeps "
               r"its most frequent tag.")
     L += [r"\end{table}"]
+    # Preserve line breaks in long XBRL identifiers.
+    for k, line in enumerate(L):
+        L[k] = (line.replace(r"\begin{tabular}{llrr}",r"\setlength{\tabcolsep}{4pt}\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}Xrr@{}}")
+                .replace(r"\end{tabular}",r"\end{tabularx}")
+                .replace(r"\multicolumn{4}{l}",r"\multicolumn{4}{@{}l}")
+                .replace("IncomeLossFromContinuing", r"IncomeLossFrom\allowbreak Continuing")
+                .replace("NetCashProvidedByUsedInOperatingActivities",r"NetCashProvidedByUsedIn\allowbreak OperatingActivities")
+                .replace("OperatingActivitiesContinuing",r"OperatingActivities\allowbreak Continuing")
+                .replace("StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",r"StockholdersEquityIncluding\allowbreak PortionAttributableToNon\allowbreak controllingInterest"))
     write("tag_provenance", L)
 
 
@@ -500,8 +511,8 @@ def timing_table():
         L.append(f"{mon[m]} & {100 * t[f'share_fye_month_{m + 1}']:.1f} & "
                  f"{100 * t[f'share_filed_in_month_{m + 1}']:.1f}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    L += note(r"Shares of the 5{,}782 firm-years. Fiscal-year end month: month of the period end, "
-              r"periods ending on 1--7 January counted to December. The median lag between period end "
+    L += note(r"Shares of the 30-day estimation sample. For this table, the fiscal year-end month is the month of "
+              r"the period-end date minus seven days. The median lag between period end "
               rf"and filing is {t['lag_days_median']:.0f} days (10th percentile {t['lag_days_p10']:.0f}, "
               rf"90th percentile {t['lag_days_p90']:.0f}). "
               rf"{int(t['firms_non_dec_fye'])} of the 512 firms have a fiscal year that does not end in "

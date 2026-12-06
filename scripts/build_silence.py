@@ -1,8 +1,7 @@
 """
 H3 omission gap of Item 1A relative to SIC2 peers (point-in-time).
 
-Everything used for a focal filing (firm i, fiscal year t, filed on day f_i)
-was public before f_i:
+For the primary measure, both peer text and peer industry come from the latest eligible filing:
 
   * Peers.  For every other panel firm k in the same SIC2 cell we take its
     most recent Item 1A filed STRICTLY BEFORE f_i, provided it belongs to
@@ -52,7 +51,7 @@ from text_features import load_text_sections, rekey_text
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-CACHE = Path.home() / "scratch" / "bak" / "silence_cache"
+CACHE = DATA / ".cache" / "silence_cache"
 
 MIN_PEERS = 5
 MIN_TRAIN = 50
@@ -88,7 +87,12 @@ def load_sections(col: str = "item_1a") -> pd.DataFrame:
     sec["sic_hist"] = sec["sic_hist"].fillna(sec["sic"])
     sec["filing_date"] = pd.to_datetime(sec["filing_date"])
     sec["fiscal_year"] = sec["fiscal_year"].astype(int)
-    sec["doc"] = sec[col].fillna("")
+    # Require the selected accession in every role, including IDF training.
+    keys = ["ticker", "fiscal_year"]
+    source = pd.read_csv(DATA / "accession_changes.csv")
+    source["matched"] = source.accession_number.eq(source.accession_text) & source.text_mismatch.eq(0)
+    sec = sec.merge(source[keys + ["matched"]], on=keys, how="left", validate="one_to_one")
+    sec["doc"] = sec[col].where(sec.matched.eq(True), "").fillna("")
     sec["has_doc"] = sec["doc"].str.len() > 0
     return sec.drop(columns=[col]).sort_values(["fiscal_year", "ticker"]).reset_index(drop=True)
 
@@ -132,10 +136,10 @@ def prepare_spaces(sec: pd.DataFrame, pooled: bool = False, verbose=True) -> dic
 
 # ── peer sets and omission ───────────────────────────────────────────────
 
-def peer_sets(sec: pd.DataFrame, spaces: dict, cell_of) -> dict:
+def peer_sets(sec: pd.DataFrame, spaces: dict, cell_of=None) -> dict:
     """{t: (focal_rows, list of peer row-positions in spaces[t]['rows'])}.
 
-    *cell_of(t)* returns a Series ticker -> cell id used in year t."""
+    Use the SIC2 of the selected document. Optional mappings are for diagnostics."""
     out = {}
     tick = sec["ticker"].to_numpy()
     fy = sec["fiscal_year"].to_numpy()
@@ -143,21 +147,22 @@ def peer_sets(sec: pd.DataFrame, spaces: dict, cell_of) -> dict:
     has = sec["has_doc"].to_numpy()
     for t, S in spaces.items():
         rows = S["rows"]
-        cell = cell_of(t)
-        rcell = pd.Series(tick[rows]).map(cell).to_numpy()
+        cell = cell_of(t) if cell_of is not None else None
+        rcell = (pd.Series(tick[rows]).map(cell).to_numpy() if cell is not None
+                 else sec["sic_hist"].to_numpy()[rows] // 100)
         cand = has[rows]
         focal = rows[fy[rows] == t]
         pos = {r: j for j, r in enumerate(rows)}
         sets = []
         order = np.argsort(fd[rows], kind="stable")
         for i in focal:
-            c = cell.get(tick[i], np.nan)
-            m = cand & (rcell == c) & (tick[rows] != tick[i]) & (fd[rows] < fd[i])
+            c = rcell[pos[i]]
+            m = cand & (tick[rows] != tick[i]) & (fd[rows] < fd[i])
             js = order[m[order]]                 # eligible, by filing date
             last = {}
             for j in js:                         # most recent per peer firm
                 last[tick[rows[j]]] = j
-            sets.append(np.fromiter(last.values(), dtype=np.int64))
+            sets.append(np.fromiter((j for j in last.values() if rcell[j] == c), dtype=np.int64))
         out[t] = (focal, sets, pos)
     return out
 
@@ -320,7 +325,7 @@ def main():
     out = sec[["ticker", "fiscal_year"]].copy()
 
     for col, suffix in (("sic_hist", ""), ("sic", "_sicnow")):
-        ps = peer_sets(sec, spaces, cells_by(sec, col))
+        ps = peer_sets(sec, spaces, None if col == "sic_hist" else cells_by(sec, col))
         om, com, pn = omission_from_sets(sec, spaces, ps, n)
         out[f"omission_1a{suffix}"] = om
         out[f"commission_1a{suffix}"] = com
@@ -336,7 +341,7 @@ def main():
 
     print("\nPooled-vocabulary omission …")
     pooled = prepare_spaces(sec, pooled=True)
-    ps_pool = peer_sets(sec, pooled, cells_by(sec, "sic_hist"))
+    ps_pool = peer_sets(sec, pooled)
     out["omission_pooled_1a"], _, _ = omission_from_sets(sec, pooled, ps_pool, n)
 
     out.to_csv(DATA / "silence.csv", index=False)

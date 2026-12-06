@@ -5,20 +5,14 @@
 This thesis asked whether three properties of the risk-factor section of the
 10-K, its length, its share of uncertainty and litigious words, and what it
 leaves out relative to industry peers, are associated with stock-return
-volatility in the weeks after the filing. The tests use a panel of 5{,}782
+volatility in the weeks after the filing. The tests use a panel of 5{,}775
 firm-years of 512 large U.S.\ non-financial firms for fiscal years
 2010--2024, built from SEC filings, and control for the volatility before the
 filing, firm size, valuation, past returns and accounting fundamentals.
 
-\paragraph{Findings.} \emph{H1 is supported between firms.} Firms with longer
-Item~1A sections have higher 30-day post-filing volatility than otherwise
-similar firms in the same industry and year: one standard deviation of log
-length is associated with 3.8\% higher volatility. The association holds at
-every horizon from 5 to 365 days. At 30 days it also holds when comparing firms that filed in the same calendar month and in the bootstrap check.
-In the firm fixed-effects specification, the coefficient is not statistically
-significant: the data do not establish a corresponding within-firm effect.
+\paragraph{Findings.} \emph{H1 is supported in the industry and fiscal-year model.} At a given combined dictionary share and fixed controls, a one-standard-deviation increase in log length corresponds to 3.5\% higher fitted 30-day volatility (Table~\ref{tab:main_30d}, column~4). The association is positive across horizons and survives the year-cluster bootstrap. The split-list estimate also remains positive with filing-month effects. The main model combines differences across firms with changes within firms. The firm fixed-effects estimate is smaller and imprecise.
 
-\emph{H2 is not supported at the 30-day horizon.} Holding length fixed, the
+\emph{H2 is not supported in the primary 30-day model at the 5\% level.} Holding length fixed, the
 composite density of uncertainty and litigious words has a negative but
 insignificant coefficient at 30 days; it is negative and significant only at
 horizons of 90 days and longer. Of its two parts, the uncertainty density has
@@ -30,16 +24,13 @@ firm-years with imputed balance-sheet values are excluded and is estimated impre
 
 Together, the results suggest that the volume of risk disclosure is the most
 robust textual correlate of post-filing volatility among the measures studied,
-and that it reflects persistent differences between firms rather than precise
-evidence about year-to-year changes in what a firm discloses. Once pre-filing volatility is
-controlled for, the text variables add little explanatory power: the
-within $R^2$ rises from 0.363 to 0.368.
+although evidence within firms is inconclusive. Once pre-filing volatility is
+controlled for, the joint length and density model adds little explanatory power: the
+within $R^2$ rises from 0.364 to 0.368.
 
 \paragraph{Limitations.} The results are associations, not causal effects.
 The firm list was taken from the October 2026 SEC ticker list, so the sample underrepresents firms that subsequently failed, were acquired or fell in size. Industry peers are defined by two-digit
-SIC codes, which group firms with different businesses; alternative industry
-definitions do not change the H1 and H2 results, but the omission measure
-depends on the peer definition. With at most 15 years per firm and little
+SIC codes, which group firms with different businesses. The omission measure depends on the peer definition. With at most 15 years per firm and little
 within-firm variation in the text variables, the firm fixed-effects estimates
 are imprecise. The text extraction was audited by two language models on a
 stratified sample of 200 sections and checked by hand on 51 of them; three of the 50 randomly selected sections checked against the original filings had a boundary error. The
@@ -47,9 +38,7 @@ share of sections taken from exhibits rather than the main document was
 not recorded. The dictionary densities measure the vocabulary of a section,
 not its specificity.
 
-\paragraph{Further research.} The finding that length matters between firms,
-while the within-firm estimate is imprecise, invites a closer look at what
-makes some firms' disclosures
+\paragraph{Further research.} The imprecise within-firm estimate invites a closer look at what makes some firms' disclosures
 persistently longer, for example their business complexity or litigation
 history. Measures of disclosure content that do not depend on fixed word
 lists, and peer groups based on product descriptions rather than SIC codes

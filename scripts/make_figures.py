@@ -57,9 +57,9 @@ def fig_volatility_time() -> None:
 
 def fig_coef_fe() -> None:
     m = pd.read_csv(RES / "firm_fe.csv")
-    terms = [("log_words_1a", "(5)", "$\\ln(\\mathrm{Words}^{1A})$\n(H1)"),
+    terms = [("log_words_1a", "(5)", "$\\ln(\\mathrm{Words}^{1A})$\n(split)"),
              ("risk_1a", "(4)", "RiskDensity\n(H2)"),
-             ("unc_1a", "(5)", "UncDensity\n(H2)"), ("lit_1a", "(5)", "LitDensity\n(H2)")]
+             ("unc_1a", "(5)", "UncDensity\n(split)"), ("lit_1a", "(5)", "LitDensity\n(split)")]
 
     def grab(an):
         b, se = [], []
@@ -93,8 +93,8 @@ def fig_horizon_profile() -> None:
     m = m[m.column == "(5)"].copy()
     m["days"] = m["h"].str[:-1].astype(int)
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.2))
-    for ax, v, title, fmt in ((axes[0], "log_words_1a", "H1: Item 1A length", "o-"),
-                              (axes[1], "lit_1a", "H2: LitDensity", "s-")):
+    for ax, v, title, fmt in ((axes[0], "log_words_1a", "Item 1A length (split model)", "o-"),
+                              (axes[1], "lit_1a", "LitDensity (split model)", "s-")):
         d = m[m["var"] == v].sort_values("days")
         ax.axhline(0, color="0.6", linewidth=0.8, linestyle="--")
         ax.errorbar(d["days"], d["coef"], yerr=Z95 * d["se"], fmt=fmt, color="black",

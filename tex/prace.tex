@@ -19,7 +19,7 @@
 \def\NazevPrace{A Decomposition of 10-K Risk-Factor Language and Post-Filing Stock Return Volatility}
 
 %%% Author's name
-\def\AutorPrace{Šimon Slanský}
+\def\AutorPrace{Šimon Slánský}
 
 %%% Year and month of submission
 \def\DatumOdevzdani{January 2027}
@@ -53,17 +53,17 @@ v~týdnech po zveřejnění zprávy: její délka (H1), podíl slov ze slovník�
 nejistoty a~soudní agendy podle Loughrana a~McDonalda (H2) a~to, jakou
 část váženého slovníku oborových konkurentů firma ve~své sekci nepoužije (H3).
 %
-Panel 5\,782 pozorování 512 velkých amerických nefinančních firem za
-fiskální roky 2010--2024 je sestaven přímo z~podání SEC. Regrese
+Panel 5\,775 pozorování 512 velkých amerických nefinančních firem za
+fiskální roky 2010--2024 je sestaven z~podání SEC a cen Yahoo Finance. Regrese
 logaritmu volatility za~30 dní po zveřejnění kontrolují volatilitu před
 zveřejněním, velikost, ocenění, minulý výnos a~účetní ukazatele a~obsahují
 odvětvové a~roční fixní efekty.
 %
 Delší sekce Item~1A je spojena s~vyšší následnou volatilitou (koeficient
-$+0{,}053$, $t=+4{,}51$); souvislost platí na všech horizontech od 5 do 365
+$+0{,}053$, $t=+4{,}52$); souvislost platí na všech horizontech od 5 do 365
 dní, ale odhad v~rámci firmy je statisticky neprůkazný. Hustota rizikových slov při dané
 délce není na 30denním horizontu významná; zápornou a~statisticky významnou souvislost vykazuje podíl slov soudní agendy, a~to citlivě na volbu vzorku. Mezera oproti
-konkurentům s~volatilitou nesouvisí. H1 je tedy podpořena mezi firmami,
+konkurentům nemá statisticky průkaznou souvislost s~volatilitou. H1 je podpořena v~modelu s~odvětvovými a ročními efekty,
 H2 a~H3 podpořeny nejsou.
 }
 
@@ -76,19 +76,19 @@ length (H1), its share of risk-related words from the Loughran--McDonald uncerta
 litigious lists (H2), and the weighted share of its industry peers' vocabulary that
 the company omits (H3).
 %
-The panel of 5{,}782 firm-years of 512 large U.S.\ non-financial firms for
-fiscal years 2010--2024 is built directly from SEC filings. Regressions of
+The panel of 5{,}775 firm-years of 512 large U.S.\ non-financial firms for
+fiscal years 2010--2024 is built from SEC filings and Yahoo Finance prices. Regressions of
 log 30-day post-filing volatility control for pre-filing volatility, size,
 valuation, past returns and accounting fundamentals, with industry and
 fiscal-year fixed effects and standard errors clustered by firm and year.
 %
-At 30 days horizon, longer sections are associated with higher volatility in the 
-industry and year model ($\hat\beta=0.053$, $t=4.51$). The length coefficient 
+At the 30-day horizon, longer sections are associated with higher volatility in the 
+industry and year model ($\hat\beta=0.053$, $t=4.52$). The length coefficient 
 is positive at all six tested horizons. With firm fixed effects the 30-day 
 estimate is small and imprecise. The composite dictionary share and the peer 
-vocabulary gap provide insufficient evidence for H2 and H3 at 30 days. In a 
+vocabulary gap provide insufficient evidence for H2 and H3 at 30 days. The peer analysis uses 4{,}660 observations. In a 
 supplementary split, litigious density has a negative coefficient sensitive to 
-sample selection. Adding the text measures raises within-$R^2$ from 0.363 to 0.368.
+sample selection. Adding length and composite density raises within-$R^2$ from 0.364 to 0.368.
 }
 
 %%% Keywords in Czech
