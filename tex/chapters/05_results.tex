@@ -44,7 +44,7 @@ consistent with volatility persisting across the filing date.
 \input{tables/correlation_matrix}
 
 \subsection*{Delta Air Lines during COVID-19}
-Delta's annual report filed on 13 February 2020 shows how the accounts and the risk section can describe different moments (Table~\ref{tab:delta_case}). In fiscal 2019, operating cash flow was 13.1\% of assets. By the filing date, Delta had suspended flights to China. Item~1A described the suspension and warned that a wider outbreak could reduce demand for air travel \parencite{delta_fy2019}. Investors already knew about the suspension from Delta's announcement on 31 January \parencite{delta_china}. Further news followed during the volatility window. On 10 March, Delta announced capacity cuts and measures to preserve cash \parencite{delta_march}. From the close on 18 February to the close on 19 March, Delta shares lost 63.1\%. The annualised volatility of their 22 daily returns was 144.7\%, compared with 79.3\% for the market benchmark. These figures reflect a month that included both company news and large market movements.
+Delta's annual report filed on 13 February 2020 shows how the accounts and the risk section can describe different moments (Table~\ref{tab:delta_case}). In fiscal 2019, operating cash flow was 13.1\% of assets. By the filing date, Delta had suspended flights to China. Item~1A described the suspension and warned that a wider outbreak could reduce demand for air travel \parencite{delta_fy2019}. Delta had already announced the suspension on 31 January \parencite{delta_china}. Further news followed during the volatility window. On 10 March, Delta announced capacity cuts and measures to preserve cash \parencite{delta_march}. From the close on 18 February to the close on 19 March, Delta shares lost 63.1\%. The annualised volatility of their 22 daily returns was 144.7\%, compared with 79.3\% for the market benchmark. These figures reflect a month that included both company news and large market movements.
 
 \input{tables/delta_case}
 
@@ -65,25 +65,24 @@ together (4), and the split into the two sub-lists (5).
 \paragraph{H1.} In the joint specification (column 4), a longer Item~1A goes
 together with higher post-filing volatility: $\hat\beta^{\text{len}} =
 +0.053$ ($t = +4.52$). The coefficient is similar in columns 2 and 5, and it
-stays significant under a wild cluster bootstrap by year ($p < 0.001$;
-Table~\ref{tab:inference}). \textbf{H1 is supported} in the industry
+stays significant under a wild cluster bootstrap by year ($p < 0.001$, see Table~\ref{tab:inference}). \textbf{H1 is supported} in the industry
 fixed-effects design. Does the same firm also have more volatile returns in years when it writes a longer risk section? In that comparison the joint-model length estimate falls to $+0.007$ and is imprecise (Table~\ref{tab:inference}). The industry model draws on variation both across and within firms.
 
 \paragraph{H2.} When length is held fixed, the composite RiskDensity has a
 negative coefficient ($\hat\beta^{\text{dens}} = -1.715$, $t = -1.61$,
-$p = 0.107$; wild bootstrap $p = 0.099$). Without the length control
-(column 3) it is $-3.277$ ($t = -3.32$). Length and density are negatively
+$p = 0.107$). The wild bootstrap gives $p = 0.099$. Without the length control
+(column 3), the coefficient is $-3.277$ ($t = -3.32$). Length and density are negatively
 correlated, so the density-only coefficient also reflects differences in disclosure length.
 H2 is a two-sided test, and the composite coefficient is not significantly
 different from zero at the 5\% level. So \textbf{H2 is not supported at the
 30-day horizon}. At longer horizons the picture changes: from 90 days on, the
 composite coefficient is negative and significant at the 5\% level
-($t = -3.25$ at 365 days; Table~\ref{tab:main_365d}).
+($t = -3.25$ at 365 days, see Table~\ref{tab:main_365d}).
 
 \paragraph{Sub-lists.} In column 5, the estimate for uncertainty density gives little evidence of an association with
 volatility ($\hat\beta^{\text{unc}} = -0.569$, $t = -0.33$), while litigious
 density has a negative coefficient ($\hat\beta^{\text{lit}} = -2.752$,
-$t = -2.67$; wild bootstrap $p = 0.007$). A direct test gives $p=0.236$ for the difference between the two coefficients. At 30 days the evidence is too weak to conclude that legal words and uncertainty words have different associations with volatility. A negative litigious coefficient alone
+$t = -2.67$). The wild bootstrap gives $p = 0.007$. A direct test gives $p=0.236$ for the difference between the two coefficients. At 30 days the evidence is too weak to conclude that legal words and uncertainty words have different associations with volatility. A negative litigious coefficient alone
 cannot establish that legal vocabulary measures boilerplate. The dictionary 
 counts the same word in a routine warning and in a description of a specific lawsuit.
 

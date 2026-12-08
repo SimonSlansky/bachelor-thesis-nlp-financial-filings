@@ -22,14 +22,14 @@ Stockholders' equity & 637 of 7,900 & 171 firms with $>1$ tag & \\
 Net income & 38 of 7,813 & 209 firms with $>1$ tag & \\
 Operating cash flow & 0 of 7,956 & 217 firms with $>1$ tag & \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Paired tags reported together: $|$difference$|$ / total assets (pp)}} \\
-Net income & n = 3,838; median 0.043; p95 1.48; p99 3.56; max 37.4 & $>$1\%: 303 & 7.9 \\
-Operating cash flow & n = 417; median 0.035; p95 1.80; p99 4.19; max 6.5 & $>$1\%: 50 & 12.0 \\
+\multicolumn{4}{@{}l}{\emph{Paired tags reported together: $|$difference$|$ / total assets (percentage points)}} \\
+Net income & n = 3,838, median 0.043, p95 1.48, p99 3.56, max 37.4 & $>$1\%: 303 & 7.9 \\
+Operating cash flow & n = 417, median 0.035, p95 1.80, p99 4.19, max 6.5 & $>$1\%: 50 & 12.0 \\
 \bottomrule
 \end{tabularx}
 \endgroup
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-\emph{Notes.} Net-income pair: \texttt{ProfitLoss} (consolidated) vs \texttt{NetIncomeLoss} (parent); their difference is the non-controlling interest, and the panel uses the consolidated figure. Operating-cash-flow pair: total vs continuing operations; the tags are not strictly equivalent, because they differ when discontinued operations have cash flows. Equity: 315 firms are locked on the tag including NCI and 228 on the parent-only tag; computed liabilities (total assets minus equity) contain NCI for the latter, while book-to-market uses parent equity first. ``$>$1\%'': differences above 1\% of total assets. Locking: for metrics with non-equivalent tags, each firm keeps its most frequent tag.
+\emph{Notes.} In the paired comparisons, $n$ counts observations, p95 and p99 are the 95th and 99th percentiles, and max is the maximum. Net-income pair: \texttt{ProfitLoss} (consolidated) vs \texttt{NetIncomeLoss} (parent). Their difference is the non-controlling interest, and the panel uses the consolidated figure. Operating-cash-flow pair: total vs continuing operations. The tags differ when discontinued operations have cash flows. Equity: 315 firms are locked on the tag including NCI and 228 on the parent-only tag. Computed liabilities (total assets minus equity) contain NCI for the latter, while book-to-market uses parent equity first. ``$>$1\%'': differences above 1\% of total assets. Locking: for metrics with non-equivalent tags, each firm keeps its most frequent tag.
 \end{minipage}
 \end{table}

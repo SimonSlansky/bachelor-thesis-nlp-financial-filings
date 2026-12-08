@@ -161,8 +161,8 @@ def fig_timeline() -> None:
                 arrowprops=dict(arrowstyle="<->", color="0.4", linewidth=1.0))
     ax.text(-2.0, 0.48, "252 trading days: past return,\nliquidity rule",
             ha="center", va="bottom", fontsize=7.5, color="0.3")
-    ax.text(-4.0, -1.2, "Accounting controls: fiscal year $t$ (reported in this 10-K); "
-            "text variables: Item 1A of this 10-K.  Not to scale.",
+    ax.text(-4.0, -1.2, "Accounting controls use fiscal year $t$ figures. "
+            "Text variables use Item 1A of the same 10-K.  Not to scale.",
             ha="left", va="center", fontsize=7.5, color="0.3")
     _save(fig, "fig_timeline.pdf")
 

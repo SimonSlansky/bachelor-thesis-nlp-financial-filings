@@ -49,9 +49,8 @@ use windows that end on the last trading day before the filing date.
 \includegraphics[width=\textwidth]{img/fig_timeline.pdf}
 \caption{Timing of the variables for the 10-K of fiscal year $t$ (not to
 scale). The outcome window starts two trading days after day~0 and lasts
-$h$ calendar days; pre-filing volatility uses the 60 trading days, and the
-past return and the liquidity rule the 252 trading days, that end on the
-last trading day before the filing date.}
+$h$ calendar days. Pre-filing volatility uses the last 60 trading days
+before filing. The past return and the liquidity rule use the last 252.}
 \label{fig:timeline}
 \end{figure}
 
@@ -75,21 +74,21 @@ checks.
 Every regression for H1, H2 and H3 includes the same baseline vector
 $\mathbf{X}_{i,t}$ of nine controls. The source values are available by day~0. Tag selection, the share-count screen and winsorisation use the retrospective sample.
 \begin{itemize}
-  \item pre-filing volatility $\ln\sigma^{\mathrm{pre}}_{i,t}$: the log of the
+  \item Pre-filing volatility $\ln\sigma^{\mathrm{pre}}_{i,t}$: the log of the
     annualised standard deviation over a window targeting 60 daily returns (at least 40 returns required), ending on the last
-    trading day before the filing date;
-  \item firm size $\ln(\text{Market cap})$: the natural log of the product of the as-traded closing price on the
-    last trading day before filing and the shares outstanding reported in
-    the same 10-K;
-  \item book-to-market: book equity attributable to the parent over market
-    capitalisation (total equity including NCI where parent equity is not
-    reported; Section~\ref{sec:xbrl_tags});
-  \item the past 12-month log return, from adjusted prices over the lookback targeting 252 trading-day returns;
-  \item leverage (total liabilities over total assets), return on assets
+    trading day before the filing date.
+  \item Firm size $\ln(\text{Market cap})$: the natural log of market capitalisation, calculated as the as-traded closing price on the
+    last trading day before filing multiplied by the shares outstanding reported in
+    the same 10-K.
+  \item Book-to-market: book equity attributable to the parent over market
+    capitalisation. If parent equity is unavailable, I use total equity
+    including NCI (Section~\ref{sec:xbrl_tags}).
+  \item Past 12-month log return, calculated from adjusted prices over a window targeting 252 daily returns.
+  \item Leverage (total liabilities over total assets), return on assets
     (consolidated net income over total assets), asset growth (change in assets divided by previous assets), the current
     ratio (current assets divided by current liabilities), and operating cash flow over total assets.
 \end{itemize}
-Several controls address specific alternative explanations. A firm whose shares were already volatile may describe unsettled conditions at length, and volatility may persist after filing \parencite{kogan2009}. A large, diversified firm may need more words to describe its operations while diversification may dampen fluctuations in its returns. A heavily indebted firm may discuss refinancing at length, while fixed debt obligations make the value of its equity more sensitive to business conditions. Weak operating cash flow can prompt a firm to discuss funding pressures and leave it more exposed to unexpected expenses. Comparing firms at similar prior volatility, size, leverage and operating cash flow helps account for these possibilities. Size, valuation, past returns and leverage also feature in earlier risk-disclosure work \parencite{campbell2014}.
+Several controls address specific alternative explanations. Prior volatility predicts subsequent volatility \parencite{kogan2009}. A firm whose shares were already volatile may also describe unsettled conditions at length. A large, diversified firm may need more words to describe its operations while diversification may dampen fluctuations in its returns. A heavily indebted firm may discuss refinancing at length, while fixed debt obligations make the value of its equity more sensitive to business conditions. Weak operating cash flow can prompt a firm to discuss funding pressures and leave it more exposed to unexpected expenses. Comparing firms at similar prior volatility, size, leverage and operating cash flow helps account for these possibilities. \textcite{campbell2014} also use size, book-to-market, stock returns and leverage, though their return window differs from mine.
 
 Accounting and valuation ratios enter in levels. This preserves losses, negative book equity and declines in assets where they occur. The trailing return already equals the logarithm of the ratio of the last to the first available adjusted price in the pre-filing window. The model uses that signed return directly. Dictionary shares and the omission gap also enter in levels, so their changes can be expressed in percentage points.
 
@@ -135,7 +134,7 @@ $\beta^{\text{len}} > 0$ in
 \end{multline}
 Here $\alpha$ is the intercept. The vector $\mathbf{X}_{i,t}$ contains the nine controls, and $\boldsymbol{\gamma}'\mathbf{X}_{i,t}$ is the sum of each control times its coefficient. The two $\beta$ coefficients are the slopes on log length and risk-word density. The fiscal-year effect $\tau_t$ is shared by all filings for year $t$. The disturbance $\varepsilon_{i,t}$ represents the unexplained component of this filing's log volatility. Each model and horizon has its own coefficients and disturbances.
 
-The model accounts for differences in average volatility across industries and fiscal years. Each filing is assigned to the two-digit industry recorded for that firm in that filing year, so firms can move between industry groups if their classification changes. The main sample covers 49 industries; nine firms change industry during the period. Industry and fiscal-year effects are estimated separately.
+The model accounts for differences in average volatility across industries and fiscal years. Each filing is assigned to the two-digit industry recorded for that firm in that filing year, so firms can move between industry groups if their classification changes. The main sample covers 49 industries. Nine firms change industry during the period. Industry and fiscal-year effects are estimated separately.
 
 Length and density enter together because
 length is in the denominator of the density.
@@ -296,13 +295,13 @@ clustering allows residuals of different firms with the same fiscal-year
 label to be correlated. It does not fully capture calendar-time dependence
 that crosses fiscal-year labels. The main tables use large-sample normal-reference $p$-values. The coefficient plots show the estimate plus or minus 1.96 standard errors. For example, the 30-day joint-model length coefficient is 0.05335 with a two-way standard error of 0.01179, giving a test statistic of 4.52.
 
-The sample spans only 15 fiscal years, so conventional tests may overstate precision \parencite{cameron2008}. As a second check on H1 and H2 at 30 days, I report wild cluster bootstrap $p$-values for each text coefficient in specifications (4) and (5), under both industry and firm fixed effects. Each coefficient is tested separately against the null that it equals zero, with the other regressors retained. Before bootstrapping, the outcome and regressors are adjusted for the relevant fixed effects, so those effects are partialled out rather than re-estimated in each draw. The null is imposed when generating the bootstrap samples. In each of 9{,}999 draws, every fiscal year receives one random multiplier from Webb's symmetric six-point distribution; the same multiplier applies to all filings in that year. The test statistic is recalculated for each draw, and the bootstrap $p$-value is the share of draws with a statistic at least as extreme as the observed one. These bootstrap tests cluster by fiscal year only. The main two-way standard errors additionally allow residuals from the same firm to be correlated across years. Table~\ref{tab:inference} reports both sets of results.
+The sample spans only 15 fiscal years, so conventional tests may overstate precision \parencite{cameron2008}. As a second check on H1 and H2 at 30 days, I report wild cluster bootstrap $p$-values for each text coefficient in specifications (4) and (5), under both industry and firm fixed effects. Each coefficient is tested separately against the null that it equals zero, with the other regressors retained. Before bootstrapping, the outcome and regressors are adjusted for the relevant fixed effects, so those effects are partialled out rather than re-estimated in each draw. The null is imposed when generating the bootstrap samples. In each of 9{,}999 draws, every fiscal year receives one random multiplier from the symmetric six-point distribution proposed by \textcite{webb2023}. All filings in that year share the same multiplier. The test statistic is recalculated for each draw, and the bootstrap $p$-value is the share of draws with a statistic at least as extreme as the observed one. These bootstrap tests cluster by fiscal year only. The main two-way standard errors additionally allow residuals from the same firm to be correlated across years. Table~\ref{tab:inference} reports both sets of results.
 
 The text variables enter without winsorisation. Table~\ref{tab:summary} 
 reports their distributions.
 
 \paragraph{Sample.} The 30-day estimation sample has 5{,}775 firm-years from
-512 firms; the same firm-years enter the 365-day models.
+512 firms. The same firm-years enter the 365-day models.
 Table~\ref{tab:attrition} in Appendix~\ref{app:variables} shows how the sample
 is built, from the SEC ticker list down to this sample.
 

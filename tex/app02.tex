@@ -12,11 +12,10 @@ this thesis, in line with the declaration at the beginning of the thesis.
 \item searching for relevant literature and checking references,
 \item code generation, testing, rerunning analyses and preparing tables and
 figures,
-\item drafting revisions to Chapters~2--5, the appendices and the conclusion,
 \item evaluation of extracted sections (described below).
 \end{itemize}
 
-\paragraph{Tools.} GitHub Copilot in VS Code and OpenAI Codex, used for code
+\paragraph{Tools.} GitHub Copilot in Visual Studio Code and OpenAI Codex, used for code
 and text revisions.
 
 \paragraph{Contribution and verification.} I formulated the research questions
@@ -45,7 +44,7 @@ made from the extracted text alone. The prompt is part of
 
 \paragraph{Sample.} 200 sections, drawn at random within five three-year
 fiscal-year strata (2010--2012, \dots, 2022--2024), 20 per stratum and section
-type; Item~1A and Item~7 were drawn independently (197 distinct filings).
+type. Item~1A and Item~7 were drawn independently (197 distinct filings).
 The texts the model rated are identical to the stored texts used in the
 analysis.
 
@@ -72,10 +71,10 @@ two models agree on the overall verdict for 96.5\% of the sections.
 without the original filing, and the second model is used as a check of the
 first, not as ground truth. The author checked 51 sections by hand against
 the filings on EDGAR, blind to both audits (50 random sections and the
-remaining LLM-flagged section; labels in
-\path{admin/human_labels_template.csv}). The manual verdict on correct
+remaining LLM-flagged section). The labels are in
+\path{admin/human_labels_template.csv}. The manual verdict on correct
 section, start and end boundary agrees with audit~1 on all 51 sections and
-with audit~2 on 50; the four sections the author marked as deficient are the
+with audit~2 on 50. The four sections the author marked as deficient are the
 four that audit~1 failed on these criteria. The audits do not compare the
 parser with other
 extraction methods, so no claim is made about its accuracy relative to

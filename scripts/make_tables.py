@@ -91,7 +91,7 @@ def summary():
               r"30-calendar-day window starting two trading days after the 10-K filing day. "
               r"$\sigma^{\mathrm{pre}}$: the same over the 60 trading days before filing. "
               r"Financial ratios, book-to-market and the past return are winsorised at the 1st/99th "
-              r"percentiles of this sample; the text variables are not winsorised. "
+              r"percentiles of this sample. The text variables are not winsorised. "
               rf"The maximum RiskDensity is {s.loc['risk_1a','max']:.4f}.")
     L += [r"\end{table}"]
     write("summary_statistics", L)
@@ -198,7 +198,7 @@ def horizons():
           r"Within $R^2$ (col.\ 5) & " + " & ".join(f"{r.r2_within:.3f}" for r in rr) + r" \\",
           r"\bottomrule", r"\end{tabular}"]
     L += note(r"Each column re-estimates the specification with $\ln\sigma^{[h]}_{i,t,\mathrm{post}}$ as the "
-              r"dependent variable; common controls, industry and year FE. " + FE_NOTE + SIG)
+              r"dependent variable. All models include the same controls and industry and year FE. " + FE_NOTE + SIG)
     L += [r"\end{table}"]
     write("horizons", L)
 
@@ -312,8 +312,8 @@ def variance_decomp():
         L.append(f"{LAB[x['var']]} & {n_(x.n)} & {x.sd_total:.4f} & {x.sd_within:.4f} & "
                  f"{x.share_within:.3f} & {x.share_within_net_of_year:.3f}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    L += note(r"Within share: variance of the deviation from the firm mean over the total variance; "
-              r"the last column first removes fiscal-year means. 30-day estimation sample "
+    L += note(r"Within share: variance of the deviation from the firm mean over the total variance. "
+              r"The last column first removes fiscal-year means. 30-day estimation sample "
               r"(omission: H3 sample).")
     L += [r"\end{table}"]
     write("variance_decomposition", L)
@@ -366,7 +366,7 @@ def silence_robust():
             cells += [f"{cell(r.coef, r.p)} {tcell(r.t)}", n_(r.n)]
         L.append(f"{lab} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}}"]
-    L += note(r"H3 specification with one change per row; coefficient on the (modified) omission "
+    L += note(r"Each row changes one part of the H3 model and reports the coefficient on the omission "
               r"measure. The $t$-statistics use firm and fiscal-year clusters. " + SIG)
     L += [r"\end{table}"]
     write("silence_robust", L)
@@ -448,7 +448,7 @@ def attrition():
         L.append(f"{st} & {int(x.firms):,} & {n_(x.firm_years)}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     L += note(r"The 1{,}000 firms are the first 1{,}000 rows of the SEC \texttt{company\_tickers.json} "
-              r"list as stored in the repository (2026-10-12); the universe file holds the 548 firms "
+              r"list as stored in the repository (2026-10-12). The universe file holds the 548 firms "
               r"that passed these filters in the original run. Each estimation-sample row applies one "
               r"more requirement.")
     L += [r"\end{table}"]
@@ -474,16 +474,16 @@ def tag_tables():
                  f"{int(x.firms_with_multiple_tags)} firms with $>1$ tag &" + r" \\")
     L += [r"\midrule", r"\multicolumn{4}{l}{\emph{Paired tags reported together: $|$difference$|$ / total assets (pp)}} \\"]
     for _, x in o.iterrows():
-        L.append(f"{nm[x.metric]} & n = {int(x.n_both):,}; median {x.median_pp:.3f}; p95 {x.p95_pp:.2f}; "
-                 f"p99 {x.p99_pp:.2f}; max {x.max_pp:.1f} & $>$1\\%: {int(x.n_material)} & "
+        L.append(f"{nm[x.metric]} & n = {int(x.n_both):,}, median {x.median_pp:.3f}, p95 {x.p95_pp:.2f}, "
+                 f"p99 {x.p99_pp:.2f}, max {x.max_pp:.1f} & $>$1\\%: {int(x.n_material)} & "
                  f"{100 * x.share_material:.1f}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    L += note(r"Net-income pair: \texttt{ProfitLoss} (consolidated) vs \texttt{NetIncomeLoss} (parent); "
-              r"their difference is the non-controlling interest, and the panel uses the consolidated "
-              r"figure. Operating-cash-flow pair: total vs continuing operations; the tags are not "
+    L += note(r"Net-income pair: \texttt{ProfitLoss} (consolidated) vs \texttt{NetIncomeLoss} (parent). "
+              r"Their difference is the non-controlling interest, and the panel uses the consolidated "
+              r"figure. Operating-cash-flow pair: total vs continuing operations. The tags are not "
               r"strictly equivalent, because they differ when discontinued operations have cash flows. "
-              r"Equity: 315 firms are locked on the tag including NCI and 228 on the parent-only tag; "
-              r"computed liabilities (total assets minus equity) contain NCI for the latter, while "
+              r"Equity: 315 firms are locked on the tag including NCI and 228 on the parent-only tag. "
+              r"Computed liabilities (total assets minus equity) contain NCI for the latter, while "
               r"book-to-market uses parent equity first. ``$>$1\%'': differences "
               r"above 1\% of total assets. Locking: for metrics with non-equivalent tags, each firm keeps "
               r"its most frequent tag.")
@@ -518,7 +518,7 @@ def timing_table():
               rf"{int(t['firms_non_dec_fye'])} of the 512 firms have a fiscal year that does not end in "
               rf"December. {100 * t['share_filed_calendar_year_after_fy']:.1f}\% of the 10-Ks are filed in the "
               r"calendar year after the fiscal year, and the filings of one fiscal year span a median of "
-              rf"{t['median_calendar_span_of_fy_filings_days']:.0f} calendar days; the filings fall in "
+              rf"{t['median_calendar_span_of_fy_filings_days']:.0f} calendar days. The filings span "
               rf"{int(t['filing_calendar_months_distinct'])} distinct calendar months.")
     L += [r"\end{table}"]
     write("timing", L)

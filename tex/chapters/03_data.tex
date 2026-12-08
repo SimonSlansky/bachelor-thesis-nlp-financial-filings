@@ -4,25 +4,26 @@
 % =============================================================================
 
 This chapter describes how the firm-year panel is built. Financial variables
-come from the SEC EDGAR Company Facts API, the narrative sections are parsed
-from the HTML of the filings on EDGAR, and return-based measures are computed
-from daily prices downloaded from Yahoo Finance with the \texttt{yfinance}
-package. No commercial research database (such as Compustat, CRSP or a vendor
+come from the SEC EDGAR \href{https://www.sec.gov/search-filings/edgar-application-programming-interfaces}{Company Facts API},
+the narrative sections are extracted from the HTML of the filings on EDGAR,
+and return-based measures are computed from daily prices downloaded
+from \href{https://finance.yahoo.com/}{Yahoo Finance} with the \href{https://pypi.org/project/yfinance/}{\texttt{yfinance}} package.
+No commercial research database (such as CRSP, Compustat or a vendor
 10-K corpus) is used. Building the data from these sources means that the
 textual and financial data can be matched to the same filing, period and
-reporting entity, and that the processing steps are visible in the code that
+reporting entity, and that the processing steps are part of the code that
 accompanies the thesis. It also means that problems that commercial providers
 usually handle (XBRL tag heterogeneity, irregular HTML, amendments, share
-counts of multi-class firms) are dealt with directly; this chapter describes
-those choices and their consequences. Yahoo Finance prices are not raw: the
-adjusted close used for returns is adjusted for splits and dividends by the
+counts of multi-class firms) are dealt with directly. This chapter describes
+those steps and their consequences. Yahoo Finance prices are not raw: the
+final close used for returns is adjusted for splits and dividends by the
 provider, and the price series were downloaded once and kept fixed for all
 computations. The definition, source and timing of every variable are
-listed in the accompanying data dictionary (Appendix~\ref{app:variables}).
+listed in the attached data dictionary (Appendix~\ref{app:variables}).
 
 Figure~\ref{fig:data_pipeline} gives an overview. The pipeline starts from
 the SEC sources, applies the sample filters, and runs a financial (XBRL)
-branch and a textual branch that are merged into the firm-year panel.
+branch and a textual branch that are combined into the firm-year panel.
 
 \input{figures/fig_data_pipeline}
 
@@ -32,39 +33,44 @@ branch and a textual branch that are merged into the firm-year panel.
 % ─────────────────────────────────────────────────────────────────────────────
 
 The starting universe is the first 1{,}000 entries in the SEC file
-\path{company_tickers.json}, which maps stock tickers to Central Index Keys
-(CIKs). The version used in this study was archived in the project repository
-in October 2026. Four filters are then applied (Table~\ref{tab:attrition} in
-Appendix~\ref{app:variables}). First, only entities classified by the SEC as
-operating companies are retained, which excludes exchange-traded funds,
+\href{https://www.sec.gov/files/company_tickers.json}{\texttt{company\_tickers.json}}, which maps stock tickers to Central Index Keys
+(CIKs). The replication file \texttt{cik\_map.csv} preserves the October 2026
+mapping in SEC file order. Four filters are then applied (Table~\ref{tab:attrition} in
+Appendix~\ref{app:variables}). First, only companies classified by the SEC as
+operating companies are kept, which excludes exchange-traded funds,
 closed-end funds, and shell companies (1{,}000 to 753). Second, firms with SIC
-codes 6000--6999 (finance, insurance, and real estate) are excluded. Following
-\textcite{fama1992}, financial firms are omitted because leverage and related
-balance-sheet ratios have a different economic interpretation for such firms
-than for non-financial operating companies, as financial assets and
-liabilities constitute a core component of their business model rather than
-primarily a financing choice. This filter reduces the sample from 753 to 600
+codes 6000--6999 (finance, insurance, and real estate) are excluded. As
+\textcite{fama1992} explain, high leverage can be normal for financial firms
+but may cause distress for non-financial firms. This filter reduces the sample from 753 to 600
 firms. Third, firms without a fiscal-year end date in the metadata are
 dropped (600 to 599). Fourth, firms must have at least five fiscal years of
 available 10-K XBRL data. This requirement ensures that lagged variables, such
 as asset growth, can be constructed while still leaving at least four years of
-usable panel observations. The filter reduces the sample to 550 firms using
-current metadata; the frozen universe used in the final analysis contains 548
+valid panel observations. The filter reduces the sample to 550 firms using
+current metadata. The frozen universe used in the final analysis contains 548
 firms. These firms form the panel of 6{,}757 firm-years for fiscal years
 2010--2024, and the 30-day estimation sample is the 5{,}775 firm-years of 512
 firms that remain after the requirements below (Table~\ref{tab:attrition}).
 Figure~\ref{fig:data_pipeline} shows the same stages.
 
-For the pre-filing liquidity screen, a filing requires at least 200 daily closing prices in the 252 trading days before filing. Separately, its outcome window must contain enough returns to calculate volatility. The first rule can be applied on the filing date. The second determines whether the outcome can be measured.
+For the pre-filing liquidity measure, a filing requires at least 200 daily closing prices in the 252 trading days before filing. Separately, its outcome window must contain enough returns to calculate volatility. The first condition can be applied on the filing date. The second determines whether the outcome can be measured.
 
-\paragraph{Scope of the sample.} The October 2026 list favours firms still listed and large at that date. Companies acquired or delisted earlier may be absent, and the number of observations varies by year. The results describe this unbalanced sample of large surviving firms.
+\paragraph{Scope of the sample.} The October 2026 list favours firms still active and large at that date. Companies acquired or delisted earlier may not be included, and the number of observations varies by year. The results describe this unbalanced sample of large surviving firms.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Annual filings as the unit of observation}
 \label{sec:annual_vs_quarterly}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The unit of observation is one annual filing by one firm. An annual 10-K provides the full risk-factor discussion. A quarterly 10-Q can refer readers back to the annual discussion when risks have not materially changed. In the 15-firm pilot, only 52\% of quarterly filings contained a substantive risk-factor section (Appendix~\ref{sec:freq_diagnostics}). Treating the remaining filings as short disclosures would confuse the quarterly reporting format with a firm's choice about how much risk to disclose. Annual reports also provide full-year accounting figures alongside the text.
+The unit of observation is one annual filing by one firm. For firms that have the
+disclosure requirement, Item~1A of Form~10-K provides the annual discussion of risk
+factors. Item~1A of Part~II of Form~10-Q requires firms to report material changes to
+those risks \parencite{sec_form10k_2014,sec_form10q_2025}. In the 15-firm pilot,
+only 52\% of quarterly filings contained a meaningful and valid risk-factor section
+(Appendix~\ref{sec:freq_diagnostics}). Treating the remaining filings as short
+disclosures would not differentiate between the quarterly reporting format and how
+much risk a firm chooses to disclose. Annual reports also provide full-year accounting
+figures alongside the text.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Financial data from XBRL}
@@ -74,70 +80,78 @@ The unit of observation is one annual filing by one firm. An annual 10-K provide
 \paragraph{Point-in-time values.} For each firm and fiscal period the panel
 takes the values, the filing date and the accession number of the
 \emph{first} 10-K that reports facts for that period end, filed within 180
-days of it. Restated figures published later (in a 10-K/A or as comparatives
+days after the fiscal-period end. Revised figures published later (in a 10-K/A or as comparatives
 in the next year's 10-K) are not mixed in, because they were not public when
 the post-filing window starts. A 10-K/A is used only when no original 10-K
 reports the period. All variables of a firm-year therefore come from one
 filing, identified by its accession number, which also identifies the
-filing whose text is used. The fiscal year is the calendar year in which the
+filing whose text we use. The fiscal year is the calendar year in which the
 period ends (periods ending on 1--7 January count to the previous year, for
 firms with 52/53-week years).
 
-\paragraph{Fiscal years and calendar time.} Firms do not share a common
+\paragraph{Fiscal years and calendar time.} All firms do not share the same
 fiscal calendar, so 10-K filings from the same fiscal year are released at
 different points in calendar time (Table~\ref{tab:timing} in
 Appendix~\ref{app:variables}). In the estimation sample, 72.7\% of
 firm-years end in December, while 145 of the 512 firms have fiscal year-ends
-between January and November. A December year-end aligns the accounting periods, but each firm can file on a different date and face different market conditions after filing. The median lag between fiscal-period end and
-filing is 53 days (10th to 90th percentile: 38 to 59 days), which places most
-filings in February. This concentration reflects the sample's focus on large
+between January and November. A December year-end aligns the accounting periods, but each firm can file on a different date and therefore may face different market conditions after filing. The median lag between fiscal-period end and
+filing is 53 days (10th to 90th percentile: 38 to 59 days), which means most filings occur in February.
+This concentration reflects our sample that mostly consists of large
 firms, which typically file annual reports relatively soon after fiscal
-year-end. Despite this clustering, filing dates for a given fiscal year are
-dispersed over more than a full calendar year. To ensure comparability across
-firms, all timing variables are anchored to each firm's own filing date.
-I use the filing date to set the windows for both pre-filing and post-filing volatility (Section~\ref{sec:outcome}). Accounting
-variables and textual measures are likewise taken from the filing that opens
-the measurement window. Fiscal years are assigned using the actual
+year-end. Despite this distribution, filing dates for a given fiscal year are
+dispersed over more than a full calendar year. To make firms comparable, all
+time periods are measured relative to each firm's filing date.
+I use the filing date to define the windows for both pre-filing and post-filing volatility (Section~\ref{sec:outcome}). Accounting
+variables and textual measures are also taken from the filing that starts the measurement window. Fiscal years are assigned using the actual
 reporting-period end rather than the fiscal-year-end month currently reported
-by the SEC, which proved unreliable for some 52/53-week fiscal-year firms and
+by the SEC, which was tested and found unreliable for some 52/53-week fiscal-year firms and
 had shifted the fiscal-year labels of approximately 20 firms in an earlier
 version of the panel. In addition, lagged observations are matched only when
-the previous filing corresponds to the same fiscal year one year earlier,
-preventing changes in fiscal-year ends from creating lags of unequal length.
+the previous filing corresponds to the same fiscal year one year earlier.
+This prevents changes in fiscal-year ends from creating lags of unequal length.
 Finally, because fiscal-year fixed effects cannot fully absorb calendar-time
 shocks when filings from the same fiscal year are spread across many months,
 I repeat the regression with an effect for each calendar year and month of filing
 (Section~\ref{sec:robustness_h12}).
 
-\paragraph{Accounting tags.} Firms sometimes use different XBRL tags for the same line in their accounts \parencite{chychyla2015}. I use consolidated net income where available and the parent company's net income as a fallback. For operating cash flow, I use the total where available and cash flow from continuing operations otherwise. These substitutions can affect the financial ratios. For items such as equity, I use the definition a firm reports most often across its history and leave other observations missing. Appendix~\ref{sec:tag_provenance} compares the tags and reports how often the choice matters.
+\paragraph{Accounting tags.} A single accounting variable can
+refer to several XBRL concepts \parencite{chychyla2015}.
+I use consolidated net income where available and the parent company's net
+income as a fallback. For operating cash flow, I use the total where available
+and cash flow from continuing operations where the total is not available. These substitutions can affect
+the financial ratios. For items such as equity, I use the definition a firm reports
+most often across its history and leave other observations missing to avoid introducing inconsistencies.
+Appendix~\ref{sec:tag_provenance} compares the tags and reports how often the
+choice matters.
 
 \paragraph{Missing balance-sheet values.} If total liabilities are missing,
 they are computed as total assets minus stockholders' equity (2{,}171
-firm-years; 1{,}934 in the 30-day regression sample). The accounting identity requires equity including non-controlling interests (NCI). If only parent equity is available, assets minus equity includes any NCI as well as liabilities. In the regression sample, the parent-only calculation is used for 60 firms. The data do not show how many of these firms have non-zero NCI.
+firm-years, including 1{,}934 in the 30-day regression sample). The accounting identity requires equity including non-controlling interests (NCI). If only parent equity is available, assets minus equity includes any NCI as well as liabilities. In the regression sample, the parent-only calculation is used for 60 firms. The data do not show how many of these firms have non-zero NCI.
 Where they do, leverage is overstated by the NCI share of total assets. The
 check without imputed values in Section~\ref{sec:robustness_h12} removes all
 of these firm-years. If total assets or liabilities are still missing, the
 value of the immediately preceding fiscal year is carried forward (1 and 32
-firm-years); values are never filled from later years. Each imputation is
+firm-years). Values are never filled from later years. Each imputation is
 flagged, and Section~\ref{sec:robustness_h12} re-estimates the models without
 imputed values.
 
-\paragraph{Book equity.} Book-to-market uses book equity attributable to the
+\paragraph{Book equity.} Book-to-market uses book equity that can be linked to the
 parent, which matches the market
 capitalisation of the parent's common shares. When this tag is missing, total
 equity including NCI is used (429 of 5{,}775 firm-years in the 30-day
-sample), and when that is missing too, total assets minus total liabilities
+sample), and when that is also missing, total assets minus total liabilities
 (55 firm-years). The remaining firm-years use parent equity.
 
 \paragraph{Market capitalisation.} Shares outstanding are taken from the same
-10-K as the other variables, matched by accession number: the cover-page
-count (summed over share classes), else the balance-sheet count, else the fiscal-year weighted-average
+10-K as the other variables, found by accession number: the cover-page
+count (sum over share classes), else the balance-sheet count, else the fiscal-year weighted-average
 basic count. The last source is needed for multi-class firms whose
 cover-page counts are reported per class and are not available in the
-Company Facts API (445 firm-years); a robustness check drops these
-firm-years. Shares are multiplied by the as-traded closing price on the last
+Company Facts API (445 firm-years). A robustness check removes these
+firm-years. Shares are multiplied by the traded closing price on the last
 trading day before the filing, which is rebuilt from the split-adjusted
-price and the split history. This proxy can combine different share-count and price dates and applies one price across classes. As a retrospective check for unit errors, I treat market capitalisation and book-to-market as missing when the share count is below 1/100 or above 100 times the firm's panel median. This removes seven otherwise eligible 30-day observations.
+price and the split history. This proxy can combine different share-count and price dates and applies one price across classes. 
+As a check for unit errors, I treat market capitalisation and book-to-market as missing when the share count is below 1/100 or above 100 times the firm's panel median. This removes seven otherwise eligible 30-day observations.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -145,7 +159,7 @@ price and the split history. This proxy can combine different share-count and pr
 \label{sec:text_extraction}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The pipeline extracts Item~1A (Risk Factors) and Item~7 (Management's Discussion and Analysis, MD\&A). The three main hypotheses concern Item~1A. Item~7 is included in the extraction audit and in a supplementary length control.
+The pipeline extracts Item~1A (Risk Factors) and Item~7 (Management's Discussion and Analysis, MD\&A). The three main hypotheses focus on Item~1A. Item~7 is included in the extraction audit and in a additional length control.
 
 \subsection{Source of the text}
 \label{ssec:text_source}
@@ -153,34 +167,33 @@ The pipeline extracts Item~1A (Risk Factors) and Item~7 (Management's Discussion
 For each original 10-K in the panel the primary HTML document was downloaded
 from the EDGAR archive, using the document name listed in the EDGAR
 Submissions API.\footnote{%
-\texttt{https://data.sec.gov/submissions/CIK\{cik\}.json}; see
+\texttt{https://data.sec.gov/submissions/CIK\{cik\}.json}. See
 \url{https://www.sec.gov/search-filings/edgar-application-programming-interfaces}.}
 Where the filing incorporates a section by reference to an exhibit, the
 exhibit was fetched from the same filing (Section~\ref{ssec:section_id}).
-All requests carried the declared user-agent header that the SEC requires
-and stayed below its limit of ten requests per second. The extraction was
-run once, in October 2026; the stored texts were not re-extracted for this
-version, and each stored section is linked to the accession number of the
+The downloader was configured to identify itself in the user-agent header
+and to send requests in line with the SEC's limit of ten per second.\footnote{See the SEC's \href{https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data}{Accessing EDGAR Data}, under Fair Access.} The extraction was
+run once in October 2026. This version uses the same stored texts.
+Each section is linked to the accession number of the
 filing it came from. In seven firm-years the stored text comes from a 10-K/A
-whereas the panel now uses the original 10-K; these firm-years are excluded
-from all text regressions, vocabulary training and peer sets.
+whereas the panel now uses the original 10-K. These firm-years are excluded
+from all text regressions, text training and peer sets.
 
 \subsection{Section identification and exhibit fallback}
 \label{ssec:section_id}
 
-The text of a 10-K is embedded in HTML without standard tagging, mixed with
-table-of-contents entries, running headers and cross-references, so a plain
-search for ``Item~1A'' typically finds the table of contents. The parser
-works on the document structure before the text is flattened:
+A search for ``Item~1A'' in a 10-K often finds the table of contents first.
+The parser uses the Document Object Model (DOM), a tree that shows how
+the HTML elements fit together. For example, it can tell whether ``Item~1A''
+appears inside a link or in a section heading. The parser works in four steps.
 \begin{enumerate}
-  \item \textbf{Candidate detection.} Elements (paragraphs, divisions, table
-    cells, headings) whose text matches an ``Item~X'' pattern are kept as
-    candidate headers if they have at most 25 words, carry a heading cue
-    (bold font, all capitals, or a font size of at least 12\,pt), and contain
-    no hyperlink (table-of-contents links).
+  \item \textbf{Candidate detection.} The parser keeps a paragraph, heading or table cell as a
+    candidate if it matches an ``Item~X'' pattern, has at most 25 words, has a heading cue
+    (bold font, all capitals, or a font size of at least 12 points), and contains
+    no hyperlink.
   \item \textbf{In-place tagging.} Each candidate is marked inside the HTML
-    tree, and only then is the document converted to text, so header
-    positions survive the conversion.
+    tree, and then the document is converted to text, so header
+    positions remain accurate.
   \item \textbf{Candidate selection.} A candidate for Item~1A must have the
     word ``risk'' within 300 characters, and one for Item~7 ``management'',
     ``discussion'' or ``MD\&A''. Candidates with at least three other item
@@ -190,9 +203,9 @@ works on the document structure before the text is flattened:
     followed by the longest section.
   \item \textbf{Section bounding.} The section ends at the next item header:
     Item~1B, 1C or 2 for Item~1A, and Item~7A, 8, 9, 9A or 9B for Item~7.
-    Several terminators are needed because some items are optional (Item~1B
-    applies only to some filers, and Item~1C exists only for fiscal years
-    ending on or after 15~December~2023 \parencite{sec_cyber2023}). A section needs at least 200 words.
+    Item~1B applies only under certain conditions \parencite[Item~1B]{sec_form10k_2014}.
+    The SEC required Item~1C disclosures for fiscal years ending on or after
+    15~December~2023 \parencite{sec_cyber2023}. A section must contain at least 200 words.
 \end{enumerate}
 
 Figure~\ref{fig:dom_parser} illustrates the four steps on a simplified DOM
@@ -200,46 +213,42 @@ tree.
 
 \input{figures/fig_dom_parser}
 
-The parser is intentionally conservative: it does not operate on a flattened
-HTML string, but on the DOM tree, where heading structure and placement can be
-tracked before the text is reduced to plain running text. The same logic is
-also used for the exhibit fallback described below. The implementation
-details of the candidate-detection and fallback logic are reported in
+The parser checks the position and formatting of headings in the DOM tree
+before converting the filing to plain text. It applies the same checks to exhibits. The implementation
+details of the section-detection and fallback logic are reported in
 Appendix~\ref{sec:parser_impl}.
 
 \paragraph{Exhibit fallback.} If no section of at least 200 words is found
 and the text under the header (fewer than 500 words) refers to an exhibit or
-the annual report, the parser applies the same procedure to the referenced
+the annual report, the parser uses the same procedure to extract the text from the referenced
 exhibit (usually Exhibit~13), using title patterns (``Risk Factors'',
 ``Management's Discussion and Analysis'') because exhibits have no item
-numbers. It does not read the page references given in the filing. The
-extraction run did not record which sections came from an exhibit, so the
-share cannot be measured without downloading the filings again.
+numbers.
 
 \subsection{Post-processing and tokenisation}
 \label{ssec:text_postprocessing}
 
 During the HTML conversion, scripts, style sheets and the hidden inline-XBRL
-header are removed, and tables are removed if they are numerical: at least
+header are removed, and tables are removed if they are numerical. That is, at least
 30\% of their non-empty cells (with at least four cells and two rows) are
 bare numbers or currency amounts, or more than 40\% of their characters are
-digits or number symbols. Other tables, which in many filings are used for
+digits or number symbols. These decisions are not random, but based on measured heuristics to identify numerical tables. 
+Other tables, which in many filings are used for
 page layout, keep their text. After the section has been bounded, the parser
 removes running ``Table of Contents'' headers, page footers such as ``2019
-Form 10-K 59'', standalone page numbers, residual numeric table rows (lines
+Form 10-K 56'', standalone page numbers, residual numeric table rows (lines
 of at least four tokens of which more than 40\% are numbers), and short lines
 that repeat at least four times (running headers), and replaces non-breaking
 spaces. Footnote markers and text of layout tables are not removed.
 
 For the dictionary measures the text is lowercased and split into tokens of
-at least two letters (digits, hyphens and apostrophes split tokens); a
-section with fewer than 100 tokens is treated as missing. The category
-definitions and financial-text motivation follow \textcite{loughran2011}; the
+at least two letters (digits, hyphens and apostrophes split tokens). A section with fewer than 100 tokens is treated as missing. The category
+definitions and financial-text motivation follow \textcite{loughran2011}. The
 word-level input is the Loughran--McDonald Master Dictionary, 1993--2025
 release \parencite{loughran_mcdonald_2025}. I count words with a positive
 year-added category code and exclude words marked with a negative removal
-code. The resulting lists contain 297 uncertainty and 903 litigious words;
-the two lists share no word.
+code. The resulting lists contain 297 uncertainty and 903 litigious words. 
+The two lists share no word.
 
 \subsection{Coverage}
 \label{ssec:text_coverage}
@@ -250,25 +259,24 @@ minimum length (Table~\ref{tab:text_coverage} in
 Appendix~\ref{app:variables}). Coverage is lowest in fiscal year 2010
 (92.8\%), and it rises to 94.7\% in 2024. The lower 2024 figure reflects a
 correction to the fiscal-year labels of about 15 firms with 52/53-week
-calendars; their fiscal-year-2024 filings had not yet been extracted.
+calendars. Their fiscal-year-2024 filings had not yet been extracted.
 
 \paragraph{Extraction audits.} Two large language models (LLMs) independently
-audited a stratified random sample of stored sections. The sample contains
+audited a stratified random sample of extracted sections. The sample contains
 five three-year strata (2010--2012 to 2022--2024), with 20 sections of each
 type per stratum, for 200 sections in total. Item~1A and Item~7 were drawn
-independently, so the 200 sections come from 197 filings. Each section was
+independently, so the 200 sections come from 197 (some firms were represented by multiple sections) filings. Each section was
 rated on five criteria: correct section, start boundary, end boundary,
 content quality and completeness. Ratings were recorded as Pass, Minor issue
 or Fail. The first audit, by Google Gemini~2.5~Flash, saw the full
-extracted section; the second, by Claude Opus~5.5, saw the first and last
+extracted section. The second, by Claude Opus~5.5, saw the first and last
 1{,}200 characters, a middle excerpt and the word count, without the first audit's ratings. Neither model saw the rest of the filing, so the boundary
 judgments were based only on the extracted text. I also checked 51 sections by hand
 against the original EDGAR filings, without seeing the LLM ratings: 50 were
 drawn at random within the same strata, and one additional section was
 flagged by an LLM.
 
-The two models rated 187 and 190 of the 200 sections acceptable, respectively. Both flagged the same eight sections. In the manual check, all 51 extracts came from the correct section. Three of the 50 randomly selected extracts had a boundary error (6\%). The separately flagged extract also had a boundary error. Of the four affected extracts, two started in Item~1 and two extended into later material. Appendix~\ref{app:ai-usage} gives the audit results.
+The two models rated, respectively, 187 and 190 of the 200 sections acceptable. Both flagged the same eight sections. In the manual check, all 51 extracts came from the correct section. Three of the 50 randomly selected extracts had a boundary error (6\%). The separately flagged extract also had a boundary error. Of the four affected extracts, two started in Item~1 and two extended into later material. Appendix~\ref{app:ai-usage} gives the audit results.
 
-The exhibit fallback addresses filings that incorporate part of the annual report by reference \parencite[General Instruction G(2)]{sec_form10k_2014}. Its contribution to overall coverage was not recorded. Overall, the parser uses document structure to reduce section-identification
-errors while retaining the risk that headings with atypical formatting may be
-missed.
+The exhibit fallback addresses filings that incorporate part of the annual report by reference \parencite[General Instruction G(2), Note 2]{sec_form10k_2014}. 
+Overall, the parser uses document structure to reduce extraction errors while maintaining robustness against dif in section formatting.

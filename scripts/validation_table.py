@@ -140,7 +140,7 @@ def main():
         L.append(f"    \\quad FY {x['era']} & \\multicolumn{{6}}{{l}}{{{tot} of {nn}}} \\\\")
     both = "" if ag is None else (
         f" Both audits fail the same {int(ag.loc['all', 'both_fail'])} sections on the overall"
-        f" criterion; {int(ag.loc['all', 'gemini_only_fail'])} fail only under Gemini and"
+        f" criterion. Another {int(ag.loc['all', 'gemini_only_fail'])} fail only under Gemini and"
         f" {int(ag.loc['all', 'claude_only_fail'])} only under Claude.")
     hp = RES / "validation_agreement.csv"
     if hp.exists():
@@ -152,7 +152,7 @@ def main():
         for lab, key in (("Correct section", "correct_section"), ("Start boundary", "start_ok"),
                          ("End boundary", "end_ok"), ("All three", "all")):
             g, c = hm.loc[("gemini", key)], hm.loc[("claude", key)]
-            L.append(f"    \\quad {lab} & \\multicolumn{{3}}{{l}}{{{int(g['human_fail'])} deficient;"
+            L.append(f"    \\quad {lab} & \\multicolumn{{3}}{{l}}{{{int(g['human_fail'])} deficient,"
                      f" agrees with Gemini {100 * g['agreement']:.1f}\\%}} & "
                      f"\\multicolumn{{3}}{{l}}{{agrees with Claude {100 * c['agreement']:.1f}\\%}} \\\\")
         both += (f" Manual check: error rate on the {int(a['n_random'])} random sections"
@@ -160,13 +160,13 @@ def main():
                  f"{100 * a['ci_hi']:.1f}\\%), against the original filings, blind to both audits.")
     L += [r"    \bottomrule", r"  \end{tabular}",
           r"  \begin{minipage}{0.95\linewidth}\vspace{4pt}\footnotesize",
-          r"  \emph{Notes.} Strict = rated Pass; lenient = Pass or Minor issue."
+          r"  \emph{Notes.} The strict measure counts only Pass ratings. The lenient measure also counts Minor issues."
           r" The sample is stratified into five three-year fiscal-year strata"
-          r" with 20 sections per stratum and section type; Item~1A and Item~7"
+          r" with 20 sections per stratum and section type. Item~1A and Item~7"
           rf" were drawn independently ({n_filings} distinct filings)."
           rf" {int(r['empty_extraction'].sum())} sections with no extracted text"
           r" are counted as Fail on every criterion. Gemini saw the whole extracted"
-          r" section; Claude saw its first and last 1{,}200 and a middle 600 characters"
+          r" section. Claude saw its first and last 1{,}200 and a middle 600 characters"
           r" and the word count, blind to the Gemini verdicts. Neither saw the"
           r" surrounding filing. Agreement and Cohen's $\kappa$ on acceptable (1)"
           r" versus Fail (0). Wilson score intervals." + both,
