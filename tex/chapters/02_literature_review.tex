@@ -22,28 +22,25 @@ disclosure can be associated with higher, rather than lower, subsequent
 volatility.
 
 \textcite{campbell2014} examine the information content of mandatory
-risk-factor disclosures in 10-K filings. They find that firms facing greater
-risk disclose more risk factors and that the types of risks discussed reflect
-their underlying risk exposures. The disclosed information is also associated with
+risk-factor disclosures in 10-K filings. Firms with higher measured risk disclose
+more risk-related information, and the mix of risk-related words depends on the
+type of exposure. The disclosed information is also associated with
 market-based risk measures, information asymmetry, and firm value. Their
 findings suggest that risk-factor sections contain information about firms'
-economic situation and cannot simply be dismissed as standard legal text.
+economic situation and cannot simply be dismissed as standard legal text. 
+In other words, the content of risk disclosures reflects both the nature of the firm's exposures and the market's perception of those risks.
 
-\textcite{kravet2013} study changes in textual risk disclosures in annual 10-K
-reports. Increases in disclosure are associated with higher stock-return
-volatility and trading volume around and after the filing, as well as a greater number of changes
-in analysts' forecasts around the filing. Their evidence is consistent with
-disclosures drawing attention to uncertainty rather than necessarily resolving it. 
-Unlike a comparison of disclosure levels across firms, their approach
-examines annual changes in risk disclosure. These are related but different
-questions: firms that consistently disclose more risks do not experience
-higher volatility whenever they expand their disclosures.
 
-\textcite{bao2014} use a model of topics to identify different risk types in 10-K
-disclosures. They find that many risk categories have no significant
-relationship with investors' risk perceptions, while informative categories can
-be associated with either increases or decreases. Their findings suggest that
-an aggregate measure of risk disclosure may combine information that can both increase and decrease perceived risk.
+\textcite{kravet2013} find that year-on-year increases in the number of risk-related
+sentences are associated with increases in return volatility from the
+60 trading days before filing to the 60 after the release of the filing. Their volatility measure excludes
+the three trading days around the filing. Increases in risk sentences are also
+associated with higher trading volume in that time window and with more frequent
+revisions to analysts' forecasts around filing. It is important to note that these findings relate to
+changes in disclosure rather than the level of risk-related content.
+
+\textcite{bao2014} use a topic model to identify and measure different types of
+risk discussed in 10-K filings.
 
 Together, these studies support examining disclosure alongside subsequent
 market risk, but they do not establish that more disclosure always has the
@@ -75,13 +72,15 @@ changes in economic risk. Their study focuses on the full 10-K, so its findings
 should not be interpreted as a direct test of Item~1A length and subsequent
 volatility.
 
-Legal concerns may also explain long, standardised
-disclosures. \textcite{cazier2021} find that longer and more boilerplate risk
-disclosures are less likely to be judged inadequate in judicial and regulatory
-reviews. They also find that peer firms are more likely to borrow language
-after courts have judged it adequate. This shows that shared wording can be used for
-a legal purpose. It does not inherently mean that the wording provides investors
-with useful new information.
+Legal concerns may also help explain how firms write about risk. \textcite{cazier2021}
+find that in court cases, longer and less specific risk disclosures were less likely
+to be judged inadequate. They also find that firms whose wording was similar to the wording used by
+their industry peers were less likely to receive an SEC comment letter about their
+risk factors. The length of the disclosure was not significantly linked to
+receiving such a letter. In addition, after a court judged a firm's disclosure
+adequate, other firms copied more of its wording, mainly firms in the same industry.
+These are associations, and they do not show whether the wording gave investors
+useful new information.
 
 These studies suggest that length combines several influences. A long section
 may reflect greater exposure to risk, more specific discussion of risks, or a cautious
@@ -98,8 +97,8 @@ how much they write. A common approach counts words from predefined
 dictionaries. The choice of dictionary matters because words can have
 different meanings in financial reporting and everyday language.
 
-\textcite{loughran2011} show that general-purpose dictionaries cannot accurately
-classify common financial terms, leading to potential misinterpretation of textual content in financial reports. 
+\textcite{loughran2011} show that the Harvard negative word list classifies
+some common financial terms as negative even when they are used neutrally in 10-Ks.
 They develop word lists that are tailored to financial text,
 including uncertainty and litigious categories. The uncertainty list captures
 imprecision and uncertainty, while the litigious list includes legal language
@@ -120,9 +119,8 @@ than assigning them general meanings without validation.
 This distinction is particularly important for disclosure specificity.
 \textcite{hope2016} study how precisely firms describe disclosed risks. They
 find that more specific risk-factor disclosures are associated with stronger
-market reactions to 10-K filings and that analysts are better able to assess
-companies' risk. Their findings support detailed risk disclosure as useful, but they do not establish that a higher proportion of uncertainty
-or litigious words measures greater specificity. Nor do they imply that useful
+market reactions to 10-K filings. These findings do not establish that a higher proportion of uncertainty
+or litigious words measures higher specificity. And they do not imply that useful
 risk disclosure must be associated with lower subsequent volatility.
 
 For the purposes of this thesis, risk-word density measures the share of Item~1A
@@ -148,13 +146,11 @@ covers vocabulary that is often used by similar companies, rather than whether
 its own disclosure is long or contains many dictionary words.
 
 Peer comparisons already appear in the risk-disclosure literature.
-\textcite{kravet2013} distinguish disclosure patterns shared within an industry
-and year from those that differ at the firm level. Their research is particularly
-focused on disclosures that deviate from the industry-year pattern. This
-indicates that the relationship between a firm's language and its peers'
-language can matter when interpreting disclosure measures. It does not,
-however, establish that missing peer vocabulary represents unreported risk
-information.
+\textcite{kravet2013} split the change in the number of risk sentences into the
+median change for the industry that year and how the firm deviates from it.
+Associations with market and analyst activity were stronger for the industry
+part of the change.
+Their measure compares sentence counts, not the words firms use.
 
 Selecting comparable peers is itself a measurement issue. \textcite{hoberg2016}
 use product descriptions in 10-K filings to select firm-specific competitor
@@ -166,8 +162,9 @@ to the same industry may not have identical businesses or risk exposures.
 
 Comparisons of text can also be affected by document length. \textcite{brown2011},
 studying annual changes in MD\&A (Management's Discussion and Analysis), another section of the 10-K, account for the relationship
-between textual similarity and length. They find that disclosure revisions are
-related to changes in firms' economic state and to filing-date price.
+between textual similarity and length. Larger revisions were associated with
+changes in economic conditions of the firm and with larger absolute cumulative
+returns over the three days starting on the filing date.
 Although their comparison is across years within a firm, rather than
 across peers, it provides a useful methodological insight: a text-difference
 measure may partly reflect the amount of text available for comparison.

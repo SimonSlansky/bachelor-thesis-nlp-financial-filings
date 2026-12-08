@@ -173,7 +173,7 @@ language that firms repeat or copy. \textcite{cazier2021} show that firms have
 reasons to use standard risk language and sometimes borrow it from other
 firms. \textcite{dyer2017} document repetition and boilerplate in 10-K
 reports, and \textcite{hope2016} find that more specific risk disclosures are
-useful to investors and analysts. A high share of risk words may therefore
+associated with stronger market reactions around filing. A high share of risk words may therefore
 reflect standard wording and not real information about the firm's risks.
 This could weaken the link between risk-word density and volatility, but it
 does not by itself predict lower volatility.
@@ -220,7 +220,7 @@ accounted for. I call this measure the \emph{omission gap}. The measure records 
 firm may simply not face that risk, may use different words for it, or may
 write a shorter section for reasons unrelated to risk.
 
-\paragraph{Construction.} For each fiscal year $t$, I fit a term frequency--inverse document frequency (TF--IDF) model on
+\paragraph{Construction.} I use scikit-learn's \href{https://scikit-learn.org/stable/modules/feature_extraction.html\#tfidf-term-weighting}{term frequency--inverse document frequency (TF--IDF) weighting}. For each fiscal year $t$, I fit the model on
 the Item~1A texts filed before the first fiscal-year-$t$ filing in the panel.
 This way, the vocabulary and weights are already known on the date of every
 filing I analyse (fiscal year 2010 has no earlier texts, so it has no omission
