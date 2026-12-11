@@ -2,46 +2,59 @@
 \addcontentsline{toc}{chapter}{Conclusion}
 \label{ch:conclusion}
 
-This thesis asked whether three properties of the risk-factor section of the
-10-K, its length, its share of uncertainty and litigious words, and what it
-leaves out relative to industry peers, are associated with stock-return
+This thesis asked whether three properties of the 10-K risk-factor section,
+its length, its share of uncertainty and litigious words, and what it
+leaves out of the discussion relative to its industry peers, are associated with stock-return
 volatility in the weeks after the filing. The tests use a panel of 5{,}775
 firm-years of 512 large U.S.\ non-financial firms for fiscal years
 2010--2024, built from SEC filings, and control for the volatility before the
-filing, firm size, valuation, past returns and accounting fundamentals.
+filing, firm size, valuation, past returns and accounting fundamentals also extracted from the SEC filings.
 
-\paragraph{Findings.} \emph{H1 is supported in the industry and fiscal-year model.} At a given combined dictionary share and fixed controls, a one-standard-deviation increase in log length corresponds to 3.5\% higher fitted 30-day volatility (Table~\ref{tab:main_30d}, column~4). The association is positive across horizons and survives the year-cluster bootstrap. The split-list estimate also remains positive with filing-month effects. The main model combines differences across firms with changes within firms. The firm fixed-effects estimate is smaller and imprecise.
+\paragraph{Findings.} \emph{H1 is supported in the industry and fiscal-year model.}
+At a given joint dictionary share and fixed controls, a one standard-deviation increase
+in log length corresponds to 3.5\% higher 30-day volatility (Table~\ref{tab:main_30d},
+column~4). The association is positive for all tested horizons and survives the year-cluster bootstrap.
+The estimate using the approach of splitting the list into two also remains positive with filing-month effects. The main model combines
+differences across firms with changes within firms. The firm fixed-effects estimate is smaller and imprecise.
 
-\emph{H2 is not supported in the primary 30-day model at the 5\% level.} Holding length fixed, the
+\emph{H2 is not supported in the main 30-day model at the 5\% level, but shows some evidence at longer horizons.} Holding length fixed, the
 composite density of uncertainty and litigious words has a negative but
-insignificant coefficient at 30 days. It is negative and significant only at
-horizons of 90 days and longer. Of its two parts, the uncertainty density has
+insignificant coefficient at 30 days. It becomes negative and significant only at
+horizons of 90 days and longer. Splitting the dictionary into its two components, the uncertainty density has
 no statistically significant association at the tested horizons, while the litigious density is
-negative and significant from 30 days on, but this result weakens when
-firm-years with imputed balance-sheet values are excluded and is estimated imprecisely within firms. The dictionary does not distinguish standard legal wording from a description of a specific legal exposure. At 30 days the direct comparison of the two dictionary coefficients is inconclusive.
+negative and significant from 30 days on. However, this result weakens when
+firm-years with imputed balance-sheet values are excluded and is estimated imprecisely within firms.
+At 30 days the direct comparison of the two dictionary coefficients is not informative.
+The dictionary cannot by itself distinguish wording that is common among industry peers, which
+\textcite{cazier2021} associate with fewer SEC comment letters on risk factors, from the description of a
+specific legal risk that the firm faces.
 
-\emph{H3 is not supported.} At the primary 30-day horizon, the full-text and block-based measures provide insufficient evidence that a larger gap is associated with higher volatility under either fixed-effect structure. Longer sections cover more peer vocabulary mechanically. This limits what the measure can tell us about omitted risks.
+\emph{H3 is not supported.} At the primary 30-day horizon, neither the full-text
+nor the block-based measure provides sufficient evidence that a larger omission
+gap is associated with higher volatility under either fixed-effects structure.
+Because longer sections naturally cover more of the vocabulary used by its peer firms,
+the measure is limited in identifying omitted risks.
 
-Together, the results suggest that the volume of risk disclosure is the most
-robust textual correlate of post-filing volatility among the measures studied,
+Together, the results suggest that the length of risk disclosure is the most
+robust textual predictor of post-filing volatility among the measures the thesis considers,
 although evidence within firms is inconclusive. Once pre-filing volatility is
 controlled for, the joint length and density model adds little explanatory power: the
-within $R^2$ rises from 0.364 to 0.368.
+within $R^2$ increases from 0.364 to 0.368.
 
 \paragraph{Limitations.} The results are associations, not causal effects.
-The sample uses a single SEC ticker list from after the study period. Firms that failed or were acquired before that snapshot may be missing. Industry peers are defined by two-digit
+The sample uses a single SEC ticker list from after the study period.
+Firms that exited the market or were acquired before that snapshot may be missing. Industry peers are defined by two-digit
 SIC codes, which group firms with different businesses. The omission measure depends on the peer definition. With at most 15 years per firm and little
-within-firm variation in the text variables, the firm fixed-effects estimates
-are imprecise. The text extraction was audited by two language models on a
-stratified sample of 200 sections and checked by hand on 51 of them. Three of the 50 randomly selected sections checked against the original filings had a boundary error. The
-share of sections taken from exhibits rather than the main document was
-not recorded. The dictionary densities measure the vocabulary of a section,
-not its specificity.
+within-firm variation in the text variables, the firm fixed-effects estimates are imprecise.
+The text extraction was reviewed by two language models on a
+stratified sample of 200 sections and checked by hand on 51 of them. Three of the 50 randomly selected sections checked against the original filings had an error regarding their boundaries.
+The dictionary densities measure the vocabulary of a section, not its specificity.
 
-\paragraph{Further research.} The imprecise within-firm estimate invites a closer look at what makes some firms' disclosures
-persistently longer, for example their business complexity or litigation
-history. Measures of disclosure content that do not depend on fixed word
-lists, and peer groups based on product descriptions rather than SIC codes
-\parencite{hoberg2016}, could test the omission idea with less noise. A
-broader, point-in-time sample including firms that later left the market
-would show whether the results extend beyond large surviving firms.
+\paragraph{Further research.} The imprecise within-firm estimate would benefit from a closer look
+at the underlying reasons for why some firms consistently provide longer disclosures, including factors such as business
+complexity and litigation history. Future research could also use measures of disclosure content
+that do not rely on fixed word lists and define peer groups based on firms' specific products or
+services rather than SIC codes \parencite{hoberg2016}. These approaches may allow the omission gap
+to be measured with less noise. Finally, a broader point-in-time sample that includes firms that
+subsequently left the market could show whether the results hold beyond large surviving firms.
+

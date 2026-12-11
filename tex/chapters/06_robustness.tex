@@ -4,7 +4,7 @@
 % =============================================================================
 
 This chapter checks the results of Chapter~\ref{ch:results} against other
-horizons, specifications, samples and methods of inference, and examines the
+horizons, specifications, samples and methods, and examines the
 omission measure of H3 in detail.
 
 
@@ -13,16 +13,18 @@ omission measure of H3 in detail.
 \label{sec:robustness_horizons}
 % ─────────────────────────────────────────────────────────────────────────────
 
-Table~\ref{tab:horizons} re-estimates the composite and decomposition
-specifications with volatility over 5, 10, 30, 90, 180 and 365 days. The
-length coefficient is positive and significant at the 1\% level at every
-horizon (between $+0.057$ and $+0.100$ in the decomposition). LitDensity is
-negative and significant from 30 days on ($t$ between $-2.67$ and $-5.28$),
-but not at 5 or 10 days, where the windows contain few returns. UncDensity
-is never significant. The composite RiskDensity is significant at the 5\%
-level from 90 days on. Figure~\ref{fig:horizon} plots the length and
-LitDensity coefficients. The coefficients are not compared formally across
-horizons, because the windows overlap and the estimates are correlated.
+Table~\ref{tab:horizons} re-estimates the composite and decomposition specifications using
+volatility measured over 5-, 10-, 30-, 90-, 180-, and 365-day horizons. The length coefficient
+is positive and significant at the 1\% level at every horizon, ranging from \(+0.057\) to \(+0.100\)
+in the decomposition specification. LitDensity is negative and significant from the 30-day horizon
+onwards, with \(t\)-statistics ranging from \(-2.67\) to \(-5.28\). It is not significant at the
+5- or 10-day horizons, possibly because these short windows contain only a small number of returns
+and therefore provide limited information for estimating volatility. UncDensity is not significant
+at any horizon, while the composite RiskDensity measure is significant at the 5\% level from the
+90-day horizon onwards. Figure~\ref{fig:horizon} presents the length and LitDensity coefficients
+across horizons. I do not formally compare the coefficients across horizons because the windows
+overlap and the resulting estimates are correlated.
+
 
 \input{tables/horizons}
 
@@ -47,9 +49,17 @@ Appendix~\ref{app:variables} repeats it at 365 days).
 
 \input{tables/robustness_30d}
 
-In the split-list model, the length coefficient stays positive when I compare firms that filed in the same calendar month and when I exclude imputed balance-sheet values. Excluding those values weakens the legal-word coefficient from $-2.752$ to $-1.345$ ($t=-0.77$).
+In the model where I split lists, the length coefficient remains positive when firms
+filing in the same calendar month are compared and when observations with imputed
+balance-sheet values are excluded. However, excluding these observations reduces
+the legal-word coefficient from \(-2.752\) to \(-1.345\), with a \(t\)-statistic of \(-0.77\).
 
-Using word counts changes the comparison. At a fixed dictionary share, a longer section contains more dictionary words. At a fixed dictionary count, the extra words come from outside the dictionaries. On the same valid sections, the length coefficient is $+0.108$ ($t=1.96$, $p=0.0503$), just short of the 5\% threshold.
+Using dictionary word counts rather than shares changes the interpretation of the comparison.
+At a fixed dictionary share, a longer section contains more dictionary words. On the other hand, at
+a fixed dictionary count, any additional words come from outside the dictionaries. Using the
+same sample of valid sections, the length coefficient is \(+0.108\) (\(t=1.96\), \(p=0.0503\)),
+staying unsignificant at the 5\% level, despite being close to the threshold.
+
 
 \input{tables/inference}
 
@@ -59,20 +69,23 @@ Using word counts changes the comparison. At a fixed dictionary share, a longer 
 \label{sec:robustness_firmfe}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The headline models adjust for industry and fiscal year. Replacing the
-industry effects by firm effects asks a different question: whether a firm
+The main models in this paper adjust for industry and fiscal year. Replacing the
+industry effects by firm effects introduces a different question and that is whether a firm
 whose Item~1A becomes longer or denser than usual has higher volatility
-than usual. Table~\ref{tab:firm_fe} reports the answer, and
+than its average. Table~\ref{tab:firm_fe} reports the answer, and
 Figure~\ref{fig:coef_fe} compares the coefficients.
 
 \input{tables/firm_fe}
 
-In the split-list model, the length coefficient falls from $+0.057$ to
+In the model where the list is split into two, the length coefficient falls from $+0.057$ to
 $+0.008$ ($t = +0.41$), and no density coefficient is significant
-(LitDensity $-2.827$, $t = -0.96$). The litigious-density estimate is similar 
-in magnitude under the two designs, but much less precise with firm effects. 
-Only 18\% of the variation in log length and 19.5\% of the variation in litigious 
-density occurs within firms (Table~\ref{tab:variance}). The smaller within-firm estimate is imprecise. These results do not establish that the within-firm and between-firm slopes differ. Disclosure practices can change slowly, and the short firm histories make long-run patterns difficult to assess.
+(LitDensity $-2.827$, $t = -0.96$). Using the firm fixed effects and industry fixed effects models, the
+litigious and density estimate is similar in magnitude, but much less precise with firm effects. 
+Only 18\% of the variation in log length and 19.5\% of the variation in litigious density occurs
+within firms (Table~\ref{tab:variance}). The within-firm estimate is smaller and imprecisely estimated.
+However, these results do not establish that the within-firm and between-firm coefficients differ.
+Disclosure practices may change slowly, and the relatively short firm histories make long-term patterns difficult to identify.
+
 
 \input{tables/variance_decomposition}
 
@@ -80,10 +93,10 @@ density occurs within firms (Table~\ref{tab:variance}). The smaller within-firm 
 \centering
 \includegraphics[width=0.9\textwidth]{img/fig_coef_fe.pdf}
 \caption{Text coefficients at the 30-day horizon with 95\% confidence
-intervals, industry and year fixed effects (circles) versus firm and year
-fixed effects (squares). The length coefficient falls from $+0.057$ to
+intervals, industry and year fixed effects (visualized as circles) compared with firm and year
+fixed effects (visualized as squares). The length coefficient falls from $+0.057$ to
 $+0.008$. The density intervals under firm fixed effects are wide and
-include zero.}
+include zero, suggesting that the firm fixed effects model does not provide precise estimates for the density coefficient.}
 \label{fig:coef_fe}
 \end{figure}
 
@@ -93,7 +106,7 @@ include zero.}
 \label{sec:robustness_silence}
 % ─────────────────────────────────────────────────────────────────────────────
 
-Figure~\ref{fig:omission_length} shows why section length matters for H3. Longer sections cover more of their peers' vocabulary. Across the 4{,}660 firm-years in the H3 sample, the full-text gap has a correlation of $-0.915$ with log section length.
+Figure~\ref{fig:omission_length} explains why section length matters for H3. Longer sections naturally cover more of their peers' vocabulary. Across the 4{,}660 firm-years in the H3 sample, the full-text gap has a correlation of $-0.915$ with log section length.
 
 \begin{figure}[htbp]
 \centering
@@ -103,4 +116,4 @@ firm-year of the 30-day H3 sample, with the OLS fit.}
 \label{fig:omission_length}
 \end{figure}
 
-Using passages of a common target length weakens the correlation with log section length and reverses its sign ($r=+0.423$). At 30 days the block-based gap has no statistically significant association with volatility in either model. A missing word may simply mean that the firm described the same risk differently. Appendix~\ref{sec:app_robust} reports the estimates.
+Using passages of the same target length weakens the correlation with log section length and keeps its sign ($r=+0.423$). At 30 days the gap based on the same-sized blocks has no statistically significant association with volatility in either model. A missing word may simply mean that the firm described the same risk, but differently, meaning it reflects a difference in wording rather than an omission. Appendix~\ref{sec:app_robust} reports the estimates.

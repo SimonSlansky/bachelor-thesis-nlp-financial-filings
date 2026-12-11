@@ -14,17 +14,20 @@ H3 at the main 30-day horizon.
 
 Table~\ref{tab:summary} summarises the 30-day estimation sample of 5{,}775
 firm-years. The median annualised 30-day post-filing volatility is 0.243
-(mean 0.317). The median Item~1A has 8{,}695 tokens, but a few sections are
+(mean 0.317). The median number of tokens in Item~1A is 8{,}695, but sections can be
 much longer (the 99th percentile is 35{,}302). The mean RiskDensity is 0.0511,
-which means that about one token in twenty is an uncertainty or litigious
+which means that approximately one token in twenty is an uncertainty or litigious
 word. Uncertainty words (mean density 0.0346) are about twice as common as
 litigious words (0.0165).
 
 \input{tables/summary_statistics}
 
 Figure~\ref{fig:vol_time} shows the median 30-day post-filing volatility by
-fiscal year, together with the inter-quartile range. Volatility is highest
-for fiscal year 2019. Many of those 10-Ks were filed in early 2020. Some post-filing windows therefore included the market turmoil of spring 2020. Fiscal-year effects account for the average difference across fiscal years, while firms filing in different months can still face different market conditions.
+fiscal year together with the inter-quartile range. Volatility is highest
+for fiscal year 2019. Most of those 10-Ks were filed in early 2020 meaning the post-filing
+windows therefore included the market crash of spring 2020. Fiscal-year fixed effects
+account for these differences across fiscal years, while firms filing in different
+months can still face different market conditions.
 
 \begin{figure}[htbp]
 \centering
@@ -34,8 +37,8 @@ with the inter-quartile range (shaded), 30-day estimation sample.}
 \label{fig:vol_time}
 \end{figure}
 
-Table~\ref{tab:correlation} shows the pairwise correlations. Length and
-RiskDensity are negatively correlated ($r = -0.30$): longer sections contain
+Table~\ref{tab:correlation} shows the correlations for the main variables in the study. Length and
+RiskDensity are negatively correlated ($r = -0.30$), which indicates that longer sections contain
 a smaller share of dictionary risk words, mostly uncertainty words
 ($r = -0.44$). The two sub-densities are almost uncorrelated ($r = -0.07$).
 Log pre-filing and log post-filing volatility have a correlation of 0.53, 
@@ -44,11 +47,22 @@ consistent with volatility persisting across the filing date.
 \input{tables/correlation_matrix}
 
 \subsection*{Delta Air Lines during COVID-19}
-Delta's annual report filed on 13 February 2020 shows how the accounts and the risk section can describe different moments (Table~\ref{tab:delta_case}). In fiscal 2019, operating cash flow was 13.1\% of assets. By the filing date, Delta had suspended flights to China. Item~1A described the suspension and warned that a wider outbreak could reduce demand for air travel \parencite{delta_fy2019}. Delta had already announced the suspension on 31 January \parencite{delta_china}. Further news followed during the volatility window. On 10 March, Delta announced capacity cuts and measures to preserve cash \parencite{delta_march}. From the close on 18 February to the close on 19 March, Delta shares lost 63.1\%. The annualised volatility of their 22 daily returns was 144.7\%, compared with 79.3\% for the market benchmark. These figures reflect a month that included both company news and large market movements.
+Delta's annual report filed on 13 February 2020 shows how the accounting section and the risk section
+can describe different moments (Table~\ref{tab:delta_case}). In fiscal 2019, operating cash flow was
+13.1\% of assets. By the filing date, Delta had suspended flights to China due to the emerging COVID-19 outbreak.
+Item~1A described the suspension and warned that a wider outbreak could reduce the general demand for air travel.
+This temporary suspension had been announced by Delta on 31 January \parencite{delta_china} and further news followed during the volatility window.
+On 10 March, Delta announced capacity cuts and taking measures to preserve cash \parencite{delta_march}.
+From the close on 18 February to the close on 19 March, Delta shareslost 63.1\%. The annualised volatility of their 22 daily returns was 144.7\%,
+almost twice as high as that of the market benchmark, which stood at 79.3\%. These figures reflect a month that included both company news and large market movements.
 
 \input{tables/delta_case}
 
-A year later, Delta described how travel restrictions and falling demand had affected its entire network \parencite{delta_fy2020}. Operating cash flow had turned negative. Item~1A grew from 5{,}851 to 8{,}133 words, yet volatility after the filing fell to 34.8\%. The number of dictionary risk words also rose, from 252 to 322. Their share fell from 4.31\% to 3.96\% because the rest of the section grew faster. In this case, reading the warning identifies the business risk that a word count alone cannot show. \textcite{davis2020covid} likewise use the content of earlier risk sections to study how firms' stock returns differed during the pandemic.
+A year later, Delta described how travel restrictions and falling demand had affected its entire network \parencite{delta_fy2020}.
+Operating cash flow had turned negative and Item~1A grew from 5{,}851 to 8{,}133 words, yet volatility after the filing fell to 34.8\%.
+Although the absolute number of dictionary risk words increased from 252 to 322, their share fell from 4.31\% to 3.96\% because the rest of the section grew faster.
+In this case, reading the warning reveals the underlying business risk that a simple word count cannot capture. \textcite{davis2020covid} likewise
+use the content of earlier risk sections to study how firms' stock returns differed during the pandemic.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -62,47 +76,53 @@ together (4), and the split into the two sub-lists (5).
 
 \input{tables/main_30d}
 
-\paragraph{H1.} In the joint specification (column 4), a longer Item~1A goes
-together with higher post-filing volatility: $\hat\beta^{\text{len}} =
+\paragraph{H1.} In the joint specification (column 4), a longer Item~1A is associated
+with higher post-filing volatility: $\hat\beta^{\text{len}} =
 +0.053$ ($t = +4.52$). The coefficient is similar in columns 2 and 5, and it
-stays significant under a wild cluster bootstrap by year ($p < 0.001$, see Table~\ref{tab:inference}). \textbf{H1 is supported} in the industry
-fixed-effects design. Does the same firm also have more volatile returns in years when it writes a longer risk section? In that comparison the joint-model length estimate falls to $+0.007$ and is imprecise (Table~\ref{tab:inference}). The industry model draws on variation both across and within firms.
+remains significant under a wild cluster bootstrap by year ($p < 0.001$, see Table~\ref{tab:inference}). \textbf{H1 is supported} in the industry
+fixed-effects design. But does the same firm also have more volatile returns in years when it writes a longer risk section?
+In that comparison the joint-model length estimate decreases to $+0.007$ and is not significant (Table~\ref{tab:inference}).
+The industry fixed-effects model uses both between-firm and within-firm variation.
 
 \paragraph{H2.} When length is held fixed, the composite RiskDensity has a
 negative coefficient ($\hat\beta^{\text{dens}} = -1.715$, $t = -1.61$,
-$p = 0.107$). The wild bootstrap gives $p = 0.099$. Without the length control
+$p = 0.107$) and the wild bootstrap is $p = 0.099$. Without the length control
 (column 3), the coefficient is $-3.277$ ($t = -3.32$). Length and density are negatively
-correlated, so the density-only coefficient also reflects differences in disclosure length.
+correlated, meaning the density-only coefficient also reflects differences in disclosure length.
 H2 is a two-sided test, and the composite coefficient is not significantly
 different from zero at the 5\% level. So \textbf{H2 is not supported at the
-30-day horizon}. At longer horizons the picture changes: from 90 days on, the
+30-day horizon, but the effect becomes significant at longer horizons}.
+At longer horizons this changes and from 90 days on, the
 composite coefficient is negative and significant at the 5\% level
 ($t = -3.25$ at 365 days, see Table~\ref{tab:main_365d}).
 
-\paragraph{Sub-lists.} In column 5, the estimate for uncertainty density gives little evidence of an association with
+\paragraph{Sub-lists.} In column 5, the estimate for uncertainty density gives almost no evidence of an association with
 volatility ($\hat\beta^{\text{unc}} = -0.569$, $t = -0.33$), while litigious
 density has a negative coefficient ($\hat\beta^{\text{lit}} = -2.752$,
-$t = -2.67$). The wild bootstrap gives $p = 0.007$. A direct test gives $p=0.236$ for the difference between the two coefficients. At 30 days the evidence is too weak to conclude that legal words and uncertainty words have different associations with volatility. A negative litigious coefficient alone
-cannot establish that legal vocabulary measures boilerplate. The dictionary 
-counts the same word in a routine warning and in a description of a specific lawsuit.
+$t = -2.67$). The wild bootstrap gives $p = 0.007$. A direct test gives $p=0.236$ for
+the difference between the two coefficients. At the 30-day horizon, the evidence is insufficient
+to conclude that litigious and uncertainty words have different associations with volatility.
+A negative coefficient on litigious language alone does not show that legal vocabulary captures boilerplate.
+The dictionary assigns exactly the same weight on a word in a normal warning as on the same word in a description of a specific lawsuit.
+
 
 \paragraph{Magnitudes.} Table~\ref{tab:effects} puts the coefficients on a
 common scale. An increase of one pooled standard deviation in
-$\ln(\text{Words}^{1A})$ (0.65 log points) goes together with 3.8\% higher
+$\ln(\text{Words}^{1A})$ (0.65 log points) is associated with 3.8\% higher
 30-day volatility. An increase of one pooled standard deviation in LitDensity
-goes together with 1.3\% lower volatility, and for the composite RiskDensity
+is associated with 1.3\% lower volatility, and for the composite RiskDensity
 the figure is $-1.1\%$. These magnitudes use the split-list specification 
 for length and litigious density and the composite specification for RiskDensity. 
 They describe differences in fitted volatility. At the median
 volatility of 0.243, a 3.8\% change is about 0.9 percentage points of
 annualised volatility. The text variables explain very little additional
-variance: the within-$R^2$ only rises from 0.364 with controls alone to 0.368 in column~(4)
+variance. The within-$R^2$ only increases from 0.364 with controls alone to 0.368 in column~(4)
 (Table~\ref{tab:main_30d}).
 
 \input{tables/effect_sizes}
 
 \clearpage
-\paragraph{365-day horizon.} Table~\ref{tab:main_365d} repeats the five
+\paragraph{365-day horizon.} Table~\ref{tab:main_365d} shows the five
 columns with the 365-day window on the same firm-years. Length is still
 positive ($+0.084$, $t = +8.59$ in column 5), LitDensity is still negative
 ($-4.543$, $t = -5.28$), and UncDensity is not significant. At this horizon
@@ -117,4 +137,5 @@ the two coefficients differ significantly
 \label{sec:silence_results}
 % ────────────────────────────────────────────────────────────────────────────
 
-At 30 days, the full-text estimates are $+0.003$ with industry effects and $+0.321$ with firm effects. Neither these estimates nor the block estimates reach the 5\% level before adjustment (Table~\ref{tab:silence_main}). \textbf{H3 is not supported.}
+At 30 days, the full-text estimates are $+0.003$ with industry effects and $+0.321$ with firm effects.
+Neither these estimates nor the block estimates are significant at the 5\% level before adjustment (Table~\ref{tab:silence_main}). \textbf{H3 is therefore not supported.}
