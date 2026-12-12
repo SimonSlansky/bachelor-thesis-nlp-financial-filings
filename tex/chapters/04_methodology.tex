@@ -112,7 +112,7 @@ a strong predictor of future volatility \parencite{kogan2009}. Firms whose share
 are already volatile may also provide longer descriptions of uncertain conditions they face.
 Firm size may matter because large, diversified companies generally require more extensive
 reporting, while diversification can reduce fluctuations in their returns. Leverage
-is relevant because indebted firms, may discuss risks in greater
+is relevant because indebted firms may discuss risks in greater
 detail, and fixed debt obligations can make their equity more sensitive to changes
 in business conditions. Similarly, weak operating cash flow may lead firms to disclose
 funding pressures more extensively. Comparing firms with similar prior volatility, size, leverage, and operating
@@ -305,7 +305,7 @@ effects ($a_{i,t}=\mu_i$, one baseline per firm). The controls are the same as i
 Section~\ref{sec:controls}, so the H3 model differs from the H1/H2 model
 by the omission gap and by the availability of eligible peers. At 30 days, 4{,}660 observations qualify for H3.
 
-H3 predicts that a larger omission gap is associated with higher volatility over the next 30 days. I also check whether the full-text and block-based measures agree. Appendix~\ref{sec:app_robust} gives the decision rule and the results at each horizon.
+H3 predicts that a larger omission gap is associated with higher volatility over the next 30 days. The primary test of H3 is the 30-day full-text specification, estimated under both fixed-effects structures. The block-based measure and alternative horizons are treated as robustness checks, with multiple-testing adjustments reported for the horizon comparisons. The adjustment of \textcite{holm1979} covers the horizons from 5 to 180 days under both fixed-effects structures. The 365-day horizon is excluded from this check because it serves as a benchmark for comparison with earlier studies that measure volatility over about one year (Section~\ref{sec:outcome}), and because its window contains all of the shorter windows. Appendix~\ref{sec:app_robust} gives the decision rule and the results at each horizon.
 
 \section{Estimation and inference}
 \label{sec:estimation}
@@ -332,6 +332,9 @@ remove market shocks related to calendar time. For example, the volatility spike
 To account for market conditions around the filing date, I re-estimate the
 main regression, replacing the fiscal-year fixed effects with filing year-month
 fixed effects. This specification compares firms that filed within the same calendar month.
+The filing year-month effects absorb common calendar-month shocks in levels, although the
+standard errors remain clustered by firm and fiscal year and therefore do not provide a
+separate calendar-month clustering adjustment.
 
 
 \paragraph{Anticipated volatility.} Item~1A is written when management already

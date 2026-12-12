@@ -85,7 +85,7 @@ For each fiscal year, I fit the \texttt{scikit-learn} vectoriser on at least 50 
 
 \input{tables/robustness_365d}
 
-\paragraph{H3 decision rule.} H3 predicts a positive omission coefficient. At the primary 30-day horizon, positive evidence requires a positive full-text estimate with an adjusted $p<0.05$ under the procedure of \textcite{holm1979} and a positive block-based estimate with unadjusted $p<0.05$. The adjustment covers five horizons (5, 10, 30, 90 and 180 days) under two fixed-effect structures. Negative evidence uses the same thresholds with opposite signs. Positive evidence under both structures supports H3, and positive evidence under one with no negative evidence under the other gives partial support. Negative evidence alone contradicts H3. All other outcomes leave H3 unsupported.
+\paragraph{H3 decision rule.} H3 predicts a positive omission coefficient. The primary test is the 30-day full-text coefficient under each fixed-effects approach, evaluated with its Holm-adjusted $p$-value \parencite{holm1979}. The adjustment covers ten tests: five horizons (5, 10, 30, 90 and 180 days) under two fixed-effects approaches. The 365-day benchmark horizon is reported outside this setting. Because the full-text gap is strongly related to section length, the block-based measure is meant as a check: the evidence supports H3 only if the 30-day block-based coefficient is also positive with $p<0.05$. Such evidence under both structures would support H3, and under one structure only, partially support it. Significant negative estimates under the same criteria would contradict H3. Since none of the 30-day estimates is significant even before adjustment, these do not affect the conclusion.
 
 \input{tables/silence_main}
 

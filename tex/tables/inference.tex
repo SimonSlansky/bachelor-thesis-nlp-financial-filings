@@ -8,20 +8,20 @@
  & & Coefficient & \multicolumn{3}{c}{$p$-value} \\ \cmidrule(lr){4-6}
 FE & Variable & & Two-way & Firm & Wild bootstrap (year) \\
 \midrule
-Industry + year & $\ln(\text{Words}^{1A})$ (4) & $+0.053$ & $<0.001$ &  & $<0.001$ \\
-Industry + year & RiskDensity (4) & $-1.715$ & 0.107 &  & 0.099 \\
+Industry + year & $\ln(\text{Words}^{1A})$ (4) & $+0.053$ & $<0.001$ & -- & $<0.001$ \\
+Industry + year & RiskDensity (4) & $-1.715$ & 0.107 & -- & 0.099 \\
 Industry + year & $\ln(\text{Words}^{1A})$ (5) & $+0.057$ & $<0.001$ & $<0.001$ & 0.001 \\
 Industry + year & UncDensity (5) & $-0.569$ & 0.742 & 0.682 & 0.744 \\
 Industry + year & LitDensity (5) & $-2.752$ & 0.008 & 0.046 & 0.007 \\
-Firm + year & $\ln(\text{Words}^{1A})$ (4) & $+0.007$ & 0.709 &  & 0.707 \\
-Firm + year & RiskDensity (4) & $-2.548$ & 0.200 &  & 0.216 \\
-Firm + year & $\ln(\text{Words}^{1A})$ (5) & $+0.008$ & 0.685 &  & 0.685 \\
-Firm + year & UncDensity (5) & $-2.304$ & 0.221 &  & 0.207 \\
-Firm + year & LitDensity (5) & $-2.827$ & 0.337 &  & 0.372 \\
+Firm + year & $\ln(\text{Words}^{1A})$ (4) & $+0.007$ & 0.709 & -- & 0.707 \\
+Firm + year & RiskDensity (4) & $-2.548$ & 0.200 & -- & 0.216 \\
+Firm + year & $\ln(\text{Words}^{1A})$ (5) & $+0.008$ & 0.685 & -- & 0.685 \\
+Firm + year & UncDensity (5) & $-2.304$ & 0.221 & -- & 0.207 \\
+Firm + year & LitDensity (5) & $-2.827$ & 0.337 & -- & 0.372 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-\emph{Notes.} Wild-bootstrap $p$-values use fiscal year as the cluster (15 clusters). For each text coefficient, the null of a zero coefficient is tested separately, with other regressors retained and fixed effects partialled out. Each of the 9,999 draws assigns one Webb six-point random weight to each year, shared by all filings in that year \parencite{webb2023}. The $p$-value is the share of bootstrap test statistics at least as extreme as the observed statistic. (4)/(5) = column of Table~\ref{tab:main_30d}. Firm: one-way firm-clustered $p$ (industry FE, column 5).
+\emph{Notes.} Wild-bootstrap $p$-values use fiscal year as the cluster (15 clusters). For each text coefficient, the null of a zero coefficient is tested separately, with other regressors retained and fixed effects partialled out. Each of the 9,999 draws assigns one Webb six-point random weight to each year, shared by all filings in that year \parencite{webb2023}. The $p$-value is the share of bootstrap test statistics at least as extreme as the observed statistic. (4)/(5) = column of Table~\ref{tab:main_30d}. Firm: $p$-values with one-way clustering by firm. They are computed only for the decomposition specification with industry fixed effects (column 5), which is the specification used for the robustness checks in Table~\ref{tab:robust_30d}, and show whether its inference depends on the fiscal-year clustering dimension. A dash marks rows for which they were not computed.
 \end{minipage}
 \end{table}

@@ -259,15 +259,15 @@ def inference():
     r = pd.read_csv(RES / "robustness_30d.csv")
     L = [r"\begin{table}[htbp]", r"\centering", r"\caption{Inference with few year clusters (30-day window)}",
          r"\label{tab:inference}", r"\small", r"\begin{tabular}{llcccc}", r"\toprule",
-         r" & & Coef. & \multicolumn{3}{c}{$p$-value} \\ \cmidrule(lr){4-6}",
+         r" & & Coefficient & \multicolumn{3}{c}{$p$-value} \\ \cmidrule(lr){4-6}",
          r"FE & Variable & & Two-way & Firm & Wild bootstrap (year) \\", r"\midrule"]
     def pval(v): return r"$<0.001$" if v < .001 else f"{v:.3f}"
     for _, x in b.iterrows():
         fe = "Industry + year" if "ind" in x.column else "Firm + year"
-        pf = ""
+        pf = "--"
         if "ind" in x.column and x.column.startswith("(5)"):
             q = r[(r.column == "cluster_firm") & (r["var"] == x["var"])]
-            pf = pval(q.p.iloc[0]) if len(q) else ""
+            pf = pval(q.p.iloc[0]) if len(q) else "--"
         L.append(f"{fe} & {LAB[x['var']]} {x.column[:3]} & ${x.coef:+.3f}$ & {pval(x.p_twoway)} & {pf} & "
                  f"{pval(x.p_wild_year)}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
@@ -277,7 +277,11 @@ def inference():
               rf"{int(b.B.iloc[0]):,} draws assigns one Webb six-point random weight to each year, shared by all "
               r"filings in that year \parencite{webb2023}. The $p$-value is the share of bootstrap test "
               r"statistics at least as extreme as the observed statistic. (4)/(5) = column of "
-              r"Table~\ref{tab:main_30d}. Firm: one-way firm-clustered $p$ (industry FE, column 5).")
+              r"Table~\ref{tab:main_30d}. Firm: $p$-values with one-way clustering by firm. They are computed "
+              r"only for the decomposition specification with industry fixed effects (column 5), which is the "
+              r"specification used for the robustness checks in Table~\ref{tab:robust_30d}, and show whether its "
+              r"inference depends on the fiscal-year clustering dimension. A dash marks rows for which they "
+              r"were not computed.")
     L += [r"\end{table}"]
     write("inference", L)
 

@@ -18,8 +18,8 @@ volatility measured over 5-, 10-, 30-, 90-, 180-, and 365-day horizons. The leng
 is positive and significant at the 1\% level at every horizon, ranging from \(+0.057\) to \(+0.100\)
 in the decomposition specification. LitDensity is negative and significant from the 30-day horizon
 onwards, with \(t\)-statistics ranging from \(-2.67\) to \(-5.28\). It is not significant at the
-5- or 10-day horizons, possibly because these short windows contain only a small number of returns
-and therefore provide limited information for estimating volatility. UncDensity is not significant
+5- or 10-day horizons. One possible explanation is that the short windows contain relatively few
+returns, resulting in less precise volatility estimates. UncDensity is not significant
 at any horizon, while the composite RiskDensity measure is significant at the 5\% level from the
 90-day horizon onwards. Figure~\ref{fig:horizon} presents the length and LitDensity coefficients
 across horizons. I do not formally compare the coefficients across horizons because the windows
@@ -57,8 +57,8 @@ the legal-word coefficient from \(-2.752\) to \(-1.345\), with a \(t\)-statistic
 Using dictionary word counts rather than shares changes the interpretation of the comparison.
 At a fixed dictionary share, a longer section contains more dictionary words. On the other hand, at
 a fixed dictionary count, any additional words come from outside the dictionaries. Using the
-same sample of valid sections, the length coefficient is \(+0.108\) (\(t=1.96\), \(p=0.0503\)),
-staying unsignificant at the 5\% level, despite being close to the threshold.
+same sample of valid sections, the length coefficient is \(+0.108\) (\(t=1.96\)).
+The estimate misses by a small margin the conventional 5\% significance threshold (\(p=0.0503\)).
 
 
 \input{tables/inference}
@@ -79,11 +79,11 @@ Figure~\ref{fig:coef_fe} compares the coefficients.
 
 In the model where the list is split into two, the length coefficient falls from $+0.057$ to
 $+0.008$ ($t = +0.41$), and no density coefficient is significant
-(LitDensity $-2.827$, $t = -0.96$). Using the firm fixed effects and industry fixed effects models, the
-litigious and density estimate is similar in magnitude, but much less precise with firm effects. 
+(LitDensity $-2.827$, $t = -0.96$). The LitDensity coefficients are similar in magnitude under the
+industry and firm fixed-effects specifications, but the firm fixed-effects estimate is much less precise.
 Only 18\% of the variation in log length and 19.5\% of the variation in litigious density occurs
-within firms (Table~\ref{tab:variance}). The within-firm estimate is smaller and imprecisely estimated.
-However, these results do not establish that the within-firm and between-firm coefficients differ.
+within firms (Table~\ref{tab:variance}). The length estimate is smaller under firm fixed effects,
+but this alone does not show that the within-firm and between-firm associations differ.
 Disclosure practices may change slowly, and the relatively short firm histories make long-term patterns difficult to identify.
 
 
@@ -116,4 +116,4 @@ firm-year of the 30-day H3 sample, with the OLS fit.}
 \label{fig:omission_length}
 \end{figure}
 
-Using passages of the same target length weakens the correlation with log section length and keeps its sign ($r=+0.423$). At 30 days the gap based on the same-sized blocks has no statistically significant association with volatility in either model. A missing word may simply mean that the firm described the same risk, but differently, meaning it reflects a difference in wording rather than an omission. Appendix~\ref{sec:app_robust} reports the estimates.
+Using passages of the same target length substantially reduces the magnitude of the relationship with log section length, but reverses its sign ($r=+0.423$). At 30 days the gap based on the same-sized blocks has no statistically significant association with volatility in either model. A missing word may simply mean that the firm described the same risk, but differently, meaning it reflects a difference in words used rather than an omission. Appendix~\ref{sec:app_robust} reports the estimates.
