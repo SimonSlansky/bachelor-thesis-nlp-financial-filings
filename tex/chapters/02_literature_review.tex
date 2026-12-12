@@ -25,11 +25,7 @@ volatility.
 risk-factor disclosures in 10-K filings. Firms with higher measured risk disclose
 more risk-related information, and the mix of risk-related words depends on the
 type of exposure. The disclosed information is also associated with
-market-based risk measures, information asymmetry, and firm value. Their
-findings suggest that risk-factor sections contain information about firms'
-economic situation and cannot simply be dismissed as standard legal text. 
-In other words, the content of risk disclosures reflects both the nature of the firm's exposures and the market's perception of those risks.
-
+market-based risk measures, information asymmetry, and company value.
 
 \textcite{kravet2013} find that year-on-year increases in the number of risk-related
 sentences are associated with increases in return volatility and share turnover.
@@ -39,13 +35,7 @@ using forecasts from the two months before and the two months after filing.
 Both comparisons exclude the three trading days around the filing. These findings
 focus on changes in disclosure rather than the level of risk-related content.
 
-\textcite{bao2014} use a topic model to identify and measure different types of
-risk discussed in 10-K filings.
-
-Together, these studies support examining disclosure alongside subsequent
-market risk, but they do not establish that more disclosure always has the
-same meaning. They also require careful interpretation. A relationship between
-disclosure and later volatility may reflect underlying business risk,
+A relationship between disclosure and later volatility may reflect underlying business risk,
 investors' responses to new information, or both. Observing volatility after a
 filing does not, on its own, identify the effect of the filing.
 
@@ -72,15 +62,10 @@ changes in economic risk. Their study focuses on the full 10-K, so its findings
 should not be interpreted as a direct test of Item~1A length and subsequent
 volatility.
 
-Legal concerns may also help explain how firms write about risk. \textcite{cazier2021}
-find that firms were less likely to receive an SEC comment letter about their
-risk factors when they used wording common in their industry. Disclosure length
-was not significantly associated with that likelihood. In securities lawsuits,
-by contrast, judges were less likely to find a disclosure inadequate when it was
-longer or less specific. After a court judged a firm's disclosure
-adequate, other firms, particularly industry peers, used that firm's
-disclosure language more frequently. These are associations, and they do not show
-whether the wording gave investors useful new information.
+\textcite{cazier2021} find that firms using language common among industry
+peers were less likely to receive SEC comments on their risk disclosures.
+They also find that industry peers borrowed more of a firm's wording after
+a court judged its risk disclosures adequate for safe harbour protection.
 
 These studies suggest that length combines several influences. A long section
 may reflect greater exposure to risk, more specific discussion of risks, or a cautious
@@ -160,14 +145,10 @@ not. Their study focuses on product markets, rather than omissions from
 risk-factor sections, but it highlights a relevant limitation: firms assigned
 to the same industry may not have identical businesses or risk exposures.
 
-Comparisons of text can also be affected by document length. \textcite{brown2011},
-studying annual changes in MD\&A (Management's Discussion and Analysis), another section of the 10-K, account for the relationship
-between textual similarity and length. Larger revisions were associated with
-changes in economic conditions of the firm and with larger absolute cumulative
-market-adjusted returns over the three days starting on the filing date.
-Although their comparison is across years within a firm, rather than
-across peers, it provides a useful methodological insight: a text-difference
-measure may partly reflect the amount of text available for comparison.
+\textcite{brown2011} account for document length when measuring annual changes
+in Management's Discussion and Analysis (MD\&A). A similar concern applies
+when comparing peers: longer sections may share more words simply because
+they contain more text.
 
 The omission measure in this thesis extends these ideas by examining the
 weighted share of peer vocabulary absent from a firm's Item~1A. One possible
@@ -186,23 +167,10 @@ the result is sensitive to how the gap is actually measured.
 
 \section{Synthesis and link to the hypotheses}
 
-The mentioned literature supports studying risk disclosures as a source of information
-about firm risk, while highlighting that different textual features capture
-different aspects of reporting. Item~1A volume can reflect underlying
-exposure, but also reporting practices. Dictionary measures describe vocabulary
-composition, while specificity focuses on the detail with which risks are
-discussed. Peer comparisons provide another perspective, although differences
-in wording do not necessarily indicate missing information.
-
 This thesis brings three measures into a common regression framework. H1
 predicts a positive association between Item~1A length and subsequent volatility.
 H2 asks whether risk-word density is associated with volatility at a given
 length, without predicting a sign. A supplementary test compares uncertainty
 and litigious wording. H3 predicts that a larger peer vocabulary gap is
 associated with higher volatility after controlling for length and density.
-
-The study is therefore a focused comparison and extension of existing
-approaches. It does not assume that any single measure captures overall
-disclosure quality. Chapter~3 transforms these questions into variable
-definitions, formal hypotheses, and empirical specifications.
 

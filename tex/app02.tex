@@ -1,81 +1,161 @@
 \chapter{Documentation of AI Tool Usage}
 \label{app:ai-usage}
 
-This appendix documents the use of artificial intelligence tools in preparing
-this thesis, in line with the declaration at the beginning of the thesis.
+I used GitHub Copilot in Visual Studio Code and OpenAI Codex for writing and
+programming, and Gemini and Claude to assess the quality of extracted text.
 
-\section*{Use of AI tools}
+\section{Writing and revision}
 
-\paragraph{Purpose.} AI tools were used for
-\begin{itemize}
-\item improvement of grammar and language style,
-\item searching for relevant literature and checking references,
-\item code generation, testing, and preparing tables and
-figures,
-\item evaluation of extracted sections (described below).
-\end{itemize}
+AI assistance ranged from sentence corrections to paragraph rewrites across
+chapters. I asked Copilot to review the draft as a defence examiner:
+\begin{quote}
+``Prioritise genuine problems and low-cost cuts that make the thesis shorter,
+clearer, and easier to defend.''
+\end{quote}
+At my request, Copilot edited the LaTeX files directly. It condensed the
+discussion of legal incentives and the explanation of logarithms, and removed
+commentary on exploratory estimates. It also helped draft this appendix.
 
-\paragraph{Tools.} I used GitHub Copilot in Visual Studio Code and OpenAI Codex
-for code and text revisions.
+\section{Literature search and source checks}
 
-\paragraph{Contribution and verification.} I formulated the research questions
-and hypotheses and chose the H3 decision rule. All generated content was
-verified by me, and I accept full responsibility for the entire content of the
-thesis.
+I used AI tools to identify relevant studies and to check how the thesis
+described their methods and results. For the citation review I instructed
+Copilot to consult the available articles and specified:
+\begin{quote}
+``Never remove a citation while retaining a claim that depends on it.''
+\end{quote}
+The review compared passages in the thesis with definitions and regression
+tables in the source documents. For example, it distinguished the volatility
+of abnormal returns in \textcite{campbell2014} from the volatility of stock
+returns used here. The revised discussion of \textcite{brown2011} retains
+the point about document length but omits a finding about three-day returns.
+Some checks relied on working papers or accepted manuscripts rather than
+the final journal versions.
 
-% ubs─────────────────────────────────────────────────────────────────────────────
-\section*{Evaluation of extracted sections}
+\section{Code, tables and figures}
 
-The following two extraction audits and the manual validation check the
-extraction of Item~1A and Item~7 described in Section~\ref{ssec:text_coverage}.
+I used Copilot and Codex for code generation, revision and testing, including
+work on the scripts that prepare tables and figures. The assistance also
+included writing and running separate Python checks on the frozen data.
+For example, Copilot joined the panel, filing identifiers and peer measures,
+applied the sample restrictions and re-estimated the 30-day industry
+fixed-effects models. It compared the sample sizes and coefficients with
+Tables~\ref{tab:main_30d} and~\ref{tab:silence_main}. A separate calculation
+used the stored Delta and SPY closing prices to check the returns and
+volatility in Table~\ref{tab:delta_case}.
 
-\subsection*{Extraction audit 1}
+For figures, Copilot checked the labels and captions against the plotting
+code, including which specification supplied the length coefficients and
+how the confidence intervals were calculated. It also compared the compiled
+PDF with the LaTeX source. Checks using the same inputs test consistency,
+not the accuracy of the original data.
 
-\paragraph{Tool.} Google Gemini~2.5~Flash, accessed through the
-OpenAI-compatible Gemini API, temperature~0.
+\section{AI ratings of extracted text}
 
-\paragraph{Input and task.} The model received one stored section at a time
-(the full extracted text of Item~1A or Item~7 with its word count, ticker and
-fiscal year) and a five-criterion rubric (correct section, start boundary,
-end boundary, content quality, completeness) with three levels (Pass, Minor,
-Fail). It did not receive the rest of the filing, so boundary judgements are
-made from the extracted text alone. The prompt is part of
-\texttt{scripts/validate\_extraction.py}.
+The audit described in Section~\ref{ssec:text_coverage} sampled 200 extraction
+attempts from 197 filings. Item~1A and Item~7 were sampled independently,
+with 20 attempts per section in each of five three-year periods from
+2010--2012 to 2022--2024. Five attempts returned no text and were recorded
+as failures in both audits. The remaining 195 extracts match the stored
+sections after whitespace normalisation and yield the same dictionary tokens.
 
-\paragraph{Sample.} 200 sections, drawn at random within five three-year
-fiscal-year strata (2010--2012, \dots, 2022--2024), 20 per stratum and section
-type. Item~1A and Item~7 were drawn independently (197 distinct filings).
-The texts the model rated are identical to the stored texts used in the
-analysis.
+\paragraph{Full sections.} Google Gemini~2.5~Flash received one non-empty
+extract at a time through the OpenAI-compatible Gemini API at temperature~0.
+Each request included the ticker, fiscal year, section name, word count and
+full extracted text. The script assigned failures to empty extracts without
+calling the API.
 
-% ─────────────────────────────────────────────────────────────────────────────
-\subsection*{Extraction audit 2}
+\paragraph{Excerpts.} On 1~November~2026, Claude Opus~5.5 (Anthropic),
+accessed through GitHub Copilot, applied the same five criteria without
+access to Gemini's ratings. For each non-empty extract it received the word
+count, the first and last 1{,}200 characters and 600 characters from the
+middle. Both models saw the endpoints, but Claude had less context. Neither
+model saw the surrounding filing. The second set of ratings is stored in
+\path{admin/claude_audit/}.
 
-\paragraph{Tool.} Claude Opus~5.5 (Anthropic), accessed via GitHub Copilot on 1~November~2026.
+\paragraph{Use of the ratings.} The ratings helped select one extra case for
+manual inspection. They were not regression inputs. Overall agreement was
+96.5\% across 200 attempts, including the five automatic failures
+(Table~\ref{tab:ai_validation}). Agreement alone does not establish that
+the boundaries were correct.
 
-\paragraph{Input and task.} The second audit used the same 200 sections and
-rubric without access to the first audit's ratings. For each non-empty section, the model
-received the first and last 1{,}200 characters, a
-600-character excerpt from the middle and the word count. It therefore
-judges the start and end boundaries on the same evidence as audit~1 but sees
-less of the body of each section. The ratings are stored in the repository
-(\texttt{admin/claude\_audit/}).
+\clearpage
+\subsection*{Instructions for the full-section audit}
 
-\paragraph{Results.} Table~\ref{tab:ai_validation} reports both audits. The
-two models agree on the overall verdict for 96.5\% of the sections.
+The following prompt template comes from \path{scripts/validate_extraction.py}
+in the replication materials. The script inserts the filing details and
+extract, then requests one rating per criterion and a one-line explanation.
+
+\begingroup
+\linespread{1}\selectfont
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,tabsize=3,columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=0pt]
+You are an independent SEC financial-document quality auditor.
+
+Filing: **{ticker}  FY{fy}**
+
+Below is a section automatically extracted from this company's 10-K filing.
+Evaluate it on five quality criteria.
+
+**Important context**: Financial data tables (revenue breakdowns, balance sheets,
+contractual obligations, etc.) are *intentionally removed* during extraction.
+Only narrative prose is retained.  Do NOT penalize the extraction for missing
+tables or for references to tables/figures that are absent.
+
+{sections_block}
+---
+
+**Criteria:**
+
+1. **correct_section** -- Does the text belong to the claimed section?
+	Item 1A must contain risk-factor descriptions.
+	Item 7 must contain management's discussion & analysis of financial
+	condition and results of operations.
+
+2. **start_boundary** -- Does the extraction start at or very near the correct
+	section header?
+	Minor: the literal "Item 1A" / "Item 7" header line is trimmed but
+			 the substantive content starts correctly.
+	Fail:  significant text from a preceding section is included.
+
+3. **end_boundary** -- Does the extraction stop before the next major Item?
+	Minor: a few lines of the next Item's header are appended.
+	Fail:  substantial text from Item 2, 7A, 8, or financial statements
+			 is included.
+
+4. **content_quality** -- Is the text clean and usable for NLP analysis?
+	Acceptable: imperfect table formatting, minor whitespace quirks.
+	Fail: residual HTML/XML tags, garbled characters, binary data, or heavy
+			formatting artefacts that would corrupt text analysis.
+
+5. **completeness** -- Does the section appear complete (not truncated)?
+	Typical word counts: Item 1A = 3,000-30,000; Item 7 = 5,000-25,000.
+	Ignore missing tables -- they are removed by design.
+
+**Scoring rubric:**
+  Pass  -- criterion clearly satisfied
+  Minor -- small issue; would NOT materially affect NLP analysis
+			  (sentiment, readability, topic modelling)
+  Fail  -- issue that WOULD materially distort NLP results
+
+Respond in **exactly** this format:
+
+{response_format}
+\end{lstlisting}
+\endgroup
 
 \clearpage
 \input{tables/ai_validation}
 
-\paragraph{Limitations.} Both audits are LLM judgements of the extracted text
-without the original filing, and the second model is used as a check of the
-first, not as ground truth. The author checked 51 sections by hand against
-the filings on EDGAR, blind to both audits (50 random sections and one
-additional LLM-flagged section). The labels are in
-\path{admin/human_labels_template.csv}. The manual verdict on correct
-section, start and end boundary agrees with audit~1 on all 51 sections and
-with audit~2 on 50. The four sections the author marked as deficient are the
-four that audit~1 failed on these criteria. The audits do not compare the
-parser with other
-extraction methods, so no claim is made about its accuracy relative to
-plain-text or XBRL-based extraction.
+\section{My contribution and manual checks}
+
+I formulated the research questions and hypotheses and chose the H3 decision
+rule. I checked 51 non-empty extracts against the original EDGAR filings
+without seeing the model ratings. I found boundary errors in three of the
+50 random cases and in the additional flagged case. Only the random cases
+enter the 6\% error rate. This check cannot detect missing sections.
+
+My combined verdict on section identity and both boundaries matched Gemini's
+in 51 cases and Claude's in 50. Agreement varied by criterion
+(Table~\ref{tab:ai_validation}). My labels are in
+\path{admin/human_labels_template.csv}. I take responsibility for the final
+text, code and interpretation of the results.

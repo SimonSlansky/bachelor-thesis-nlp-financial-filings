@@ -72,7 +72,8 @@ before filing. The past return and the liquidity rule use the last 252 trading d
 \label{fig:timeline}
 \end{figure}
 
-There are two logarithms in this equation. The first converts a price ratio into a daily return. The second is applied to the positive volatility estimate used in the regression. This second log is used to capture proportional differences rather than absolute differences. A move from 20\% to 30\% annualised volatility and a move from 40\% to 60\% both represent a 50\% increase and have the same log difference. The transformation also compresses unusually large values.
+I calculate daily returns as log price ratios. I then use the logarithm of
+annualised volatility to model proportional differences in volatility.
 
 At fixed controls, a change $\Delta x$ in a regressor with coefficient $\beta$ corresponds to a relative difference of $100[\exp(\beta\Delta x)-1]\%$ on the back-transformed fitted scale. Doubling the Item~1A word count gives $\Delta x=\ln 2$. With the joint-model coefficient of 0.05335, the implied difference is $100(2^{0.05335}-1)\approx3.8\%$. For a density that is entered as a fraction, a rise of one percentage point gives $\Delta x=0.01$.
 

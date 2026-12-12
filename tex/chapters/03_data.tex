@@ -101,13 +101,9 @@ for 66.6\% of filings (Table~\ref{tab:timing}). Despite this concentration, fili
 dispersed over more than a full calendar year. To make firms comparable, all
 time periods are measured relative to each firm's filing date.
 I use the filing date to define the windows for both pre-filing and post-filing volatility (Section~\ref{sec:outcome}). Accounting
-variables and textual measures are also taken from the filing that starts the measurement window. Fiscal years are assigned using the actual
-reporting-period end rather than the fiscal-year-end month currently reported
-by the SEC, which was tested and found unreliable for some 52/53-week fiscal-year firms and
-had shifted the fiscal-year labels of approximately 20 firms in an earlier
-version of the panel. In addition, lagged observations are matched only when
-the previous filing relates to the immediately preceding fiscal year.
-This prevents a gap in fiscal years from being treated as a one-year lag.
+variables and textual measures are also taken from the filing that starts the measurement window.
+To accommodate 52/53-week calendars, I assign fiscal years using actual
+reporting-period ends. I match lags only across consecutive fiscal years.
 Finally, because fiscal-year fixed effects cannot fully absorb calendar-time
 shocks when filings from the same fiscal year are spread across many months,
 I repeat the regression with an effect for each calendar year and month of filing
@@ -141,12 +137,11 @@ equity including NCI is used (429 of 5{,}775 firm-years in the 30-day
 sample), and when that is also missing, total assets minus total liabilities
 (55 firm-years). The remaining firm-years use parent equity.
 
-\paragraph{Market capitalisation.} Shares outstanding are taken from the same
-10-K as the other variables, found by accession number: the cover-page
-count (sum over share classes), else the balance-sheet count, else the fiscal-year weighted-average
-basic count. The weighted-average count was used in 445 firm-years when neither
-count was available. The data record which count was used. A robustness check removes these
-firm-years. Shares are multiplied by the traded closing price on the last
+\paragraph{Market capitalisation.} I use the share count on the cover page of
+the same 10-K, summed across share classes, or the balance-sheet count if
+unavailable. When both are missing, I use the fiscal-year weighted-average
+basic share count (445 firm-years, including 390 in the 30-day estimation sample).
+Shares are multiplied by the traded closing price on the last
 trading day before the filing, which is rebuilt from the split-adjusted
 price and the split history. This proxy can combine different share-count and price dates and applies one price across classes. 
 As a check for unit errors, I treat market capitalisation and book-to-market as missing when the share count is below 1/100 or above 100 times the firm's panel median. This removes seven otherwise eligible 30-day observations.
@@ -157,7 +152,8 @@ As a check for unit errors, I treat market capitalisation and book-to-market as 
 \label{sec:text_extraction}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The pipeline extracts Item~1A (Risk Factors) and Item~7 (Management's Discussion and Analysis, MD\&A). The three main hypotheses focus on Item~1A. Item~7 is included in the extraction audit and as an additional length control.
+The extraction audit covers Item~1A (Risk Factors) and Item~7 (Management's
+Discussion and Analysis, MD\&A). All three hypotheses focus on Item~1A.
 
 \subsection{Source of the text}
 \label{ssec:text_source}
@@ -251,9 +247,7 @@ Among the 6{,}757 firm-years in the panel, 96.3\% have an Item~1A section
 with at least 100 tokens, and 94.9\% have an Item~7 section of the same
 minimum length (Table~\ref{tab:text_coverage} in
 Appendix~\ref{app:variables}). Item~1A coverage was lowest in fiscal year 2010
-(92.8\%). It fell from 97.6\% in 2023 to 94.7\% in 2024. This decline reflects a
-correction to the fiscal-year labels of about 15 firms with 52/53-week
-calendars. Their fiscal-year-2024 filings had not yet been extracted.
+(92.8\%). It fell from 97.6\% in 2023 to 94.7\% in 2024.
 
 \paragraph{Extraction audits.} Two large language models (LLMs) independently
 audited a stratified random sample of extracted sections. The sample contains
