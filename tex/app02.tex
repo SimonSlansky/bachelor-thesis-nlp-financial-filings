@@ -15,8 +15,8 @@ figures,
 \item evaluation of extracted sections (described below).
 \end{itemize}
 
-\paragraph{Tools.} GitHub Copilot in Visual Studio Code and OpenAI Codex, used for code
-and text revisions.
+\paragraph{Tools.} I used GitHub Copilot in Visual Studio Code and OpenAI Codex
+for code and text revisions.
 
 \paragraph{Contribution and verification.} I formulated the research questions
 and hypotheses and chose the H3 decision rule. All generated content was
@@ -49,13 +49,13 @@ The texts the model rated are identical to the stored texts used in the
 analysis.
 
 % ─────────────────────────────────────────────────────────────────────────────
-\section*{Extraction audit 2}
+\subsection*{Extraction audit 2}
 
 \paragraph{Tool.} Claude Opus~5.5 (Anthropic), accessed via GitHub Copilot on 1~November~2026.
 
-\paragraph{Input and task.} The same 200 sections and the same rubric, blind
-to the ratings of audit~1. Because of the length of the sections, the model
-received for each section the first and last 1{,}200 characters, a
+\paragraph{Input and task.} The second audit used the same 200 sections and
+rubric without access to the first audit's ratings. For each non-empty section, the model
+received the first and last 1{,}200 characters, a
 600-character excerpt from the middle and the word count. It therefore
 judges the start and end boundaries on the same evidence as audit~1 but sees
 less of the body of each section. The ratings are stored in the repository
@@ -70,8 +70,8 @@ two models agree on the overall verdict for 96.5\% of the sections.
 \paragraph{Limitations.} Both audits are LLM judgements of the extracted text
 without the original filing, and the second model is used as a check of the
 first, not as ground truth. The author checked 51 sections by hand against
-the filings on EDGAR, blind to both audits (50 random sections and the
-remaining LLM-flagged section). The labels are in
+the filings on EDGAR, blind to both audits (50 random sections and one
+additional LLM-flagged section). The labels are in
 \path{admin/human_labels_template.csv}. The manual verdict on correct
 section, start and end boundary agrees with audit~1 on all 51 sections and
 with audit~2 on 50. The four sections the author marked as deficient are the

@@ -49,16 +49,16 @@ Appendix~\ref{app:variables} repeats it at 365 days).
 
 \input{tables/robustness_30d}
 
-In the model where I split lists, the length coefficient remains positive when firms
+In the split-list model, the length coefficient remains positive when firms
 filing in the same calendar month are compared and when observations with imputed
-balance-sheet values are excluded. However, excluding these observations reduces
-the legal-word coefficient from \(-2.752\) to \(-1.345\), with a \(t\)-statistic of \(-0.77\).
+balance-sheet values are excluded. Excluding these observations moves the
+LitDensity coefficient closer to zero, from \(-2.752\) to \(-1.345\) (\(t=-0.77\)).
 
 Using dictionary word counts rather than shares changes the interpretation of the comparison.
 At a fixed dictionary share, a longer section contains more dictionary words. On the other hand, at
 a fixed dictionary count, any additional words come from outside the dictionaries. Using the
 same sample of valid sections, the length coefficient is \(+0.108\) (\(t=1.96\)).
-The estimate misses by a small margin the conventional 5\% significance threshold (\(p=0.0503\)).
+The \(p\)-value of 0.0503 is just above the 5\% threshold.
 
 
 \input{tables/inference}
@@ -69,15 +69,15 @@ The estimate misses by a small margin the conventional 5\% significance threshol
 \label{sec:robustness_firmfe}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The main models in this paper adjust for industry and fiscal year. Replacing the
-industry effects by firm effects introduces a different question and that is whether a firm
-whose Item~1A becomes longer or denser than usual has higher volatility
-than its average. Table~\ref{tab:firm_fe} reports the answer, and
+The main models adjust for industry and fiscal year. Replacing industry effects
+with firm effects raises a different question: is a firm's volatility higher
+than usual in years when its Item~1A is longer or denser than usual?
+Table~\ref{tab:firm_fe} reports the estimates, and
 Figure~\ref{fig:coef_fe} compares the coefficients.
 
 \input{tables/firm_fe}
 
-In the model where the list is split into two, the length coefficient falls from $+0.057$ to
+In the split-list model, the length coefficient falls from $+0.057$ to
 $+0.008$ ($t = +0.41$), and no density coefficient is significant
 (LitDensity $-2.827$, $t = -0.96$). The LitDensity coefficients are similar in magnitude under the
 industry and firm fixed-effects specifications, but the firm fixed-effects estimate is much less precise.
@@ -93,10 +93,10 @@ Disclosure practices may change slowly, and the relatively short firm histories 
 \centering
 \includegraphics[width=0.9\textwidth]{img/fig_coef_fe.pdf}
 \caption{Text coefficients at the 30-day horizon with 95\% confidence
-intervals, industry and year fixed effects (visualized as circles) compared with firm and year
-fixed effects (visualized as squares). The length coefficient falls from $+0.057$ to
-$+0.008$. The density intervals under firm fixed effects are wide and
-include zero, suggesting that the firm fixed effects model does not provide precise estimates for the density coefficient.}
+intervals. Circles denote industry and fiscal-year fixed effects, and squares
+denote firm and fiscal-year fixed effects. The length coefficient falls from
+$+0.057$ to $+0.008$. Under firm fixed effects, the confidence intervals for
+both density coefficients are wide and include zero.}
 \label{fig:coef_fe}
 \end{figure}
 
@@ -108,12 +108,16 @@ include zero, suggesting that the firm fixed effects model does not provide prec
 
 Figure~\ref{fig:omission_length} explains why section length matters for H3. Longer sections naturally cover more of their peers' vocabulary. Across the 4{,}660 firm-years in the H3 sample, the full-text gap has a correlation of $-0.915$ with log section length.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{img/fig_omission_length.pdf}
+\includegraphics[width=0.68\textwidth]{img/fig_omission_length.pdf}
 \caption{Omission gap against $\ln(\text{Words}^{1A})$, one point per
 firm-year of the 30-day H3 sample, with the OLS fit.}
 \label{fig:omission_length}
 \end{figure}
 
-Using passages of the same target length substantially reduces the magnitude of the relationship with log section length, but reverses its sign ($r=+0.423$). At 30 days the gap based on the same-sized blocks has no statistically significant association with volatility in either model. A missing word may simply mean that the firm described the same risk, but differently, meaning it reflects a difference in words used rather than an omission. Appendix~\ref{sec:app_robust} reports the estimates.
+Using passages of the same target length weakens the correlation with log
+section length and reverses its sign ($r=+0.423$). At 30 days, the block-based
+gap has no statistically significant association with volatility in either
+model. A firm may describe the same risk as its peers in different words.
+Appendix~\ref{sec:app_robust} reports the estimates.

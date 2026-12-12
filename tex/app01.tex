@@ -60,18 +60,29 @@ def select_item(text, positions, item):
 
 The score here is the section's word count, capped at 201 if no end heading is found.
 If no section qualifies, the parser checks for a text snippet of fewer than 500 words
-that indicates incorporation by reference. Only then the parser tries to extract the exhibit,
+that indicates incorporation by reference. Only then does the parser try to extract the exhibit,
 using the same numbered and title-based rules.
 
 \paragraph{TF--IDF settings for the omission gap.}\label{par:tfidf_settings}
 For each fiscal year, I fit the \texttt{scikit-learn} vectoriser on at least 50 earlier filings. It converts text to lower case, removes the library's English stop words and uses single tokens of at least two word characters (letters, digits or underscores). A token must appear in at least five training documents and in at most 95\% of them. The vectoriser uses raw word counts and smoothed inverse document frequencies, then scales each document vector to unit length.
 
+\clearpage
 \section{Additional robustness tables}
 \label{sec:app_robust}
 
 \input{tables/robustness_365d}
 
-\paragraph{H3 decision rule.} H3 predicts a positive omission coefficient. The primary test is the 30-day full-text coefficient under each fixed-effects approach, evaluated with its Holm-adjusted $p$-value \parencite{holm1979}. The adjustment covers ten tests: five horizons (5, 10, 30, 90 and 180 days) under two fixed-effects approaches. The 365-day benchmark horizon is reported outside this setting. Because the full-text gap is strongly related to section length, the block-based measure is meant as a check: the evidence supports H3 only if the 30-day block-based coefficient is also positive with $p<0.05$. Such evidence under both structures would support H3, and under one structure only, partially support it. Significant negative estimates under the same criteria would contradict H3. Since none of the 30-day estimates is significant even before adjustment, these do not affect the conclusion.
+\paragraph{H3 decision rule.} For each fixed-effects specification, I require a
+positive 30-day full-text coefficient with a Holm-adjusted $p$-value below
+0.05 \parencite{holm1979}. The adjustment covers ten tests per measure:
+five horizons (5, 10, 30, 90 and 180 days) under two fixed-effects structures.
+The 365-day benchmark is outside both families. Because the full-text gap is
+strongly related to length, I also require a positive 30-day block-based
+coefficient with an unadjusted $p$-value below 0.05. Meeting both criteria
+under both structures would support H3, and meeting them under only one
+would provide partial support. Significant negative estimates under the same
+criteria would contradict H3. None of the 30-day estimates is significant
+even before adjustment.
 
 \input{tables/silence_main}
 

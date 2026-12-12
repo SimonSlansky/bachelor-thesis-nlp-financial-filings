@@ -3,7 +3,8 @@
 Extracts numbers from tex/chapters/*.tex, uvod.tex, zaver.tex, app01.tex and
 app02.tex (comments, labels, refs and citations removed) and matches each
 against the pool of values in data/results/*.csv, data/results/*.json, the
-Phase-1 diagnostic CSVs, data/universe_stages.csv and the generated
+Delta case return from frozen closes, the Phase-1 diagnostic CSVs,
+data/universe_stages.csv and the generated
 tex/tables/*.tex.  A number with d decimals matches if some source value
 rounds to it at d decimals (also as a percentage, x100).  Years, small
 integers (<= 20), design constants and literature numbers listed in
@@ -42,6 +43,10 @@ def clean_tex(s: str) -> str:
 
 def source_pool():
     vals = []
+    delta_prices = ROOT / "data" / "prices" / "DAL.csv"
+    if delta_prices.exists():
+        closes = pd.read_csv(delta_prices, index_col="Date")["Close"]
+        vals.append(closes.loc["2020-03-19"] / closes.loc["2020-02-18"] - 1)
     files = list((ROOT / "data" / "results").glob("*.csv")) + [ROOT / "data" / f for f in DIAG]
     for f in files:
         if not f.exists():

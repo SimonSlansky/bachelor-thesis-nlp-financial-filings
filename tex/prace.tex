@@ -44,58 +44,31 @@ grateful to my family and friends for their continuous support and
 encouragement.
 }
 
-%%% Abstract in Czech (required even for English theses)
-\def\Abstrakt{%
-Výroční zprávy amerických firem (formulář 10-K) obsahují v~sekci Rizikové
-faktory (Item~1A) slovní popis rizik, kterým firma čelí. Práce zkoumá, zda
-tři vlastnosti této sekce souvisejí s~volatilitou akciových výnosů
-v~týdnech po zveřejnění zprávy: její délka (H1), podíl slov ze slovníků
-nejistoty a~soudní agendy podle Loughrana a~McDonalda (H2) a~to, jakou
-část váženého slovníku oborových konkurentů firma ve~své sekci nepoužije (H3).
-%
-Panel 5\,775 pozorování 512 velkých amerických nefinančních firem za
-fiskální roky 2010--2024 je sestaven z~podání SEC a cen Yahoo Finance. Regrese
-logaritmu volatility za~30 dní po zveřejnění kontrolují volatilitu před
-zveřejněním, velikost, ocenění, minulý výnos a~účetní ukazatele a~obsahují
-odvětvové a~roční fixní efekty.
-%
-Delší sekce Item~1A je spojena s~vyšší následnou volatilitou (koeficient
-$+0{,}053$, $t=+4{,}52$). Souvislost platí na všech horizontech od 5 do 365
-dní, ale odhad v~rámci firmy je statisticky neprůkazný. Hustota rizikových slov při dané
-délce není na 30denním horizontu významná. Zápornou a~statisticky významnou souvislost vykazuje podíl slov soudní agendy, a~to citlivě na volbu vzorku. Mezera oproti
-konkurentům nemá statisticky průkaznou souvislost s~volatilitou. H1 je podpořena ve~specifikaci s~odvětvovými fixními efekty, nikoli však
-ve~specifikaci s~fixními efekty firem. Pro H2 a~H3 výsledky neposkytují dostatečnou oporu.
-}
-
 %%% Abstract in English
 \def\AbstraktEN{%
 The risk-factor section (Item~1A) of the 10-K annual report for publicly traded U.S. companies describes the risks a company
 faces. This thesis asks whether three characteristics of the section are
-associated with the subsequent stock-return volatility: its
+associated with subsequent stock-return volatility: its
 length (H1), its proportion of risk-related words from the Loughran--McDonald uncertainty and
-litigious vocabulary (H2), and the weighted share of its sector peers' vocabulary that
+litigious word lists (H2), and the weighted share of its industry peers' vocabulary that
 the company omits (H3).
 %
-The panel of 5{,}775 firm-years of 512 large U.S.\ non-financial firms for
-fiscal years 2010--2024 is constructed from filings with the U.S. Securities and Exchange Commission (SEC) and prices from Yahoo Finance. Regressions of
+The panel covers 5{,}775 firm-years across 512 large U.S.\ non-financial firms in
+fiscal years 2010--2024. It combines filings with the U.S. Securities and Exchange Commission (SEC) and stock prices from Yahoo Finance. Regressions of
 log 30-day post-filing volatility control for pre-filing volatility, size,
 valuation, past returns and accounting variables, with industry and
-fiscal-year fixed effects and standard errors clustered by firm and year.
+fiscal-year fixed effects and standard errors clustered by firm and fiscal year.
 %
-At the 30-day horizon, longer sections are associated with higher volatility in the 
-industry and year model ($\hat\beta=0.053$, $t=4.52$). The length coefficient 
-is positive at all six tested horizons. With firm fixed effects the 30-day 
-estimate is small and not statistically significant, so H1 is supported in the industry 
-fixed-effects specification, but not in the within-firm specification. The composite dictionary share and the peer 
-vocabulary gap provide insufficient evidence for H2 and H3 at 30 days. The peer analysis uses 4{,}660 observations. In a 
-supplementary split, litigious density has a negative coefficient sensitive to 
-sample selection. Adding length and composite density raises within-$R^2$ from 0.364 to 0.368.
+In the industry fixed-effects model, longer sections are associated with higher
+30-day volatility ($\hat\beta=0.053$, $t=4.52$). The length coefficient is
+positive at all six horizons. With firm fixed effects, the 30-day estimate is
+small and not statistically significant. The results therefore support H1 only
+in the industry fixed-effects model. The composite dictionary share and the peer
+vocabulary gap provide insufficient evidence for H2 and H3 at 30 days. The peer
+analysis uses 4{,}660 observations. When the two word lists are considered separately,
+the coefficient on litigious density is negative and statistically significant
+but sensitive to sample selection. Adding length and composite density raises within-$R^2$ from 0.364 to 0.368.
 }
-
-%%% Keywords in Czech
-\def\KlicovaSlova{textová analýza, 10-K výkazy, SEC EDGAR, volatilita,
-rizikové faktory, Item~1A, Loughran--McDonald, slovník slov soudní agendy,
-výstražná jazyková šablona, panelová data, firemní zprávy}
 
 %%% Keywords in English
 \def\KlicovaSlovaEN{textual analysis, 10-K filings, SEC EDGAR, volatility,

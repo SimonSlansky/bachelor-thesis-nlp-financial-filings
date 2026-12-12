@@ -35,12 +35,12 @@ branch and a textual branch that are combined into the firm-year panel.
 The starting universe is the first 1{,}000 entries in the SEC file
 \href{https://www.sec.gov/files/company_tickers.json}{\texttt{company\_tickers.json}}, which maps stock tickers to Central Index Keys
 (CIKs). The replication file \texttt{cik\_map.csv} preserves the SEC file order,
-not a verified order by market capitalization. Four filters are then applied (Table~\ref{tab:attrition} in
+not a verified ranking by market capitalisation. Four filters are then applied (Table~\ref{tab:attrition} in
 Appendix~\ref{app:variables}). First, only companies classified by the SEC as
 operating companies are kept, which excludes exchange-traded funds,
 closed-end funds, and shell companies (1{,}000 to 753). Second, firms with SIC
 codes 6000--6999 (finance, insurance, and real estate) are excluded. As
-\textcite{fama1992} explain, a level of leverage that might signal distress at a
+\textcite[429]{fama1992} explain, a level of leverage that might signal distress at a
 non-financial firm can be routine for a financial firm. This filter reduces the
 sample from 753 to 600 firms. Third, firms without a fiscal-year end date in the metadata are
 dropped (600 to 599). Fourth, firms must have at least five fiscal years of
@@ -81,14 +81,14 @@ takes the values, the filing date and the accession number of the
 \emph{first} 10-K that reports facts for that period end, filed within 180
 days after the fiscal-period end. Revised figures published later (in a 10-K/A or as comparatives
 in the next year's 10-K) are not mixed in, because they were not public when
-the post-filing window starts. A 10-K/A is used only when no original 10-K
-reports the period. All variables of a firm-year therefore come from one
-filing, identified by its accession number, which also identifies the
-filing whose text we use. The fiscal year is the calendar year in which the
+the post-filing window began. A 10-K/A is used only when no original 10-K
+reports the period. The accession number identifies the filing used for the
+accounting data. I exclude observations from the text regressions if the text
+comes from a different filing. The fiscal year is the calendar year in which the
 period ends (periods ending on 1--7 January count to the previous year, for
 firms with 52/53-week years).
 
-\paragraph{Fiscal years and calendar time.} All firms do not share the same
+\paragraph{Fiscal years and calendar time.} Not all firms share the same
 fiscal calendar, so 10-K filings from the same fiscal year are released at
 different points in calendar time (Table~\ref{tab:timing} in
 Appendix~\ref{app:variables}). To classify fiscal year-end months, I subtract seven
@@ -106,8 +106,8 @@ reporting-period end rather than the fiscal-year-end month currently reported
 by the SEC, which was tested and found unreliable for some 52/53-week fiscal-year firms and
 had shifted the fiscal-year labels of approximately 20 firms in an earlier
 version of the panel. In addition, lagged observations are matched only when
-the previous filing corresponds to the same fiscal year one year earlier.
-This prevents changes in fiscal-year ends from creating lags of unequal length.
+the previous filing relates to the immediately preceding fiscal year.
+This prevents a gap in fiscal years from being treated as a one-year lag.
 Finally, because fiscal-year fixed effects cannot fully absorb calendar-time
 shocks when filings from the same fiscal year are spread across many months,
 I repeat the regression with an effect for each calendar year and month of filing
@@ -121,8 +121,7 @@ net income. The final fallback is income from continuing operations, used for
 and cash flow from continuing operations where the total is not available. These substitutions can affect
 the financial ratios. For items such as equity, I use the definition a firm reports
 most often across its history and leave other observations missing to avoid introducing inconsistencies.
-Appendix~\ref{sec:tag_provenance} compares the tags and reports how often the
-choice matters.
+Appendix~\ref{sec:tag_provenance} compares the alternative tags.
 
 \paragraph{Missing balance-sheet values.} If total liabilities are missing,
 they are computed as total assets minus stockholders' equity (2{,}171
@@ -208,14 +207,10 @@ appears inside a link or in a section heading. The parser works in four steps.
 \end{enumerate}
 
 Figure~\ref{fig:dom_parser} illustrates the four steps on a simplified DOM
-tree.
+tree. The same checks apply to exhibits. Appendix~\ref{sec:parser_impl}
+gives the implementation details.
 
 \input{figures/fig_dom_parser}
-
-The parser checks the position and formatting of headings in the DOM tree
-before converting the filing to plain text. It applies the same checks to exhibits. The implementation
-details of the section-detection and fallback logic are reported in
-Appendix~\ref{sec:parser_impl}.
 
 \paragraph{Exhibit fallback.} If no section of at least 200 words is found
 and the text under the header (fewer than 500 words) refers to an exhibit or
@@ -231,7 +226,7 @@ During the HTML conversion, scripts, style sheets and the hidden inline-XBRL
 header are removed, and tables are removed if they are numerical. That is, at least
 30\% of their non-empty cells (with at least four cells and two rows) are
 bare numbers or currency amounts, or more than 40\% of their characters are
-digits or number symbols. These decisions are not random, but based on measured heuristics to identify numerical tables. 
+digits or number symbols.
 Other tables, which in many filings are used for
 page layout, keep their text. After the section has been bounded, the parser
 removes running ``Table of Contents'' headers, page footers such as ``2019
@@ -255,8 +250,8 @@ The two lists share no word.
 Among the 6{,}757 firm-years in the panel, 96.3\% have an Item~1A section
 with at least 100 tokens, and 94.9\% have an Item~7 section of the same
 minimum length (Table~\ref{tab:text_coverage} in
-Appendix~\ref{app:variables}). Coverage is lowest in fiscal year 2010
-(92.8\%), and it rises to 94.7\% in 2024. The lower 2024 figure reflects a
+Appendix~\ref{app:variables}). Item~1A coverage was lowest in fiscal year 2010
+(92.8\%). It fell from 97.6\% in 2023 to 94.7\% in 2024. This decline reflects a
 correction to the fiscal-year labels of about 15 firms with 52/53-week
 calendars. Their fiscal-year-2024 filings had not yet been extracted.
 
@@ -264,7 +259,7 @@ calendars. Their fiscal-year-2024 filings had not yet been extracted.
 audited a stratified random sample of extracted sections. The sample contains
 five three-year strata (2010--2012 to 2022--2024), with 20 sections of each
 type per stratum, for 200 sections in total. Item~1A and Item~7 were drawn
-independently, so the 200 sections come from 197 (some firms were represented by multiple sections) filings. Each section was
+independently, so the 200 sections come from 197 distinct filings. Each section was
 rated on five criteria: correct section, start boundary, end boundary,
 content quality and completeness. Ratings were recorded as Pass, Minor issue
 or Fail. The first audit, by Google Gemini~2.5~Flash, saw the full
@@ -275,7 +270,13 @@ against the original EDGAR filings, without seeing the LLM ratings: 50 were
 drawn at random within the same strata, and one additional section was
 flagged by an LLM.
 
-The two models rated, respectively, 187 and 190 of the 200 sections acceptable. Both flagged the same eight sections. In the manual check, all 51 extracts came from the correct section. Three of the 50 randomly selected extracts had a boundary error (6\%). The separately flagged extract also had a boundary error. Of the four affected extracts, two started in Item~1 and two extended into later material. Appendix~\ref{app:ai-usage} gives the audit results.
+Gemini rated 187 of the 200 sections acceptable and Claude rated 190 acceptable.
+Both flagged eight sections, including five with no extracted text. Gemini alone
+flagged five more and Claude alone flagged two. In the manual check, all 51
+extracts came from the correct section. Three of the 50 randomly selected
+extracts had a boundary error (6\%). The separately flagged extract also had a
+boundary error. Of the four affected extracts, two started in Item~1 and two
+extended into later material. Appendix~\ref{app:ai-usage} gives the audit results.
 
 The exhibit fallback addresses filings that incorporate part of the annual report by reference \parencite[General Instruction G(2), Note 2]{sec_form10k_2014}. 
 The manual check measures errors in the extracted sections. It does not compare the parser with other extraction methods.

@@ -4,7 +4,7 @@
 % =============================================================================
 
 This chapter describes the regressions I use to test the three hypotheses.
-In every test, I regress post-filing realised volatility on measures of the
+In the main tests, I regress log post-filing realised volatility on measures of the
 Item~1A risk-factor section, a fixed set of controls based on information available when the
 10-K is filed, and fixed effects.
 Section~\ref{sec:outcome} explains the dependent variable and defines when
@@ -38,8 +38,8 @@ filing. For $h=30$, the window covers 30 calendar
 days and can be part of a different calendar year from fiscal year
 $t$. Day~0 is the first market trading day on or after the filing
 date. The first price is taken two market trading days later.
-The price that is used for the return calculation can be selected at most $h$ calendar days after
-that start, including the endpoint. $W_{i,t}^{[h]}$ contains
+The last eligible price is the closing price on or before the date $h$ calendar
+days after that start. $W_{i,t}^{[h]}$ contains
 the return dates for which both prices are inside these bounds.
 For each such date $d$, $r_{i,d}=\ln(P_{i,d}/P_{i,d-1})$,
 where $P$ is the split- and dividend-adjusted closing price and $d-1$ denotes
@@ -50,14 +50,14 @@ The 30-day outcome still uses prices from that window alone.
 
 A window must have a minimum number of daily returns
 (3 for $h = 5$, 5 for $h = 10$, 14 for $h = 30$, and 44, 89 and 199 for the
-longer windows). If there are less than the minimum required number of returns, or if the standard deviation is zero,
+longer windows). If there are too few returns or the standard deviation is zero,
 the volatility is treated as missing. A window that would end after the last
 trading day in the price data (30~October 2026) is also treated as missing
-instead of being cut short. This cut-off is also applied to the window dates. Missing prices can still make an individual firm's outcome unavailable.
+instead of being cut short. Missing prices can still make an individual firm's outcome unavailable.
 
 Figure~\ref{fig:timeline} shows the timing. The underlying firm text, 
 accounting figures and price controls in the main models come from the
-filing or earlier dates. The sample and measurement rules were built retrospectively, including the 2025 dictionary and the firm-level tag choices
+filing or earlier dates. The sample and measurement rules were chosen retrospectively, including the 1993--2025 dictionary and the firm-level tag choices
 in Chapter~2. The accounting
 variables and the text are from the same 10-K, and the controls that
 rely on price data use windows that end on the last trading day before the filing date.
@@ -93,14 +93,14 @@ Every regression for H1, H2 and H3 includes the same baseline vector
 $\mathbf{X}_{i,t}$ of nine controls. The source values are available by day~0. Tag selection, the share-count screen and winsorisation use the retrospective sample.
 \begin{itemize}
   \item Pre-filing volatility $\ln\sigma^{\mathrm{pre}}_{i,t}$: the log of the
-    annualised standard deviation over a window that contains 60 daily returns (at least 40 returns required), ending on the last
+    annualised standard deviation over a window of up to 60 daily returns (at least 40 required), ending on the last
     trading day before the report is filed.
   \item Firm size $\ln(\text{Market cap})$: the natural log of market capitalisation, calculated as the closing price on the
     last trading day before filing multiplied by the shares outstanding reported in
     the same 10-K.
   \item Book-to-market: book equity corresponding to the parent over market
     capitalisation. If parent equity is unavailable, I use total equity
-    including NCI (Section~\ref{sec:xbrl_tags}).
+    including NCI or, if that too is unavailable, assets minus liabilities (Section~\ref{sec:xbrl_tags}).
   \item Past 12-month log return, calculated from adjusted prices over a window containing 252 daily returns.
   \item Leverage (total liabilities over total assets), return on assets
     (income as defined in Section~\ref{sec:xbrl_tags} over total assets), asset growth (change in assets divided by previous assets), the current
@@ -131,12 +131,17 @@ shares and the omission gap are also included in levels, allowing
 changes in these variables to be interpreted in percentage points.
 
 
-Each firm's first fiscal year is not in the
-sample, because asset growth requires the previous year's total assets.
+\paragraph{Sample.} Asset growth requires the previous year's total assets,
+so each firm's first fiscal year is excluded. The 30- and 365-day H1/H2 models
+use the same 5{,}775 firm-years from 512 firms (Table~\ref{tab:attrition}).
+The October 2026 SEC list may omit firms that exited during the study period
+(Section~\ref{sec:sample_selection}).
+
 I winsorise financial ratios, book-to-market and past returns at the 1st and 99th
 percentiles of each horizon's baseline sample, separately for H1/H2 and H3.
 The no-imputation and 20-peer checks retain their respective baseline cutoffs.
-Log market capitalisation and log pre-filing volatility are not winsorised.
+Log market capitalisation, log pre-filing volatility and the text variables
+are not winsorised. Table~\ref{tab:summary} reports their distributions.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -144,10 +149,11 @@ Log market capitalisation and log pre-filing volatility are not winsorised.
 \label{sec:h1}
 % ─────────────────────────────────────────────────────────────────────────────
 
-Similar to \textcite{campbell2014}, I measure disclosure volume as the
-logarithm of the Item~1A word count. Holding their control variables constant,
-they find that longer risk-factor sections are associated with higher market beta
-and greater volatility in a 250-trading-day window after filing.
+I measure disclosure volume as the logarithm of the Item~1A word count,
+one of the measures used by \textcite{campbell2014}. Holding other variables
+constant, they find that longer risk-factor sections are associated with higher
+market beta and greater volatility of abnormal returns over the 250 trading
+days in their post-filing window.
 This fits the idea that the amount of risk discussion carries information
 about the firm's risk. The volume variable is defined as
 \begin{equation}
@@ -253,7 +259,7 @@ The uncertainty list captures uncertain and imprecise wording. The litigious lis
 
 \paragraph{Ratio regressors.} Both densities divide word counts by Item 1A
 length. Ratios can give misleading results if the role of the denominator is
-not handled carefully \parencite{kronmal1993}. The model includes log length to
+not handled carefully \parencite[379]{kronmal1993}. The model includes log length to
 account for differences in section length, but this does not guarantee that
 the problem goes away. As a robustness check, instead of using the densities, I replace them with
 $(\ln(1+n^{\mathrm{unc}}))$ and $(\ln(1+n^{\mathrm{lit}}))$ and keep
@@ -267,16 +273,19 @@ whether the findings depend on how we measure the risk language.
 \label{sec:h3}
 % ─────────────────────────────────────────────────────────────────────────────
 
-H3 asks whether peer vocabulary that is absent from a firm's Item~1A is associated with later volatility after length and density are
-being held constant. I call this measure the \emph{omission gap} and it records differences in words. Their economic meaning is ambiguous. The
-firm may simply not face that risk, may use different words for it, or may
+H3 asks whether the absence of peer vocabulary from a firm's Item~1A is associated
+with later volatility when length and density are held constant. The \emph{omission gap}
+measures differences in wording, not necessarily in risk. A firm may not face
+the same risk as its peers, may describe it in different words, or may
 write a shorter section for reasons unrelated to risk.
 
 \paragraph{Construction.} I use scikit-learn's \href{https://scikit-learn.org/stable/modules/feature_extraction.html\#tfidf-term-weighting}{term frequency--inverse document frequency (TF--IDF) weighting}. For each fiscal year $t$, I fit the model on
 the Item~1A texts filed before the first fiscal-year-$t$ filing in the panel.
-Because of this, the vocabulary and weights are already known on the date of every
-filing I analyse (in our sample, fiscal year 2010 has no earlier texts, so it has no omission
-gap). A word is assigned more weight if it occurs frequently in a document and is rare across the training documents. Appendix~\ref{sec:parser_impl} gives the software settings. Let $\mathbf{x}_{i,t}$ be the vector of word weights for firm $i$'s fiscal-year-$t$ risk section. I exclude texts with a mismatched filing accession before fitting the vocabulary or constructing peer groups. For each other firm, I select its most recent eligible Item~1A from fiscal year $t$ or $t-1$ filed strictly before the focal filing. I keep the firm if the two-digit SIC in that selected filing matches the focal filing's SIC. With $P_{i,t}$ as
+The vocabulary and inverse document frequencies are therefore fixed before
+the first filing for that fiscal year. Fiscal year 2010 has no earlier texts
+in the sample and hence no omission gap. A word receives more weight if it
+occurs frequently in a document but rarely across the training documents.
+Appendix~\ref{sec:parser_impl} gives the software settings. Let $\mathbf{x}_{i,t}$ be the vector of word weights for firm $i$'s fiscal-year-$t$ risk section. I exclude texts with a mismatched filing accession before fitting the vocabulary or constructing peer groups. For each other firm, I select its most recent eligible Item~1A from fiscal year $t$ or $t-1$ filed strictly before the focal filing. I keep the firm if the two-digit SIC in that selected filing matches the focal filing's SIC. With $P_{i,t}$ as
 this peer set,
 \begin{equation}
 \mathbf{p}_{i,t} = \sum_{k \in P_{i,t}} \mathbf{x}^{(t)}_{k},
@@ -307,7 +316,15 @@ effects ($a_{i,t}=\mu_i$, one baseline per firm). The controls are the same as i
 Section~\ref{sec:controls}, so the H3 model differs from the H1/H2 model
 by the omission gap and by the availability of eligible peers. At 30 days, 4{,}660 observations qualify for H3.
 
-H3 predicts that a larger omission gap is associated with higher volatility over the next 30 days. The primary test of H3 is the 30-day full-text specification, estimated under both fixed-effects structures. The block-based measure and alternative horizons are treated as robustness checks, with multiple-testing adjustments reported for the horizon comparisons. The adjustment of \textcite{holm1979} covers the horizons from 5 to 180 days under both fixed-effects structures. The 365-day horizon is excluded from this check because it serves as a benchmark for comparison with earlier studies that measure volatility over about one year (Section~\ref{sec:outcome}), and because its window contains all of the shorter windows. Appendix~\ref{sec:app_robust} gives the decision rule and the results at each horizon.
+H3 predicts that a larger omission gap is associated with higher 30-day
+post-filing volatility. The primary test uses the full text under both
+fixed-effects structures. The block-based measure and alternative horizons
+serve as robustness checks. I apply the procedure of \textcite{holm1979}
+separately to each measure, adjusting for ten tests: five horizons (5, 10,
+30, 90 and 180 days) under two fixed-effects structures. The 365-day window
+serves as a separate benchmark for comparison with earlier studies
+(Section~\ref{sec:outcome}). Appendix~\ref{sec:app_robust} gives the decision
+rule and the results at each horizon.
 
 \section{Estimation and inference}
 \label{sec:estimation}
@@ -378,10 +395,3 @@ share of draws in which this statistic is at least as large, in absolute value,
 as the observed one. These tests cluster by fiscal year only, while the main
 two-way standard errors also allow residuals of the same firm to be correlated
 across years. Table~\ref{tab:inference} reports both sets of results.
-
-The text variables enter without winsorisation. Table~\ref{tab:summary} 
-reports their distributions.
-
-\paragraph{Sample.} The 30- and 365-day H1/H2 models use the same 5{,}775
-firm-years from 512 firms (Table~\ref{tab:attrition}). The October 2026 SEC
-list may omit firms that exited during the study period (Section~\ref{sec:sample_selection}).

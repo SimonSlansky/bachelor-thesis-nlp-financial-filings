@@ -2,19 +2,21 @@
 \addcontentsline{toc}{chapter}{Conclusion}
 \label{ch:conclusion}
 
-This thesis asked whether three properties of the 10-K risk-factor section,
-its length, its share of uncertainty and litigious words, and what it
-leaves out of the discussion relative to its industry peers, are associated with stock-return
-volatility in the weeks after the filing. The tests use a panel of 5{,}775
-firm-years of 512 large U.S.\ non-financial firms for fiscal years
-2010--2024, built from SEC filings, and control for the volatility before the
-filing, firm size, valuation, past returns and accounting fundamentals also extracted from the SEC filings.
+This thesis asked whether three features of Item~1A are associated with stock-return
+volatility in the 30 days after filing: section length, the share of uncertainty
+and litigious words, and the weighted share of industry peers' vocabulary absent
+from the section. The main sample combines SEC filings and stock prices from
+Yahoo Finance for 5{,}775 firm-years across 512 large U.S.\ non-financial firms
+in fiscal years 2010--2024. The regressions control for pre-filing volatility,
+firm size, valuation, past returns and accounting fundamentals.
 
 \paragraph{Findings.} \emph{H1 is supported in the industry fixed-effects specification, but not in the within-firm specification.}
-At a given joint dictionary share and fixed controls, a one standard-deviation increase
-in log length corresponds to 3.5\% higher 30-day volatility (Table~\ref{tab:main_30d},
-column~4). The association is positive for all tested horizons and survives the year-cluster bootstrap.
-The estimate using the approach of splitting the list into two also remains positive with filing-month effects. The main model combines
+Holding composite density and the other controls fixed, an increase of one pooled
+standard deviation in log length corresponds to 3.5\% higher 30-day volatility
+(Table~\ref{tab:main_30d}, column~4). The association is positive at all six
+horizons. At 30 days it remains significant in the bootstrap clustered by fiscal year.
+With the two word lists entered separately, the length coefficient also remains
+positive with filing-month effects. The main model combines
 differences across firms with changes within firms. Under firm fixed effects, the length estimate is small and not
 statistically significant, although I do not test whether it differs from the main estimate.
 
@@ -25,19 +27,19 @@ horizons of 90 days and longer. Splitting the dictionary into its two components
 no statistically significant association at the tested horizons, while the litigious density is
 negative and significant from 30 days on. However, this result weakens when
 firm-years with imputed balance-sheet values are excluded and is estimated imprecisely within firms.
-At 30 days the direct comparison of the two dictionary coefficients is not informative.
+At 30 days the difference between the two dictionary coefficients is not statistically significant.
 The dictionary alone cannot distinguish wording common among industry peers from
 a description of a specific legal risk the firm faces. \textcite{cazier2021}
 associate such standard wording with a lower probability of receiving an SEC
 comment letter about risk factors.
 
-\emph{The results provide insufficient evidence to support H3.} At the primary 30-day horizon, neither the full-text
+\emph{The results provide insufficient evidence to support H3.} In the 30-day peer sample of 4{,}660 firm-years, neither the full-text
 nor the block-based measure provides sufficient evidence that a larger omission
 gap is associated with higher volatility under either fixed-effects structure.
 The 30-day coefficients are positive but not statistically distinguishable from zero, so the analysis
 does not establish the absence of an association.
-Because longer sections naturally cover more of the vocabulary used by its peer firms,
-the measure is limited in identifying omitted risks.
+Longer sections tend to cover more of the vocabulary used by industry peers,
+making it difficult to distinguish omitted risks from differences in length.
 
 Together, the results suggest that, among the textual measures considered, disclosure length
 shows the most consistent positive association with post-filing volatility in the industry
