@@ -69,4 +69,15 @@ tex/Formatovani vzorcu a modelu.pdf
 /admin/
 tex/Rozšíření pokynů pro využití AI.pdf
 /tex/prace.pdf
-/docs/articles/*
+docs/articles/*
+docs/*.pdf
+docs/*.aux
+docs/*.log
+docs/*.toc
+docs/*.out
+docs/*.synctex.gz
+docs/*.bbl
+docs/*.blg
+docs/*.fdb_latexmk
+docs/*.fls
+docs/
