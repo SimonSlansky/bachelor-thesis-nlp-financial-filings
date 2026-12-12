@@ -34,6 +34,8 @@ tex/*.nav
 tex/*.snm
 tex/*.vrb
 tex/**/*.aux
+tex/BT-DT-eng/*
+tex/prace.pdf
 
 # =============================================================================
 # OS / IDE
@@ -63,3 +65,5 @@ admin/pre_*/text_sections.csv
 admin/*.log
 data/prices_raw/
 /data/.cache/
+tex/Formatovani vzorcu a modelu.pdf
+/admin/
