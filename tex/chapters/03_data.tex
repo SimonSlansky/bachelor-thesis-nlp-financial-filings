@@ -66,7 +66,7 @@ The unit of observation is one annual filing by one firm. For firms that have th
 disclosure requirement, Item~1A of Form~10-K provides the annual discussion of risk
 factors. Item~1A of Part~II of Form~10-Q requires firms to report material changes to
 those risks \parencite{sec_form10k_2014,sec_form10q_2025}. In the 15-firm pilot,
-only 52\% of quarterly filings contained a meaningful and valid risk-factor section
+only 52\% of quarterly filings passed the risk-section length and wording check
 (Appendix~\ref{sec:freq_diagnostics}). Treating the remaining filings as short
 disclosures would not differentiate between the quarterly reporting format and how
 much risk a firm chooses to disclose. Annual reports also provide full-year accounting
@@ -92,9 +92,11 @@ firms with 52/53-week years).
 \paragraph{Fiscal years and calendar time.} All firms do not share the same
 fiscal calendar, so 10-K filings from the same fiscal year are released at
 different points in calendar time (Table~\ref{tab:timing} in
-Appendix~\ref{app:variables}). In the estimation sample, 72.7\% of
-firm-years end in December, while 145 of the 512 firms have fiscal year-ends
-between January and November. A December year-end aligns the accounting periods, but each firm can file on a different date and therefore may face different market conditions after filing. The median lag between fiscal-period end and
+Appendix~\ref{app:variables}). To classify fiscal year-end months, I subtract seven
+days from each period-end date. After this adjustment, 72.7\% of firm-years fall in December
+and 145 of the 512 firms have at least one adjusted month outside December. Even firms with
+December year-ends can file on different dates and face different market conditions.
+The median lag between fiscal-period end and
 filing is 53 days (10th to 90th percentile: 38 to 59 days). February accounts
 for 66.6\% of filings (Table~\ref{tab:timing}). Despite this concentration, filing dates for a given fiscal year are
 dispersed over more than a full calendar year. To make firms comparable, all
@@ -114,8 +116,9 @@ I repeat the regression with an effect for each calendar year and month of filin
 
 \paragraph{Accounting tags.} A single accounting variable can
 refer to several XBRL concepts \parencite{chychyla2015}.
-I use consolidated net income where available and the parent company's net
-income as a fallback. For operating cash flow, I use the total where available
+For ROA, I use consolidated net income where available, then the parent company's
+net income. The final fallback is income from continuing operations, used for
+20 firm-years in the 30-day sample. For operating cash flow, I use the total where available
 and cash flow from continuing operations where the total is not available. These substitutions can affect
 the financial ratios. For items such as equity, I use the definition a firm reports
 most often across its history and leave other observations missing to avoid introducing inconsistencies.
@@ -196,8 +199,8 @@ appears inside a link or in a section heading. The parser works in four steps.
     ``discussion'' or ``MD\&A''. Candidates with at least three other item
     headers within 300 characters (a table of contents) and candidates
     preceded by ``see'', ``refer to'' or similar phrases are discarded when
-    alternatives exist. Among the rest the parser takes the candidate
-    followed by the longest section.
+    alternatives exist. The parser ranks the remaining sections by word count,
+    capping the score at 201 if no end heading is found.
   \item \textbf{Section bounding.} The section ends at the next item header:
     Item~1B, 1C or 2 for Item~1A, and Item~7A, 8, 9, 9A or 9B for Item~7.
     Item~1B applies only under certain conditions \parencite[Item~1B]{sec_form10k_2014}.
@@ -218,9 +221,9 @@ Appendix~\ref{sec:parser_impl}.
 \paragraph{Exhibit fallback.} If no section of at least 200 words is found
 and the text under the header (fewer than 500 words) refers to an exhibit or
 the annual report, the parser uses the same procedure to extract the text from the referenced
-exhibit (usually Exhibit~13), using title patterns (``Risk Factors'',
-``Management's Discussion and Analysis'') because exhibits have no item
-numbers.
+exhibit (usually Exhibit~13). In both documents the parser tries numbered
+headings first, then titles including ``Risk Factors'' or ``Management's
+Discussion and Analysis''.
 
 \subsection{Post-processing and tokenisation}
 \label{ssec:text_postprocessing}

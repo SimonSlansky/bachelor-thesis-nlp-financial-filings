@@ -466,8 +466,9 @@ def tag_tables():
     nm = {"net_income": "Net income", "operating_cash_flow": "Operating cash flow",
           "stockholders_equity": "Stockholders' equity"}
     L = [r"\begin{table}[htbp]", r"\centering", r"\caption{XBRL tags: choices, locking losses and overlap}",
-         r"\label{tab:tag_provenance}", r"\footnotesize", r"\begin{tabular}{llrr}", r"\toprule",
-         r"Metric & Locked tag & Firms & \% \\", r"\midrule"]
+         r"\label{tab:tag_provenance}", r"\begingroup", r"\setlength{\tabcolsep}{4pt}",
+         r"\footnotesize", r"\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}Xrr@{}}", r"\toprule",
+         r"Metric & Most frequently selected tag & Firms & \% \\", r"\midrule"]
     for met, g in p.groupby("metric"):
         vc = g["locked_tag"].value_counts()
         for i, (t, c) in enumerate(vc.items()):
@@ -476,27 +477,23 @@ def tag_tables():
     for _, x in k.iterrows():
         L.append(f"{nm.get(x.metric, x.metric)} & {int(x.values_nulled):,} of {int(x.values_before):,} & "
                  f"{int(x.firms_with_multiple_tags)} firms with $>1$ tag &" + r" \\")
-    L += [r"\midrule", r"\multicolumn{4}{l}{\emph{Paired tags reported together: $|$difference$|$ / total assets (pp)}} \\"]
+    L += [r"\midrule", r"\multicolumn{4}{l}{\emph{Paired tags reported together: $|$difference$|$ / total assets (percentage points)}} \\"]
     for _, x in o.iterrows():
         L.append(f"{nm[x.metric]} & n = {int(x.n_both):,}, median {x.median_pp:.3f}, p95 {x.p95_pp:.2f}, "
                  f"p99 {x.p99_pp:.2f}, max {x.max_pp:.1f} & $>$1\\%: {int(x.n_material)} & "
                  f"{100 * x.share_material:.1f}" + r" \\")
-    L += [r"\bottomrule", r"\end{tabular}"]
-    L += note(r"Net-income pair: \texttt{ProfitLoss} (consolidated) vs \texttt{NetIncomeLoss} (parent). "
-              r"Their difference is the non-controlling interest, and the panel uses the consolidated "
-              r"figure. Operating-cash-flow pair: total vs continuing operations. The tags are not "
-              r"strictly equivalent, because they differ when discontinued operations have cash flows. "
-              r"Equity: 315 firms are locked on the tag including NCI and 228 on the parent-only tag. "
-              r"Computed liabilities (total assets minus equity) contain NCI for the latter, while "
-              r"book-to-market uses parent equity first. ``$>$1\%'': differences "
-              r"above 1\% of total assets. Locking: for metrics with non-equivalent tags, each firm keeps "
-              r"its most frequent tag.")
+    L += [r"\bottomrule", r"\end{tabularx}", r"\endgroup"]
+    L += note(r"The first panel counts firms by their most frequently selected tag. The panel permits "
+              r"switches between \texttt{ProfitLoss} (consolidated) and \texttt{NetIncomeLoss} (parent) "
+              r"and between total and continuing-operations cash flow. Equity tags are locked. "
+              r"Income differences can reflect NCI but do not always reconcile to reported NCI income. "
+              r"Cash flows can differ because of discontinued operations. In the paired comparisons, "
+              r"$n$ counts observations, p95 and p99 are percentiles, max is the maximum and "
+              r"``$>$1\%'' denotes differences above 1\% of total assets.")
     L += [r"\end{table}"]
     # Preserve line breaks in long XBRL identifiers.
     for k, line in enumerate(L):
-        L[k] = (line.replace(r"\begin{tabular}{llrr}",r"\setlength{\tabcolsep}{4pt}\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}Xrr@{}}")
-                .replace(r"\end{tabular}",r"\end{tabularx}")
-                .replace(r"\multicolumn{4}{l}",r"\multicolumn{4}{@{}l}")
+        L[k] = (line.replace(r"\multicolumn{4}{l}",r"\multicolumn{4}{@{}l}")
                 .replace("IncomeLossFromContinuing", r"IncomeLossFrom\allowbreak Continuing")
                 .replace("NetCashProvidedByUsedInOperatingActivities",r"NetCashProvidedByUsedIn\allowbreak OperatingActivities")
                 .replace("OperatingActivitiesContinuing",r"OperatingActivities\allowbreak Continuing")
@@ -519,7 +516,7 @@ def timing_table():
               r"the period-end date minus seven days. The median lag between period end "
               rf"and filing is {t['lag_days_median']:.0f} days (10th percentile {t['lag_days_p10']:.0f}, "
               rf"90th percentile {t['lag_days_p90']:.0f}). "
-              rf"{int(t['firms_non_dec_fye'])} of the 512 firms have a fiscal year that does not end in "
+              rf"For {int(t['firms_non_dec_fye'])} of the 512 firms, at least one adjusted year-end month is not "
               rf"December. {100 * t['share_filed_calendar_year_after_fy']:.1f}\% of the 10-Ks are filed in the "
               r"calendar year after the fiscal year, and the filings of one fiscal year span a median of "
               rf"{t['median_calendar_span_of_fy_filings_days']:.0f} calendar days. The filings span "

@@ -43,7 +43,7 @@ that start, including the endpoint. $W_{i,t}^{[h]}$ contains
 the return dates for which both prices are inside these bounds.
 For each such date $d$, $r_{i,d}=\ln(P_{i,d}/P_{i,d-1})$,
 where $P$ is the split- and dividend-adjusted closing price and $d-1$ denotes
--the previous available closing price. The sample standard deviation across
+the previous available closing price. The sample standard deviation across
 these returns measures their daily variability.
 Multiplication by $\sqrt{252}$ converts the daily standard deviation into annualised volatility, reflecting the expected variability of returns over a whole trading year.
 The 30-day outcome still uses prices from that window alone.
@@ -74,7 +74,7 @@ before filing. The past return and the liquidity rule use the last 252 trading d
 
 There are two logarithms in this equation. The first converts a price ratio into a daily return. The second is applied to the positive volatility estimate used in the regression. This second log is used to capture proportional differences rather than absolute differences. A move from 20\% to 30\% annualised volatility and a move from 40\% to 60\% both represent a 50\% increase and have the same log difference. The transformation also compresses unusually large values.
 
-At fixed controls, a change $\Delta x$ in a regressor with coefficient $\beta$ corresponds to a relative difference of $100[\exp(\beta\Delta x)-1]\%$ on the back-transformed fitted scale. If the company doubles in size, $\Delta x=\ln 2$. With the joint-model coefficient of 0.05335, the implied difference is $100(2^{0.05335}-1)\approx3.8\%$. For a density that is entered as a fraction, a rise of one percentage point gives $\Delta x=0.01$.
+At fixed controls, a change $\Delta x$ in a regressor with coefficient $\beta$ corresponds to a relative difference of $100[\exp(\beta\Delta x)-1]\%$ on the back-transformed fitted scale. Doubling the Item~1A word count gives $\Delta x=\ln 2$. With the joint-model coefficient of 0.05335, the implied difference is $100(2^{0.05335}-1)\approx3.8\%$. For a density that is entered as a fraction, a rise of one percentage point gives $\Delta x=0.01$.
 
 The main horizon is $h = 30$ calendar days. I chose it to keep the outcome close to the filing,
 so that later news has less time to affect it. Earlier studies that link 10-K
@@ -103,7 +103,7 @@ $\mathbf{X}_{i,t}$ of nine controls. The source values are available by day~0. T
     including NCI (Section~\ref{sec:xbrl_tags}).
   \item Past 12-month log return, calculated from adjusted prices over a window containing 252 daily returns.
   \item Leverage (total liabilities over total assets), return on assets
-    (consolidated net income over total assets), asset growth (change in assets divided by previous assets), the current
+    (income as defined in Section~\ref{sec:xbrl_tags} over total assets), asset growth (change in assets divided by previous assets), the current
     ratio (current assets divided by current liabilities), and operating cash flow over total assets.
 \end{itemize}
 These controls help address alternative explanations for the relationship between
@@ -133,9 +133,10 @@ changes in these variables to be interpreted in percentage points.
 
 Each firm's first fiscal year is not in the
 sample, because asset growth requires the previous year's total assets.
-Financial ratios, book-to-market and the past return are winsorised at the
-1st and 99th percentiles of each regression sample. Market capitalisation and
-pre-filing volatility enter in logs and are not winsorised.
+I winsorise financial ratios, book-to-market and past returns at the 1st and 99th
+percentiles of each horizon's baseline sample, separately for H1/H2 and H3.
+The no-imputation and 20-peer checks retain their respective baseline cutoffs.
+Log market capitalisation and log pre-filing volatility are not winsorised.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -379,12 +380,6 @@ across years. Table~\ref{tab:inference} reports both sets of results.
 The text variables enter without winsorisation. Table~\ref{tab:summary} 
 reports their distributions.
 
-\paragraph{Sample.} The 30-day estimation sample has 5{,}775 firm-years from
-512 firms. The same firm-years enter the 365-day models.
-Table~\ref{tab:attrition} in Appendix~\ref{app:variables} shows how the sample
-is built, starting from the SEC ticker list and applying the selection
-criteria described in Section~\ref{sec:sample_selection}.
-
-The sample was selected using the October 2026 SEC list. 
-This limits inference about firms that exited the market during the study period 
-(Section~\ref{sec:sample_selection}).
+\paragraph{Sample.} The 30- and 365-day H1/H2 models use the same 5{,}775
+firm-years from 512 firms (Table~\ref{tab:attrition}). The October 2026 SEC
+list may omit firms that exited during the study period (Section~\ref{sec:sample_selection}).

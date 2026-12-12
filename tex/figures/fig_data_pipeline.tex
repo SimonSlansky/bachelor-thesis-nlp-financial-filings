@@ -7,10 +7,8 @@
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{img/fig_data_pipeline.pdf}
-\caption{Operational pipeline for the complete data preparation.
-The workflow runs top-to-bottom from the raw SEC sources through sample
-selection, then splits into a financial (XBRL) branch and a textual
-(10-K narrative) branch that are merged into the final regression-ready
-firm-year panel. Own processing.}
+\caption{Data preparation. The financial and textual branches merge into a
+firm-year panel. The omission gap is computed separately for H3. Sample
+filters precede winsorisation in each baseline model. Own processing.}
 \label{fig:data_pipeline}
 \end{figure}

@@ -7,7 +7,7 @@
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}Xrr@{}}
 \toprule
-Metric & Locked tag & Firms & \% \\
+Metric & Most frequently selected tag & Firms & \% \\
 \midrule
 Net income & \texttt{ProfitLoss} & 322 & 58.8 \\
  & \texttt{NetIncomeLoss} & 223 & 40.7 \\
@@ -30,6 +30,6 @@ Operating cash flow & n = 417, median 0.035, p95 1.80, p99 4.19, max 6.5 & $>$1\
 \endgroup
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-\emph{Notes.} In the paired comparisons, $n$ counts observations, p95 and p99 are the 95th and 99th percentiles, and max is the maximum. Net-income pair: \texttt{ProfitLoss} (consolidated) vs \texttt{NetIncomeLoss} (parent). Their difference is the non-controlling interest, and the panel uses the consolidated figure. Operating-cash-flow pair: total vs continuing operations. The tags differ when discontinued operations have cash flows. Equity: 315 firms are locked on the tag including NCI and 228 on the parent-only tag. Computed liabilities (total assets minus equity) contain NCI for the latter, while book-to-market uses parent equity first. ``$>$1\%'': differences above 1\% of total assets. Locking: for metrics with non-equivalent tags, each firm keeps its most frequent tag.
+\emph{Notes.} The first panel counts firms by their most frequently selected tag. The panel permits switches between \texttt{ProfitLoss} (consolidated) and \texttt{NetIncomeLoss} (parent) and between total and continuing-operations cash flow. Equity tags are locked. Income differences can reflect NCI but do not always reconcile to reported NCI income. Cash flows can differ because of discontinued operations. In the paired comparisons, $n$ counts observations, p95 and p99 are percentiles, max is the maximum and ``$>$1\%'' denotes differences above 1\% of total assets.
 \end{minipage}
 \end{table}

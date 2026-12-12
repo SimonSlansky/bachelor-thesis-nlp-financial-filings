@@ -26,56 +26,42 @@ Table~\ref{tab:tag_provenance} measures the size of these differences when a fir
 \section{Filing-frequency pilot tests}
 \label{sec:freq_diagnostics}
 
-The pilot covered 30 non-financial firms for the accounting comparison and 15 firms for the text comparison. Standalone fourth-quarter net income was available for 43\% of the firm-years checked. In the text pilot, all 44 annual filings had a substantive risk section, compared with 52\% of the 90 quarterly filings. The other quarterly filings gave only standard wording or a reference to the annual report. These figures describe the pilot samples.
+The pilot covered 30 non-financial firms for the accounting comparison and 15 firms for the text comparison.
+Standalone fourth-quarter net income was available for 43\% of the firm-years checked. All 44 annual
+risk extracts exceeded 200 words. Of 90 quarterly filings, 47 (52\%) exceeded this threshold and passed a
+check for standard wording in extracts under 300 words. Of the other 43, six yielded no risk text. 
 
 \section{Parser implementation notes}
 \label{sec:parser_impl}
 
 The parser operates on the HTML DOM before flattening the document into text,
 so that heading structure and placement survive the conversion. Candidate
-headers are detected only when they match an ``Item X'' pattern, are short,
-carry a heading cue, and are not hyperlinks. After filtering table-of-contents
-entries and reference phrases, the parser keeps the candidate followed by the
-longest section and then bounds the section by the next numbered item header.
+numbered headers must match the requested item, be short, carry a heading component
+and not be hyperlinks. The following pseudocode shows how the parser selects
+from the HTML DOM's tagged positions, trying title-based headings if numbered ones fail.
 
 \begin{lstlisting}[language=Python, basicstyle=\ttfamily\footnotesize]
-def find_candidates(node):
-    for el in walk_dom(node):
-        text = clean_text(el)
-        if not re.search(r"\bItem\s+[1-9][A-C]?\b", text, re.I):
+def select_item(text, positions, item):
+    for key in (item, "t_" + item):
+        candidates = [pos for pos in positions.get(key, [])
+                      if subtitle_matches(text[pos:pos + 300], item)]
+        if not candidates:
             continue
-        if word_count(text) > 25:
-            continue
-        if not has_heading_cue(el):
-            continue
-        if has_hyperlink(el):
-            continue
-        yield el
-
-
-def select_item(doc, item):
-    candidates = []
-    for cand in find_candidates(doc):
-        nearby = nearby_text(cand, radius=300)
-        if item == "1A" and "risk" in nearby.lower():
-            candidates.append(cand)
-        elif item == "7" and any(k in nearby.lower() for k in [
-            "management", "discussion", "md&a"
-        ]):
-            candidates.append(cand)
-
-    candidates = [
-        c for c in candidates
-        if not is_table_of_contents(c)
-        and not is_reference_phrase_before(c)
-    ]
-    return choose_candidate_followed_by_longest_section(candidates)
+        for reject in (is_table_of_contents, is_cross_reference):
+            preferred = [pos for pos in candidates if not reject(pos)]
+            if preferred:
+                candidates = preferred
+        start = max(candidates, key=section_score)
+        section = text[start:section_end(start)]
+        if word_count(section) >= 200:
+            return section
+    return None
 \end{lstlisting}
 
-When no candidate section of at least 200 words is found, the same logic is
-applied to the referenced exhibit. In that case, numbered item headers are
-replaced by title-based patterns such as ``Risk Factors'' or ``Management's
-Discussion and Analysis'', because exhibits do not contain item numbers.
+The score here is the section's word count, capped at 201 if no end heading is found.
+If no section qualifies, the parser checks for a text snippet of fewer than 500 words
+that indicates incorporation by reference. Only then the parser tries to extract the exhibit,
+using the same numbered and title-based rules.
 
 \paragraph{TF--IDF settings for the omission gap.}\label{par:tfidf_settings}
 For each fiscal year, I fit the \texttt{scikit-learn} vectoriser on at least 50 earlier filings. It converts text to lower case, removes the library's English stop words and uses single tokens of at least two word characters (letters, digits or underscores). A token must appear in at least five training documents and in at most 95\% of them. The vectoriser uses raw word counts and smoothed inverse document frequencies, then scales each document vector to unit length.
