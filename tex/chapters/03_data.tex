@@ -40,13 +40,12 @@ Appendix~\ref{app:variables}). First, only companies classified by the SEC as
 operating companies are kept, which excludes exchange-traded funds,
 closed-end funds, and shell companies (1{,}000 to 753). Second, firms with SIC
 codes 6000--6999 (finance, insurance, and real estate) are excluded. As
-\textcite{fama1992} explain, high leverage is common for financial firms but is
-more likely to indicate financial distress among non-financial firms. This filter reduces the sample from 753 to 600
-firms. Third, firms without a fiscal-year end date in the metadata are
+\textcite{fama1992} explain, a level of leverage that might signal distress at a
+non-financial firm can be routine for a financial firm. This filter reduces the
+sample from 753 to 600 firms. Third, firms without a fiscal-year end date in the metadata are
 dropped (600 to 599). Fourth, firms must have at least five fiscal years of
-available 10-K XBRL data. This requirement ensures that lagged variables, such
-as asset growth, can be constructed while still leaving at least four years of
-valid panel observations. The filter reduces the sample to 550 firms using
+available 10-K XBRL data. This requirement allows for the loss of the first
+observation when calculating asset growth. The filter reduces the sample to 550 firms using
 current metadata. The frozen universe used in the final analysis contains 548
 firms. These firms form the panel of 6{,}757 firm-years for fiscal years
 2010--2024, and the 30-day estimation sample is the 5{,}775 firm-years of 512
@@ -62,10 +61,10 @@ For the pre-filing liquidity measure, a filing requires at least 200 daily closi
 \label{sec:annual_vs_quarterly}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The unit of observation is one annual filing by one firm. For firms that have the
-disclosure requirement, Item~1A of Form~10-K provides the annual discussion of risk
-factors. Item~1A of Part~II of Form~10-Q requires firms to report material changes to
-those risks \parencite{sec_form10k_2014,sec_form10q_2025}. In the 15-firm pilot,
+The unit of observation is one annual filing by one firm. Firms subject to the
+disclosure requirement discuss risk factors annually in Item~1A of Form~10-K
+\parencite[8]{sec_form10k_2014} and report material changes to those risks in
+Part~II, Item~1A of Form~10-Q \parencite[7]{sec_form10q_2025}. In the 15-firm pilot,
 only 52\% of quarterly filings passed the risk-section length and wording check
 (Appendix~\ref{sec:freq_diagnostics}). Treating the remaining filings as short
 disclosures would not differentiate between the quarterly reporting format and how
@@ -203,9 +202,9 @@ appears inside a link or in a section heading. The parser works in four steps.
     capping the score at 201 if no end heading is found.
   \item \textbf{Section bounding.} The section ends at the next item header:
     Item~1B, 1C or 2 for Item~1A, and Item~7A, 8, 9, 9A or 9B for Item~7.
-    Item~1B applies only under certain conditions \parencite[Item~1B]{sec_form10k_2014}.
+    Item~1B applies only under certain conditions \parencite[Item~1B, p.~8]{sec_form10k_2014}.
     The SEC required Item~1C disclosures for fiscal years ending on or after
-    15~December~2023 \parencite{sec_cyber2023}. A section must contain at least 200 words.
+    15~December~2023 \parencite[pp.~107, 186]{sec_cyber2023}. A section must contain at least 200 words.
 \end{enumerate}
 
 Figure~\ref{fig:dom_parser} illustrates the four steps on a simplified DOM
@@ -221,7 +220,7 @@ Appendix~\ref{sec:parser_impl}.
 \paragraph{Exhibit fallback.} If no section of at least 200 words is found
 and the text under the header (fewer than 500 words) refers to an exhibit or
 the annual report, the parser uses the same procedure to extract the text from the referenced
-exhibit (usually Exhibit~13). In both documents the parser tries numbered
+exhibit (e.g., Exhibit~13). In both documents the parser tries numbered
 headings first, then titles including ``Risk Factors'' or ``Management's
 Discussion and Analysis''.
 

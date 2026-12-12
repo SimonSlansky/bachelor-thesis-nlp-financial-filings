@@ -45,7 +45,7 @@ For each such date $d$, $r_{i,d}=\ln(P_{i,d}/P_{i,d-1})$,
 where $P$ is the split- and dividend-adjusted closing price and $d-1$ denotes
 the previous available closing price. The sample standard deviation across
 these returns measures their daily variability.
-Multiplication by $\sqrt{252}$ converts the daily standard deviation into annualised volatility, reflecting the expected variability of returns over a whole trading year.
+Multiplying by $\sqrt{252}$ expresses the daily standard deviation on an annual scale.
 The 30-day outcome still uses prices from that window alone.
 
 A window must have a minimum number of daily returns
@@ -110,8 +110,8 @@ These controls help address alternative explanations for the relationship betwee
 Item~1A disclosure and subsequent risk. Prior volatility is included because it is
 a strong predictor of future volatility \parencite{kogan2009}. Firms whose shares
 are already volatile may also provide longer descriptions of uncertain conditions they face.
-Firm size may matter because large, diversified companies generally require more extensive
-reporting, while diversification can reduce fluctuations in their returns. Leverage
+Larger firms may discuss a wider range of risks, while diversification can
+reduce fluctuations in their returns. Leverage
 is relevant because indebted firms may discuss risks in greater
 detail, and fixed debt obligations can make their equity more sensitive to changes
 in business conditions. Similarly, weak operating cash flow may lead firms to disclose
@@ -145,8 +145,9 @@ Log market capitalisation and log pre-filing volatility are not winsorised.
 % ─────────────────────────────────────────────────────────────────────────────
 
 Similar to \textcite{campbell2014}, I measure disclosure volume as the
-logarithm of the Item~1A word count. Campbell et al.\ find that firms with
-longer risk-factor sections have higher market-based risk measures later on.
+logarithm of the Item~1A word count. Holding their control variables constant,
+they find that longer risk-factor sections are associated with higher market beta
+and greater volatility in a 250-trading-day window after filing.
 This fits the idea that the amount of risk discussion carries information
 about the firm's risk. The volume variable is defined as
 \begin{equation}
@@ -256,7 +257,7 @@ not handled carefully \parencite{kronmal1993}. The model includes log length to
 account for differences in section length, but this does not guarantee that
 the problem goes away. As a robustness check, instead of using the densities, I replace them with
 $(\ln(1+n^{\mathrm{unc}}))$ and $(\ln(1+n^{\mathrm{lit}}))$ and keep
-$\ln(\text{Words}^{1A})$ (Section~\ref{sec:robustness_h12}). Both models require the same valid sections. Adding one ensures nonzero matches within a valid section. This model uses
+$\ln(\text{Words}^{1A})$ (Section~\ref{sec:robustness_h12}). Both models require the same valid sections. Adding one keeps the logarithm defined when the count is zero. This model uses
 counts that are not divided by length. Comparing the two sets of results shows
 whether the findings depend on how we measure the risk language.
 
@@ -349,7 +350,8 @@ with an estimated coefficient. To test whether a coefficient is equal to zero, t
 estimate is divided by its standard error. Because repeated filings by the same firm
 and firms exposed to the same general shocks may share correlated unexplained movements,
 treating all filings as independent could overstate the precision of the estimates.
-I therefore cluster standard errors two-way by firm and fiscal year \parencite{cameron2011robust,petersen2009}.
+I therefore cluster standard errors by both firm and fiscal year
+\parencites[p.~241, Eq.~(2.11)]{cameron2011robust}{petersen2009}.
 Clustering by firm allows residuals for the same firm to be correlated across years, while clustering by fiscal
 year allows residuals to be correlated across firms sharing the same fiscal-year label.
 The latter does not, however, fully account for calendar-time dependence that
