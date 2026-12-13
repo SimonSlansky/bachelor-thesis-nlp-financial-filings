@@ -431,6 +431,25 @@ def stationarity():
 # ── data appendix ───────────────────────────────────────────────────────
 
 def attrition():
+    stage_labels = {
+        ">= 5 years of 10-K XBRL data": r"$\geq$ 5 years of 10-K XBRL data",
+        "transitions & dedup": r"Remove duplicate filing dates and non-annual gaps",
+        "drop earliest year": r"Drop each firm's first year (needed for the asset-growth lag)",
+        "cap FY <= 2024": r"Keep fiscal years up to 2024",
+        "valid 30d post-filing volatility": r"Valid 30-day post-filing volatility",
+        "pre-filing liquidity rule": r"Pre-filing liquidity rule ($\geq$ 200 closes in 252 days)",
+        "text from the panel's 10-K": r"Text taken from the same 10-K as the financial data",
+        "Item 1A text (>= 100 tokens)": r"Item 1A text ($\geq$ 100 tokens)",
+        "non-missing pre_log_vol": r"Pre-filing volatility available",
+        "non-missing log_mcap": r"Market capitalisation available",
+        "non-missing leverage": r"Leverage available",
+        "non-missing roa": r"Return on assets available",
+        "non-missing asset_growth": r"Asset growth available",
+        "non-missing bm": r"Book-to-market available",
+        "non-missing ret_pre_12m": r"Past 12-month return available",
+        "non-missing current_ratio": r"Current ratio available",
+        "non-missing ocf_to_assets": r"Operating cash flow over assets available",
+    }
     u = pd.read_csv(DATA / "universe_stages.csv")
     a = pd.read_csv(DATA / "sample_attrition.csv")
     r = pd.read_csv(RES / "regression_sample_attrition_30d.csv")
@@ -444,17 +463,20 @@ def attrition():
     for _, x in a.iloc[2:].iterrows():
         if x.stage in ("raw extraction", "returns & volatility", "ratios", "imputation", "tag locking"):
             continue
-        st = (x.stage.replace(">=", "$\\geq$").replace("&", "\\&").replace("<=", "$\\leq$"))
+        st = stage_labels[x.stage]
         L.append(f"{st} & {int(x.firms):,} & {n_(x.firm_years)}" + r" \\")
     L.append(r"\multicolumn{3}{l}{\emph{Panel to 30-day estimation sample}} \\")
     for _, x in r.iloc[1:].iterrows():
-        st = x.stage.replace(">=", "$\\geq$").replace("_", "\\_")
+        st = stage_labels[x.stage]
         L.append(f"{st} & {int(x.firms):,} & {n_(x.firm_years)}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     L += note(r"The 1{,}000 firms are the first 1{,}000 rows of the SEC \texttt{company\_tickers.json} "
               r"list as stored in the repository (2026-10-12). The universe file holds the 548 firms "
               r"that passed these filters in the original run. Each estimation-sample row applies one "
-              r"more requirement.")
+              r"more requirement. When a firm has several rows with the same filing date, the row with "
+              r"net income available and a fiscal-period gap closest to 365 days is kept. Rows are then "
+              r"removed if their fiscal-year end is fewer than 300 or more than 400 days after the "
+              r"firm's previous one, for example after a change of fiscal year end.")
     L += [r"\end{table}"]
     write("sample_attrition", L)
 

@@ -15,27 +15,27 @@ $-$ no fiscal-year end & 599 &  \\
 $-$ < 5 years of 10-K XBRL data & 550 &  \\
 \multicolumn{3}{l}{\emph{Frozen universe (548 firms) to panel}} \\
 $\geq$ 5 years of 10-K XBRL data & 548 & 8,000 \\
-transitions \& dedup & 548 & 7,958 \\
-drop earliest year & 548 & 7,410 \\
-cap FY $\leq$ 2024 & 548 & 6,757 \\
+Remove duplicate filing dates and non-annual gaps & 548 & 7,958 \\
+Drop each firm's first year (needed for the asset-growth lag) & 548 & 7,410 \\
+Keep fiscal years up to 2024 & 548 & 6,757 \\
 \multicolumn{3}{l}{\emph{Panel to 30-day estimation sample}} \\
-valid 30d post-filing volatility & 538 & 6,603 \\
-pre-filing liquidity rule & 538 & 6,598 \\
-text from the panel's 10-K & 538 & 6,592 \\
+Valid 30-day post-filing volatility & 538 & 6,603 \\
+Pre-filing liquidity rule ($\geq$ 200 closes in 252 days) & 538 & 6,598 \\
+Text taken from the same 10-K as the financial data & 538 & 6,592 \\
 Item 1A text ($\geq$ 100 tokens) & 528 & 6,387 \\
-non-missing pre\_log\_vol & 528 & 6,387 \\
-non-missing log\_mcap & 522 & 6,246 \\
-non-missing leverage & 521 & 6,076 \\
-non-missing roa & 520 & 5,927 \\
-non-missing asset\_growth & 520 & 5,912 \\
-non-missing bm & 520 & 5,912 \\
-non-missing ret\_pre\_12m & 520 & 5,912 \\
-non-missing current\_ratio & 512 & 5,780 \\
-non-missing ocf\_to\_assets & 512 & 5,775 \\
+Pre-filing volatility available & 528 & 6,387 \\
+Market capitalisation available & 522 & 6,246 \\
+Leverage available & 521 & 6,076 \\
+Return on assets available & 520 & 5,927 \\
+Asset growth available & 520 & 5,912 \\
+Book-to-market available & 520 & 5,912 \\
+Past 12-month return available & 520 & 5,912 \\
+Current ratio available & 512 & 5,780 \\
+Operating cash flow over assets available & 512 & 5,775 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-\emph{Notes.} The 1{,}000 firms are the first 1{,}000 rows of the SEC \texttt{company\_tickers.json} list as stored in the repository (2026-10-12). The universe file holds the 548 firms that passed these filters in the original run. Each estimation-sample row applies one more requirement.
+\emph{Notes.} The 1{,}000 firms are the first 1{,}000 rows of the SEC \texttt{company\_tickers.json} list as stored in the repository (2026-10-12). The universe file holds the 548 firms that passed these filters in the original run. Each estimation-sample row applies one more requirement. When a firm has several rows with the same filing date, the row with net income available and a fiscal-period gap closest to 365 days is kept. Rows are then removed if their fiscal-year end is fewer than 300 or more than 400 days after the firm's previous one, for example after a change of fiscal year end.
 \end{minipage}
 \end{table}
