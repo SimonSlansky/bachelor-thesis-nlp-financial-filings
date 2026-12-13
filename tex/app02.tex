@@ -15,8 +15,9 @@ checked the result.
 \item OpenAI Codex for the same kind of programming tasks.
 \item Gemini~2.5~Flash (Google), called through its API, for the first audit of
   the extracted text.
-\item Claude Opus~5.5 (Anthropic), called through its API, for the
-  second audit of the extracted text.
+\item Claude Opus~5.5 (Anthropic), used as the model in GitHub Copilot Chat
+  in Visual Studio Code, for the second audit
+  of the extracted text.
 \end{itemize}
 
 \paragraph{Working method.} The code, data and LaTeX source were kept in a
@@ -104,14 +105,15 @@ Each request included the ticker, fiscal year, section name, word count and
 full extracted text. The script assigned failures to empty extracts without
 calling the API.
 
-\paragraph{Excerpts.} Only excerpts from the non-empty sections were sent
-to Claude Opus~5.5 through the Anthropic API. For each section,
+\paragraph{Excerpts.} Only excerpts from the non-empty sections were rated
+by Claude Opus~5.5 in GitHub Copilot Chat in Visual Studio Code. For each section,
 I supplied the section name, word count, the first and last 1{,}200 characters
 and 600 characters from the middle. I asked Claude to rate the same five
 criteria as Gemini using the same scale (Pass, Minor or Fail), without
-showing it Gemini's ratings. Neither model saw the surrounding filing.
-The replication archive contains the ratings in \path{admin/claude_audit/},
-but not the original API requests or the exact wording of the second prompt.
+showing it Gemini's ratings. The ratings were returned in eight batches of
+25 sections, each conducted within GitHub Copilot Chat in Visual Studio Code.
+Neither model saw the surrounding filing.
+The replication archive contains the ratings in \path{admin/claude_audit/}.
 
 \paragraph{Use of the ratings.} The ratings were not regression inputs.
 Overall agreement between the two models was

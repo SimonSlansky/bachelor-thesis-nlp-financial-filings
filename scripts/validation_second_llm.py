@@ -1,7 +1,7 @@
 """Second, independent LLM audit of the stored extraction sample (#22).
 
-Claude Opus 5.5 (Anthropic) rated the excerpts on 1 Nov 2026 without access
-to the Gemini ratings.  Input per section: claimed section, word
+Claude Opus 5.5 (Anthropic), in GitHub Copilot Chat, rated the excerpts on
+1 Nov 2026 without access to the Gemini ratings.  Input per section: claimed section, word
 count, the first and last 1,200 characters and a 600-character middle excerpt
 of the stored text (whitespace collapsed); no surrounding filing.  Same
 five-criterion Pass/Minor/Fail rubric as validate_extraction.py.
