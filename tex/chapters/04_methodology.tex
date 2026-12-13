@@ -237,8 +237,8 @@ RiskDensity is associated with post-filing volatility: $(\beta^{\text{dens}}\neq
 equation~\eqref{eq:joint_model}. The sign shows the direction of the association,
 but it does not tell us which channel is the source of the association.
 RiskDensity measures the share of selected words, not how specifically the firm
-describes its risks. Words such as ``litigation'' or
-``investigation'' can also appear in descriptions of very specific events and not indicate general risk.
+describes its risks. Words such as ``litigation'' and ``settlement'' can appear
+both in a general warning and in a detailed account of a particular dispute.
 
 \paragraph{Sub-list decomposition.} A second specification replaces
 RiskDensity with its two components:
@@ -387,8 +387,9 @@ Each coefficient is tested on its own against the null that it equals zero,
 and the other regressors stay in the model. First, I remove the fixed effects
 from the outcome and the regressors, so they are not re-estimated in every draw.
 The bootstrap samples are generated with the null imposed. In each of 9{,}999
-draws, every fiscal year gets one random multiplier from the six-point
-distribution of \textcite{webb2023}, where the six values are equally likely.
+draws, each fiscal year receives one random multiplier. The six possible values,
+\(\pm\sqrt{1/2}\), \(\pm 1\) and \(\pm\sqrt{3/2}\), are equally likely
+\parencite[p.~9, Eq.~(7)]{webb2013}.
 All filings from the same year share the same multiplier. In each draw, I
 recalculate the $t$-statistic, clustered by year. The bootstrap $p$-value is the
 share of draws in which this statistic is at least as large, in absolute value,
