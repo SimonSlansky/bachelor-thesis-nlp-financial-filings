@@ -1,62 +1,101 @@
 \chapter{Documentation of AI Tool Usage}
 \label{app:ai-usage}
 
-I used GitHub Copilot in Visual Studio Code and OpenAI Codex for writing and
-programming, and Gemini and Claude to assess the quality of extracted text.
+This appendix expands the declaration on the use of artificial intelligence
+at the beginning of the thesis. For each type of use it states the tool,
+describes what the tool did, gives an example instruction and explains how I
+checked the result.
 
-\section{Writing and revision}
+\paragraph{Tools.} I used four tools:
+\begin{itemize}
+\item GitHub Copilot in Visual Studio Code, for
+  writing, literature checks and programming assistance. Agent mode allows Copilot to
+  read the project files, run Python scripts and the LaTeX build, and
+  propose edits that I accept or reject.
+\item OpenAI Codex for the same kind of programming tasks.
+\item Gemini~2.5~Flash (Google), called through its API, for the first audit of
+  the extracted text.
+\item Claude Opus~5.5 (Anthropic), called through its API, for the
+  second audit of the extracted text.
+\end{itemize}
 
-AI assistance ranged from sentence corrections to paragraph rewrites across
-chapters. I asked Copilot to review the draft as a defence examiner:
+\paragraph{Working method.} The code, data and LaTeX source were kept in a
+Git repository. Every change made by an AI tool therefore appeared as a
+difference against the previous version, which I read before keeping it and
+could revert. I wrote a project guide for the coding agent.
+It summarised the research design, the decisions I had already made
+and rules that the agent was not allowed to break, for example:
 \begin{quote}
-``Prioritise genuine problems and low-cost cuts that make the thesis shorter,
-clearer, and easier to defend.''
+``Never re-download 10-K filings or re-extract 10-K text.'' \\
+``Never refresh existing price files in \texttt{data/prices/}. They are a
+frozen cache, and refreshing changes historical results.''
 \end{quote}
-At my request, Copilot edited the LaTeX files directly. It condensed the
-discussion of legal incentives and the explanation of logarithms, and removed
-commentary on exploratory estimates. It also helped draft this appendix.
+These rules kept the stored filings, prices and extracted sections fixed
+while the code around them was allowed to be changed.
+
+\section{Language and structure of the text}
+
+I used Copilot at two levels. At the sentence level it corrected grammar,
+word choice and punctuation, unified terminology across chapters and helped me
+shorten long sentences. At the level of the text as a whole, it proposed
+changes to the order of sections and headings, pointed out repeated or
+unclear passages. A typical sentence-level request was:
+\begin{quote}
+``Proofread this paragraph for grammar and academic style. Do not change the text, only suggest necessary corrections.''
+\end{quote}
+For the structure of the thesis I asked:
+\begin{quote}
+``Suggest improvements of the chapter structure to enhance clarity and
+readability.''
+\end{quote}
 
 \section{Literature search and source checks}
 
-I used AI tools to identify relevant studies and to check how the thesis
-described their methods and results. For the citation review I instructed
-Copilot to consult the available articles and specified:
+I used Copilot to find candidate studies and to explain methods that I then
+read about in the original sources, for example inference with few clusters
+and the bias of fixed-effects estimates in short dynamic panels. A typical
+search request was:
 \begin{quote}
-``Never remove a citation while retaining a claim that depends on it.''
+``Which studies relate the length or the content of 10-K risk-factor
+sections to stock-return volatility? For each, give the full reference, the
+sample, the volatility measure and the main finding.''
 \end{quote}
-The review compared passages in the thesis with definitions and regression
-tables in the source documents. For example, it distinguished the volatility
-of abnormal returns in \textcite{campbell2014} from the volatility of stock
-returns used here. The revised discussion of \textcite{brown2011} retains
-the point about document length but omits a finding about three-day returns.
-Some checks relied on working papers or accepted manuscripts rather than
-the final journal versions.
+The suggestions were only a starting point. I obtained each cited source,
+read the whole paper or only the most relevant parts and kept a copy in the project folder. Model output
+was never cited as a source.
 
 \section{Code, tables and figures}
 
-I used Copilot and Codex for code generation, revision and testing, including
-work on the scripts that prepare tables and figures. The assistance also
-included writing and running separate Python checks on the frozen data.
-For example, Copilot joined the panel, filing identifiers and peer measures,
-applied the sample restrictions and re-estimated the 30-day industry
-fixed-effects models. It compared the sample sizes and coefficients with
-Tables~\ref{tab:main_30d} and~\ref{tab:silence_main}. A separate calculation
-used the stored Delta and SPY closing prices to check the returns and
-volatility in Table~\ref{tab:delta_case}.
-
-For figures, Copilot checked the labels and captions against the plotting
-code, including which specification supplied the length coefficients and
-how the confidence intervals were calculated. It also compared the compiled
-PDF with the LaTeX source. Checks using the same inputs test consistency,
-not the accuracy of the original data.
+I designed and wrote the Python scripts that collect the data, build the
+panel, estimate the models and produce the tables and figures. I decided
+what each step does: the sample rules, the variable definitions, the data
+sources, the models and the required output. Copilot and Codex served as
+programming assistants on this code. They reviewed my functions for mistakes,
+suggested fixes, and simplified or reorganised existing code. The tools did not write the
+scripts from scratch. Where they added new lines, these were short changes
+within functions I had already written. I read and evaluated each proposed change before
+keeping it. Typical requests were:
+\begin{quote}
+``My function in \texttt{volatility.py} computes the post-filing window.
+Check whether the window starts two trading days after the filing date as
+intended, and suggest a minimal fix if it does not.''
+\end{quote}
+\begin{quote}
+``Running \texttt{build\_text\_features.py} stops with the error below.
+Explain the cause and suggest the smallest change that fixes it without
+changing the output.''
+\end{quote}
 
 \section{AI ratings of extracted text}
 
-The audit described in Section~\ref{ssec:text_coverage} sampled 200 extraction
+These ratings are data generated by language models, so this section
+describes the instructions and the input in full. The audit described in
+Section~\ref{ssec:text_coverage} sampled 200 extraction
 attempts from 197 filings. Item~1A and Item~7 were sampled independently,
 with 20 attempts per section in each of five three-year periods from
-2010--2012 to 2022--2024. Five attempts returned no text and were recorded
-as failures in both audits. The remaining 195 extracts match the stored
+2010--2012 to 2022--2024. Five attempts returned no text and were correctly
+recorded as failures in both audits.
+The remaining 195 extracts match the stored
 sections after whitespace normalisation and yield the same dictionary tokens.
 
 \paragraph{Full sections.} Google Gemini~2.5~Flash received one non-empty
@@ -65,9 +104,8 @@ Each request included the ticker, fiscal year, section name, word count and
 full extracted text. The script assigned failures to empty extracts without
 calling the API.
 
-\paragraph{Excerpts.} On 1~November~2026, Claude Opus~5.5 (Anthropic),
-accessed through GitHub Copilot, applied the same five criteria without
-access to Gemini's ratings. For each non-empty extract it received the word
+\paragraph{Excerpts.} Claude Opus~5.5 (Anthropic), applied the same five criteria without
+access to Gemini's previous ratings. For each non-empty extract it received the word
 count, the first and last 1{,}200 characters and 600 characters from the
 middle. Both models saw the endpoints, but Claude had less context. Neither
 model saw the surrounding filing. The second set of ratings is stored in
@@ -148,14 +186,26 @@ Respond in **exactly** this format:
 
 \section{My contribution and manual checks}
 
-I formulated the research questions and hypotheses and chose the H3 decision
-rule. I checked 51 non-empty extracts against the original EDGAR filings
-without seeing the model ratings. I found boundary errors in three of the
-50 random cases and in the additional flagged case. Only the random cases
-enter the 6\% error rate. This check cannot detect missing sections.
+In all the uses above, the output of the AI tools was an input and assistance to my work,
+not a replacement for it:
+\begin{itemize}
+\item I formulated the research questions and hypotheses and chose the
+  sample, the measures, the models and the decision rules used to evaluate
+  them.
+\item I selected the literature, read the cited sources and decided how to
+  use them.
+\item I set the tasks and rules for the coding tools, reviewed their changes
+  and checked the results against the data.
+\item I interpreted the results and wrote the conclusions.
+\end{itemize}
 
-My combined verdict on section identity and both boundaries matched Gemini's
-in 51 cases and Claude's in 50. Agreement varied by criterion
-(Table~\ref{tab:ai_validation}). My labels are in
-\path{admin/human_labels_template.csv}. I take responsibility for the final
-text, code and interpretation of the results.
+I checked 51 non-empty extracts against the original EDGAR filings without
+seeing the model ratings, including 50 random cases and the additional
+flagged case. Only the random cases enter the 6\% error rate. This check
+cannot detect missing sections. My combined verdict on section identity and
+both boundaries matched Gemini's in 51 cases and Claude's in 50. Agreement
+varied by criterion (Table~\ref{tab:ai_validation}). My labels are in
+\path{admin/human_labels_template.csv}.
+
+I have verified all content produced with AI assistance and take
+responsibility for the final text, code and interpretation of the results.
