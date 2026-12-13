@@ -113,8 +113,8 @@ showing it Gemini's ratings. Neither model saw the surrounding filing.
 The replication archive contains the ratings in \path{admin/claude_audit/},
 but not the original API requests or the exact wording of the second prompt.
 
-\paragraph{Use of the ratings.} The ratings helped select one extra case for
-manual inspection. They were not regression inputs. Overall agreement was
+\paragraph{Use of the ratings.} The ratings were not regression inputs.
+Overall agreement between the two models was
 96.5\% across 200 attempts, including the five automatic failures
 (Table~\ref{tab:ai_validation}). Agreement alone does not establish that
 the boundaries were correct.
@@ -201,13 +201,14 @@ not a replacement for it:
 \item I interpreted the results and wrote the conclusions.
 \end{itemize}
 
-I checked 51 non-empty extracts against the original EDGAR filings without
-seeing the model ratings, including 50 random cases and the additional
-flagged case. Only the random cases enter the 6\% error rate. This check
-cannot detect missing sections. My combined verdict on section identity and
-both boundaries matched Gemini's in 51 cases and Claude's in 50. Agreement
-varied by criterion (Table~\ref{tab:ai_validation}). My labels are in
-\path{admin/human_labels_template.csv}.
+The manual results are based on a stratified random sample of 50 non-empty
+extracts. I checked them against the original EDGAR filings without seeing
+the model ratings. This check cannot detect missing sections. My combined
+verdict on section identity and both boundaries matched Gemini's in all 50
+cases and Claude's in 49. Agreement varied by criterion
+(Table~\ref{tab:ai_validation}). My labels are in
+\path{admin/human_labels_template.csv}. The sampling record in
+\path{admin/human_labels_design.csv} identifies the random draws.
 
 I have verified all content produced with AI assistance and take
 responsibility for the final text, code and interpretation of the results.

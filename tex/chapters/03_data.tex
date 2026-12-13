@@ -16,7 +16,7 @@ accompanies the thesis. It also means that problems that commercial providers
 usually handle (XBRL tag heterogeneity, irregular HTML, amendments, share
 counts of multi-class firms) are dealt with directly. This chapter describes
 those steps and their consequences. For returns, I use Yahoo Finance's adjusted
-close, which accounts for stock splits and dividends \parencite{yahoo_adjusted_close}.
+close prices, which accounts for stock splits and dividends \parencite{yahoo_adjusted_close}.
 With \texttt{auto\_adjust=True}, \texttt{yfinance} returns this series as
 \texttt{Close}. I kept the downloaded prices fixed for all computations.
 Chapter~\ref{ch:methodology} defines the regression variables and
@@ -87,7 +87,7 @@ the post-filing window began. A 10-K/A is used only when no original 10-K
 reports the period. The accession number identifies the filing used for the
 accounting data. I exclude observations from the text regressions if the text
 comes from a different filing. The fiscal year is the calendar year in which the
-period ends (periods ending on 1--7 January count to the previous year, for
+period ends (periods ending on 1--7 January belong to the previous year, for
 firms with 52/53-week years).
 
 \paragraph{Fiscal years and calendar time.} Not all firms share the same
@@ -170,7 +170,7 @@ Where the filing incorporates a section by reference to an exhibit, the
 exhibit was fetched from the same filing (Section~\ref{ssec:section_id}).
 The downloader was configured to identify itself in the user-agent header
 and to send requests in line with the SEC's limit of ten per second.\footnote{See the SEC's \href{https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data}{Accessing EDGAR Data}, under Fair Access.} The extraction was
-run once in October 2026. This version uses the same stored texts.
+run once in October 2026.
 Each section is linked to the accession number of the
 filing it came from. In seven firm-years the stored text comes from a 10-K/A
 whereas the panel now uses the original 10-K. These firm-years are excluded
@@ -259,21 +259,20 @@ type per stratum, for 200 sections in total. Item~1A and Item~7 were drawn
 independently, so the 200 sections come from 197 distinct filings. Each section was
 rated on five criteria: correct section, start boundary, end boundary,
 content quality and completeness. Ratings were recorded as Pass, Minor issue
-or Fail. The first audit, by Google Gemini~2.5~Flash, saw the full
-extracted section. The second, by Claude Opus~5.5, saw the first and last
+or Fail. The first audit, by Gemini~2.5~Flash (Google), saw the full
+extracted section. The second, by Claude Opus~5.5 (Anthropic), saw the first and last
 1{,}200 characters, a middle excerpt and the word count, without the first audit's ratings. Neither model saw the rest of the filing, so the boundary
-judgments were based only on the extracted text. I also checked 51 sections by hand
-against the original EDGAR filings, without seeing the LLM ratings: 50 were
-drawn at random within the same strata, and one additional section was
-flagged by an LLM.
+judgments were based only on the extracted text. For the manual check, I drew
+five non-empty extracts of each type at random from each three-year stratum.
+I compared these 50 extracts with the original EDGAR filings without seeing
+the LLM ratings.
 
 Gemini rated 187 of the 200 sections acceptable and Claude rated 190 acceptable.
 Both flagged eight sections, including five with no extracted text. Gemini alone
-flagged five more and Claude alone flagged two. In the manual check, all 51
-extracts came from the correct section. Three of the 50 randomly selected
-extracts had a boundary error (6\%). The separately flagged extract also had a
-boundary error. Of the four affected extracts, two started in Item~1 and two
-extended into later material. Appendix~\ref{app:ai-usage} gives the audit results.
+flagged five more and Claude alone flagged two. All 50 extracts in the manual
+sample came from the correct section. Three had a boundary error (6\%): one
+started in Item~1 and two extended into later material.
+Appendix~\ref{app:ai-usage} gives the audit results.
 
 The exhibit fallback addresses filings that incorporate part of the annual report by reference \parencite[General Instruction G(2), Note 2]{sec_form10k_2014}. 
 The manual check measures errors in the extracted sections. It does not compare the parser with other extraction methods.

@@ -380,7 +380,7 @@ add_bullets(s, right_x, Cm(5.7), right_w, Cm(7.0), [
     "Popisuje materi\u00e1ln\u00ed rizika, jim\u017e firma \u010del\u00ed",
     "Medi\u00e1n ~8 800 slov; rozsah 2 000\u201340 000",
     "Firma vol\u00ed, CO uvede a v jak\u00e9m rozsahu",
-    "Pr\u00e1vn\u00ed safe harbour motivuje boilerplate",
+    "Pr\u00e1vn\u00ed safe harbor motivuje boilerplate",
     (1, "\u2192 pr\u00e1vn\u00edci p\u0159id\u00e1vaj\u00ed standardn\u00ed formulace"),
     (1, "\u2192 firm-specific obsah se z\u0159ed\u00ed"),
 ], size=12)

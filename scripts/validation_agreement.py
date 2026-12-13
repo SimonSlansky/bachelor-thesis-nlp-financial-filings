@@ -3,9 +3,8 @@
 Reads the manually labelled admin/human_labels_template.csv (columns correct_section,
 start_ok, end_ok coded 1/0) and data/extraction_validation.csv.  LLM ratings
 Pass/Minor = 1, Fail = 0.  Reports per criterion and for "all three OK":
-raw agreement and Cohen's kappa on all labelled rows, and the human error rate
-with a Wilson 95% CI on the random-draw rows only (admin/human_labels_design.csv;
-the LLM-flagged rows are oversampled).
+raw agreement, Cohen's kappa and the human error rate with a Wilson 95% CI.
+All statistics use only the random draws in admin/human_labels_design.csv.
 Writes data/results/validation_agreement.csv.  Exits cleanly if no labels yet.
 """
 import sys
@@ -42,7 +41,11 @@ def main():
         print("No human labels filled in yet — nothing to compute.")
         return
     dp = LABELS.with_name("human_labels_design.csv")
-    design = dict(pd.read_csv(dp).values) if dp.exists() else None
+    design = pd.read_csv(dp)
+    random_ids = design.loc[design["draw"].eq("random"), ["label_id"]]
+    h = random_ids.merge(h, on="label_id", validate="one_to_one")
+    if h.empty or len(h) != len(random_ids):
+        raise ValueError("Expected complete labels for the random sample.")
     rows = []
     for name, path in (("gemini", DATA_DIR / "extraction_validation.csv"),
                        ("claude", DATA_DIR / "extraction_validation_claude.csv")):
@@ -50,16 +53,16 @@ def main():
             continue
         llm = pd.read_csv(path)[["ticker", "fiscal_year", "section", *PAIRS.values()]].rename(
             columns={v: f"llm_{v}" for v in PAIRS.values()})
-        m = h.merge(llm, on=["ticker", "fiscal_year", "section"], how="inner")
+        m = h.merge(llm, on=["ticker", "fiscal_year", "section"], validate="one_to_one")
+        if len(m) != len(h):
+            raise ValueError(f"Missing {name} ratings for the random sample.")
         H = m[list(PAIRS)].astype(int).astype(bool)
         L = m[[f"llm_{v}" for v in PAIRS.values()]].isin(["Pass", "Minor"])
         L.columns = list(PAIRS)
         H["all"], L["all"] = H.all(axis=1), L.all(axis=1)
-        rand = (m["label_id"].map(design).eq("random") if design is not None
-                else pd.Series(True, index=m.index))
         for c in H.columns:
             hv, lv = H[c], L[c]
-            err, nr = int((~hv[rand]).sum()), int(rand.sum())
+            err, nr = int((~hv).sum()), len(m)
             lo, hi = wilson_ci(err, nr)
             # kappa is undefined when one rater never reports a failure
             k = cohen_kappa(hv, lv) if hv.nunique() > 1 and lv.nunique() > 1 else float("nan")

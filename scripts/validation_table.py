@@ -117,44 +117,47 @@ def main():
          r"  \caption{Extraction audits: sections rated acceptable"
          rf" ($n = {n}$ sections, {n // 2} Item~1A and {n // 2} Item~7)}}",
          r"  \label{tab:ai_validation}",
-         r"  \begin{tabular}{l r r l r r r}", r"    \toprule",
+         r"  \begin{tabular}{l r r l r r}", r"    \toprule",
          r"    & \multicolumn{3}{c}{Gemini 2.5 Flash (full section)} &"
-         r" \multicolumn{3}{c}{Claude Opus 5.5 (excerpts)} \\",
-         r"    \cmidrule(lr){2-4}\cmidrule(lr){5-7}",
-         r"    Criterion & Strict \% & Lenient \% & 95\,\% CI & Lenient \% & Agreement & $\kappa$ \\",
+         r" \multicolumn{2}{c}{Claude Opus 5.5 (excerpts)} \\",
+         r"    \cmidrule(lr){2-4}\cmidrule(lr){5-6}",
+         r"    Criterion & Strict \% & Lenient \% & 95\,\% CI & Lenient \% & Agreement \\",
          r"    \midrule"]
     for _, x in crit.iterrows():
         k = x["criterion"]
         name = "Overall (all five)" if k == "all" else LABELS[k]
         if k == "all":
             L.append(r"    \midrule")
-        sec = (f"{ag.loc[k, 'claude_ok_pct']:.1f} & {100 * ag.loc[k, 'agreement']:.1f} & "
-               f"{ag.loc[k, 'kappa']:.2f}") if ag is not None else "& &"
+        sec = (f"{ag.loc[k, 'claude_ok_pct']:.1f} & {100 * ag.loc[k, 'agreement']:.1f}"
+               if ag is not None else "&")
         L.append(f"    {name} & {x['strict_pct']:.1f} & {x['lenient_pct']:.1f} & "
                  f"[{x['ci_lo']:.1f}, {x['ci_hi']:.1f}] & {sec} \\\\")
     L += [r"    \midrule",
-          r"    \multicolumn{7}{l}{\emph{Gemini: sections with at least one Fail, by fiscal-year stratum}} \\"]
+          r"    \multicolumn{6}{l}{\emph{Gemini: sections with at least one Fail, by fiscal-year stratum}} \\"]
     for _, x in strata.iterrows():
         tot = int(x.get("fail_item_1a", 0) + x.get("fail_item_7", 0))
         nn = int(x.get("n_item_1a", 0) + x.get("n_item_7", 0))
-        L.append(f"    \\quad FY {x['era']} & \\multicolumn{{6}}{{l}}{{{tot} of {nn}}} \\\\")
+        L.append(f"    \\quad FY {x['era']} & \\multicolumn{{5}}{{l}}{{{tot} of {nn}}} \\\\")
     both = "" if ag is None else (
         f" Both audits fail the same {int(ag.loc['all', 'both_fail'])} sections on the overall"
-        f" criterion. Another {int(ag.loc['all', 'gemini_only_fail'])} fail only under Gemini and"
-        f" {int(ag.loc['all', 'claude_only_fail'])} only under Claude.")
+        f" criterion. Only Gemini failed {int(ag.loc['all', 'gemini_only_fail'])} other sections,"
+        f" and only Claude failed {int(ag.loc['all', 'claude_only_fail'])}.")
     hp = RES / "validation_agreement.csv"
     if hp.exists():
         hm = pd.read_csv(hp).set_index(["llm", "criterion"])
+        if hm["n"].ne(hm["n_random"]).any() or hm["n"].nunique() != 1:
+            raise ValueError("Run validation_agreement.py first to use the same random sample throughout.")
         a = hm.loc[("gemini", "all")]
         L += [r"    \midrule",
-              r"    \multicolumn{7}{l}{\emph{Manual check by the author (51 sections, correct"
+              r"    \multicolumn{6}{l}{\emph{Manual check by the author ("
+              f"{int(a['n'])} random sections, correct"
               r" section and both boundaries)}} \\"]
         for lab, key in (("Correct section", "correct_section"), ("Start boundary", "start_ok"),
                          ("End boundary", "end_ok"), ("All three", "all")):
             g, c = hm.loc[("gemini", key)], hm.loc[("claude", key)]
             L.append(f"    \\quad {lab} & \\multicolumn{{3}}{{l}}{{{int(g['human_fail'])} deficient,"
                      f" agrees with Gemini {100 * g['agreement']:.1f}\\%}} & "
-                     f"\\multicolumn{{3}}{{l}}{{agrees with Claude {100 * c['agreement']:.1f}\\%}} \\\\")
+                     f"\\multicolumn{{2}}{{l}}{{agrees with Claude {100 * c['agreement']:.1f}\\%}} \\\\")
         both += (f" Manual check: error rate on the {int(a['n_random'])} random sections"
                  f" {100 * a['human_error_rate']:.1f}\\% (Wilson {100 * a['ci_lo']:.1f}--"
                  f"{100 * a['ci_hi']:.1f}\\%), against the original filings, blind to both audits.")
@@ -168,8 +171,8 @@ def main():
           r" are counted as Fail on every criterion. Gemini saw the whole extracted"
           r" section. Claude saw its first and last 1{,}200 and a middle 600 characters"
           r" and the word count, blind to the Gemini verdicts. Neither saw the"
-          r" surrounding filing. Agreement and Cohen's $\kappa$ on acceptable (1)"
-          r" versus Fail (0). Wilson score intervals." + both,
+          r" surrounding filing. Agreement is the share of sections on which both audits give"
+          r" the same verdict, acceptable or Fail. Wilson score intervals." + both,
           r"  \end{minipage}", r"\end{table}"]
     TEX.write_text("\n".join(L) + "\n")
     print(f"-> {TEX.relative_to(ROOT)}")
