@@ -80,7 +80,7 @@ At fixed controls, a change $\Delta x$ in a regressor with coefficient $\beta$ c
 The main horizon is $h = 30$ calendar days. I chose it to keep the outcome close to the filing,
 so that later news has less time to affect it. Earlier studies that link 10-K
 text to later stock-return volatility have used windows of about one year
-\parencite{campbell2014, kogan2009, loughran2011}. I report the 365-day window
+\parencite{campbell2014, kogan2009}. I report the 365-day window
 alongside the main result and use $h \in \{5, 10, 90, 180\}$ as robustness
 checks.
 
@@ -236,8 +236,8 @@ does not by itself predict lower volatility.
 RiskDensity is associated with post-filing volatility: $(\beta^{\text{dens}}\neq 0)$ in
 equation~\eqref{eq:joint_model}. The sign shows the direction of the association,
 but it does not tell us which channel is the source of the association.
-Density measures the share of selected words, not how specific the disclosure is, which is
-what \textcite{hope2016} study. Words such as ``litigation'' or
+RiskDensity measures the share of selected words, not how specifically the firm
+describes its risks. Words such as ``litigation'' or
 ``investigation'' can also appear in descriptions of very specific events and not indicate general risk.
 
 \paragraph{Sub-list decomposition.} A second specification replaces
@@ -345,9 +345,8 @@ require a separate evaluation.
 affect all firms in a given fiscal year. However, because firms' fiscal
 years end in different months, filings assigned to the same fiscal year may
 span more than one calendar year (Section~\ref{sec:xbrl_tags}).
-A fiscal-year effect therefore does not
-remove market shocks related to calendar time. For example, the volatility spike of spring
-2020 can fall into FY2020 for some firms and FY2019 for others depending on their fiscal-year end dates.
+A single market shock can therefore affect post-filing windows assigned to
+different fiscal years.
 
 To account for market conditions around the filing date, I re-estimate the
 main regression, replacing the fiscal-year fixed effects with filing year-month

@@ -7,7 +7,7 @@ This chapter describes how the firm-year panel is built. Financial variables
 come from the SEC EDGAR \href{https://www.sec.gov/search-filings/edgar-application-programming-interfaces}{Company Facts API},
 the narrative sections are extracted from the HTML of the filings on EDGAR,
 and return-based measures are computed from daily prices downloaded
-from \href{https://finance.yahoo.com/}{Yahoo Finance} with the \href{https://pypi.org/project/yfinance/}{\texttt{yfinance}} package.
+from \href{https://finance.yahoo.com/}{Yahoo Finance} with the \href{https://pypi.org/project/yfinance/1.7.0/}{\texttt{yfinance} package (version 1.7.0)}.
 No commercial research database (such as CRSP, Compustat or a vendor
 10-K corpus) is used. Building the data from these sources means that the
 textual and financial data can be matched to the same filing, period and
@@ -15,10 +15,11 @@ reporting entity, and that the processing steps are part of the code that
 accompanies the thesis. It also means that problems that commercial providers
 usually handle (XBRL tag heterogeneity, irregular HTML, amendments, share
 counts of multi-class firms) are dealt with directly. This chapter describes
-those steps and their consequences. Yahoo Finance prices are not raw: the
-final close used for returns is adjusted for splits and dividends by the
-provider, and the price series were downloaded once and kept fixed for all
-computations. Chapter~\ref{ch:methodology} defines the regression variables and
+those steps and their consequences. For returns, I use Yahoo Finance's adjusted
+close, which accounts for stock splits and dividends \parencite{yahoo_adjusted_close}.
+With \texttt{auto\_adjust=True}, \texttt{yfinance} returns this series as
+\texttt{Close}. I kept the downloaded prices fixed for all computations.
+Chapter~\ref{ch:methodology} defines the regression variables and
 their timing. Appendix~\ref{app:variables} focuses on sample construction and data quality.
 
 Figure~\ref{fig:data_pipeline} gives an overview. The pipeline starts from
@@ -36,9 +37,10 @@ The starting universe is the first 1{,}000 entries in the SEC file
 \href{https://www.sec.gov/files/company_tickers.json}{\texttt{company\_tickers.json}}, which maps stock tickers to Central Index Keys
 (CIKs). The replication file \texttt{cik\_map.csv} preserves the SEC file order,
 not a verified ranking by market capitalisation. Four filters are then applied (Table~\ref{tab:attrition} in
-Appendix~\ref{app:variables}). First, only companies classified by the SEC as
-operating companies are kept, which excludes exchange-traded funds,
-closed-end funds, and shell companies (1{,}000 to 753). Second, firms with SIC
+Appendix~\ref{app:variables}). First, I use the \texttt{entityType} field in the
+SEC's EDGAR Submissions API \parencite{sec_edgar_apis}. Of the first 1{,}000
+entries, I retain the 753 labelled \texttt{operating} and exclude 246 labelled
+\texttt{other} and one labelled \texttt{investment}. Second, firms with SIC
 codes 6000--6999 (finance, insurance, and real estate) are excluded. As
 \textcite[429]{fama1992} explain, a level of leverage that might signal distress at a
 non-financial firm can be routine for a financial firm. This filter reduces the
@@ -141,9 +143,10 @@ sample), and when that is also missing, total assets minus total liabilities
 the same 10-K, summed across share classes, or the balance-sheet count if
 unavailable. When both are missing, I use the fiscal-year weighted-average
 basic share count (445 firm-years, including 390 in the 30-day estimation sample).
-Shares are multiplied by the traded closing price on the last
-trading day before the filing, which is rebuilt from the split-adjusted
-price and the split history. This proxy can combine different share-count and price dates and applies one price across classes. 
+I multiply the share count by the traded closing price on the last trading day
+before filing. To reconstruct that price, I use a separate download with
+\texttt{auto\_adjust=False} and reverse the effect of subsequent stock splits
+on the closing price. This proxy can combine different share-count and price dates and applies one price across classes.
 As a check for unit errors, I treat market capitalisation and book-to-market as missing when the share count is below 1/100 or above 100 times the firm's panel median. This removes seven otherwise eligible 30-day observations.
 
 
