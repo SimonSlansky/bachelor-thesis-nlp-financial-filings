@@ -235,8 +235,8 @@ def robustness(h):
     ]
     L = [r"\begin{table}[htbp]", r"\centering",
          rf"\caption{{Robustness of the H1/H2 decomposition ({h[:-1]}-day window)}}",
-         rf"\label{{tab:robust_{h}}}", r"\small", r"\setlength{\tabcolsep}{4pt}",
-         r"\resizebox{\linewidth}{!}{\begin{tabular}{lcccr}", r"\toprule",
+         rf"\label{{tab:robust_{h}}}", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+         r"\begin{tabular}{lcccr}", r"\toprule",
          r" & Log length & Uncertainty words & Legal words & $N$ \\", r"\midrule"]
     for key, label in rows:
         fit = m.loc[key]
@@ -246,7 +246,7 @@ def robustness(h):
         cells = [f"{cell(fit.loc[v, 'coef'], fit.loc[v, 'p'])} {tcell(fit.loc[v, 't'])}"
                  for v in variables]
         L.append(" & ".join([label, *cells, n_(fit.loc["log_words_1a", "n"])]) + r" \\")
-    L += [r"\bottomrule", r"\end{tabular}}"]
+    L += [r"\bottomrule", r"\end{tabular}"]
     L += note(r"The first three rows use dictionary shares. The last row uses $\ln(1+n)$, "
               r"where $n$ is the number of words from each list. All models include the same financial "
               r"controls and industry effects. Row 2 replaces fiscal-year effects with calendar "
@@ -289,16 +289,17 @@ def inference():
 def effect_sizes():
     e = pd.read_csv(RES / "effect_sizes_30d.csv")
     L = [r"\begin{table}[htbp]", r"\centering", r"\caption{Economic magnitude of the text coefficients (30-day window)}",
-         r"\label{tab:effects}", r"\small", r"\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}", r"\toprule",
+         r"\label{tab:effects}", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+         r"\begin{tabular}{llrrrr}", r"\toprule",
          r"FE & Variable & SD pooled & SD within firm & \% per pooled SD & \% per within SD \\", r"\midrule"]
     for _, x in e[e.column == "(5)"].iterrows():
         L.append(f"{'Industry' if x.absorb.startswith('ind') else 'Firm'} + year & {LAB[x['var']]} & "
                  f"{x.sd_pooled:.4f} & {x.sd_within:.4f} & {x.pct_per_sd_pooled:+.2f} & {x.pct_per_sd_within:+.2f}" + r" \\")
     x = e[(e.column == "(4)") & (e["var"] == "risk_1a")]
     for _, y in x.iterrows():
-        L.append(f"{'Industry' if y.absorb.startswith('ind') else 'Firm'} + year & RiskDensity (col.\\ 4) & "
+        L.append(f"{'Industry' if y.absorb.startswith('ind') else 'Firm'} + year & RiskDensity (column 4) & "
                  f"{y.sd_pooled:.4f} & {y.sd_within:.4f} & {y.pct_per_sd_pooled:+.2f} & {y.pct_per_sd_within:+.2f}" + r" \\")
-    L += [r"\bottomrule", r"\end{tabular}}"]
+    L += [r"\bottomrule", r"\end{tabular}"]
     L += note(r"Length and the two individual shares use model (5). RiskDensity uses model (4). Change in annualised 30-day volatility, $100\,(e^{\hat\beta\,\Delta x}-1)$, for an "
               r"increase of one pooled standard deviation or one within-firm standard deviation "
               r"(deviation from the firm mean) of the variable, using the coefficients of "
@@ -359,7 +360,8 @@ H3ROB = [("baseline", "Full text"), ("fixed_length", "Block-based omission"),
 def silence_robust():
     m = pd.read_csv(RES / "h3_robust.csv")
     L = [r"\begin{table}[htbp]", r"\centering", r"\caption{H3 robustness (30-day window)}",
-         r"\label{tab:silence_robust}", r"\small", r"\resizebox{\linewidth}{!}{\begin{tabular}{lcrcr}", r"\toprule",
+         r"\label{tab:silence_robust}", r"\footnotesize", r"\setlength{\tabcolsep}{3.5pt}",
+         r"\begin{tabular}{lcrcr}", r"\toprule",
          r" & \multicolumn{2}{c}{Firm + year FE} & \multicolumn{2}{c}{Industry + year FE} \\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}", r" & $\hat\beta$ ($t$) & $N$ & $\hat\beta$ ($t$) & $N$ \\",
          r"\midrule"]
@@ -369,7 +371,7 @@ def silence_robust():
             r = m[(m.column == k) & (m.absorb == an)].iloc[0]
             cells += [f"{cell(r.coef, r.p)} {tcell(r.t)}", n_(r.n)]
         L.append(f"{lab} & " + " & ".join(cells) + r" \\")
-    L += [r"\bottomrule", r"\end{tabular}}"]
+    L += [r"\bottomrule", r"\end{tabular}"]
     L += note(r"Each row changes one part of the H3 model and reports the coefficient on the omission "
               r"measure. The $t$-statistics use firm and fiscal-year clusters. " + SIG)
     L += [r"\end{table}"]

@@ -2,8 +2,9 @@
 \centering
 \caption{Economic magnitude of the text coefficients (30-day window)}
 \label{tab:effects}
-\small
-\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
 \toprule
 FE & Variable & SD pooled & SD within firm & \% per pooled SD & \% per within SD \\
 \midrule
@@ -16,7 +17,7 @@ Firm + year & LitDensity & 0.0046 & 0.0020 & -1.29 & -0.57 \\
 Industry + year & RiskDensity (column 4) & 0.0065 & 0.0030 & -1.10 & -0.51 \\
 Firm + year & RiskDensity (column 4) & 0.0065 & 0.0030 & -1.63 & -0.76 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
 \emph{Notes.} Length and the two individual shares use model (5). RiskDensity uses model (4). Change in annualised 30-day volatility, $100\,(e^{\hat\beta\,\Delta x}-1)$, for an increase of one pooled standard deviation or one within-firm standard deviation (deviation from the firm mean) of the variable, using the coefficients of Table~\ref{tab:main_30d} (industry FE) and Table~\ref{tab:firm_fe} (firm FE).
